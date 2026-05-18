@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exerciții · Rolul Derivatelor · Ghinea Andrei</title>
+<script>window.MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#07091a;--paper:rgba(255,255,255,0.03);--text:#e8ecff;--dim:#a4adcf;--c1:#41f4ff;--c5:#ffd86b;--c4:#ff5ce0;--c6:#5cffaf;--c8:#ff5c7a;--c3:#b95cff;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.65;padding:0;min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(65,244,255,0.13),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(185,92,255,0.12),transparent 50%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(65,244,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(65,244,255,0.04) 1px,transparent 1px);background-size:40px 40px;}
+nav{position:sticky;top:0;background:rgba(7,9,26,0.92);backdrop-filter:blur(20px);padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);z-index:100;}
+nav .brand{font-weight:800;background:linear-gradient(90deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;transition:all .2s;border:1px solid transparent;}
+nav a:hover{color:var(--c1);border-color:var(--c1);}
+main{max-width:1100px;margin:0 auto;padding:20px;}
+.header{text-align:center;padding:50px 24px;background:linear-gradient(135deg,rgba(65,244,255,0.12),rgba(185,92,255,0.10));border:1px solid var(--border);border-radius:24px;margin-bottom:30px;}
+.header h1{font-size:42px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,var(--c1),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.header .sub{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;}
+.header .info{margin-top:24px;font-size:14px;color:var(--dim);padding:14px 22px;background:rgba(255,255,255,0.04);border-radius:12px;display:inline-block;}
+.header .info b{color:var(--c5);}
+.section-title{font-size:24px;font-weight:800;padding:14px 24px;background:linear-gradient(90deg,rgba(65,244,255,0.20),rgba(185,92,255,0.10),transparent);border-left:5px solid var(--c1);border-radius:0 14px 14px 0;margin:40px 0 20px;letter-spacing:1px;}
+.section-title.bac{background:linear-gradient(90deg,rgba(255,216,107,0.20),rgba(255,92,224,0.10),transparent);border-left-color:var(--c5);}
+.section-title.atm{background:linear-gradient(90deg,rgba(255,92,122,0.20),rgba(255,216,107,0.10),transparent);border-left-color:var(--c8);}
+.section-title.adm{background:linear-gradient(90deg,rgba(255,92,224,0.20),rgba(185,92,255,0.10),transparent);border-left-color:var(--c4);}
+.ex{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--c1);border-radius:14px;padding:20px 26px;margin:18px 0;transition:all 0.25s;}
+.ex:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.ex.bac{border-left-color:var(--c5);background:rgba(255,216,107,0.04);}
+.ex.atm{border-left-color:var(--c8);background:rgba(255,92,122,0.04);}
+.ex.adm{border-left-color:var(--c4);background:rgba(255,92,224,0.04);}
+.ex .header-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ex .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;letter-spacing:1px;}
+.ex.bac .num{background:linear-gradient(135deg,var(--c5),var(--c4));}
+.ex.atm .num{background:linear-gradient(135deg,var(--c8),var(--c5));}
+.ex.adm .num{background:linear-gradient(135deg,var(--c4),var(--c3));}
+.ex .src{font-size:10px;color:var(--c5);padding:3px 10px;border-radius:8px;background:rgba(255,216,107,0.10);border:1px solid rgba(255,216,107,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.ex .src.atm{color:var(--c8);background:rgba(255,92,122,0.10);border-color:rgba(255,92,122,0.3);}
+.ex .src.adm{color:var(--c4);background:rgba(255,92,224,0.10);border-color:rgba(255,92,224,0.3);}
+.prob{font-size:16px;margin-bottom:6px;}
+.sol-btn{margin-top:10px;cursor:pointer;font-size:12px;color:var(--c1);font-weight:700;padding:6px 14px;display:inline-block;border:1px solid var(--c1);border-radius:10px;list-style:none;letter-spacing:1.5px;}
+.sol-btn::-webkit-details-marker{display:none;}
+.sol-btn::before{content:'▶ ';font-size:10px;}
+details[open] .sol-btn::before{content:'▼ ';}
+.sol-btn:hover{background:rgba(65,244,255,0.10);}
+.sol{margin-top:14px;padding:18px 22px;background:rgba(65,244,255,0.04);border-left:3px solid var(--c1);border-radius:8px;}
+.step{margin:12px 0;padding:14px 16px 14px 50px;background:rgba(255,255,255,0.04);border-radius:10px;position:relative;border:1px solid rgba(255,255,255,0.06);}
+.step:hover{border-color:var(--c1);}
+.step::before{content:attr(data-n);position:absolute;left:12px;top:14px;width:28px;height:28px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 12px rgba(65,244,255,0.4);}
+.step .what{font-weight:700;color:var(--c1);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.step .why{color:var(--dim);font-style:italic;font-size:13px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(255,216,107,0.4);}
+.step .why::before{content:'💡 ';}
+.final{margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,rgba(92,255,175,0.10),rgba(65,244,255,0.06));border:1px solid rgba(92,255,175,0.3);border-radius:10px;text-align:center;font-weight:700;}
+.final::before{content:'✓ ';color:var(--c6);}
+.note{margin:10px 0;padding:10px 14px;background:rgba(255,216,107,0.06);border-left:3px solid var(--c5);border-radius:0 8px 8px 0;font-size:13px;color:var(--text);}
+.note::before{content:'📌 ';color:var(--c5);}
+@media(max-width:600px){main{padding:12px;}.header h1{font-size:32px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">🎯 Rolul Derivatelor</span>
+  <a href="index.html">⌂ Index</a>
+  <a href="Portofoliu_Analiza.html">∫ Analiză</a>
+  <a href="Ex_Limite_Functii.html">📐 Limite F.</a>
+  <a href="Ex_Limite_Siruri.html">📈 Limite Ș.</a>
+  <a href="Ex_Derivate.html">⚡ Derivate</a>
+</nav>
+
+<main>
+
+<div class="header">
+  <h1>ROLUL DERIVATELOR</h1>
+  <div class="sub">Fermat · Rolle · Lagrange · l'Hôpital · Studiu de funcție</div>
+  <div class="info">📚 <b>40 exerciții</b> · Cel mai important capitol pentru BAC<br>🎯 Monotonie · Extreme · Convexitate · Inflexiuni · Studiu complet</div>
+</div>
+
+<div class="section-title">📘 Monotonie și extreme</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">1</span></div>
+  <div class="prob">Studiați monotonia funcției $f(x) = x^3 - 3x^2 + 2$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Domeniul și derivata</div>$D = \mathbb{R}$. $f'(x) = 3x^2 - 6x = 3x(x-2)$.<div class="why">Polinom — derivăm direct cu formulele de bază.</div></div>
+    <div class="step" data-n="2"><div class="what">Punctele critice</div>$f'(x) = 0 \Leftrightarrow x = 0$ sau $x = 2$.</div>
+    <div class="step" data-n="3"><div class="what">Semnul derivatei pe intervale</div>$3x(x-2)$ — produs liniari, schimbă semn în 0 și 2.<br>$x < 0$: $3x<0, x-2<0$ ⇒ produs $>0$ ⇒ $f' > 0$.<br>$0<x<2$: $3x>0, x-2<0$ ⇒ produs $<0$ ⇒ $f' < 0$.<br>$x>2$: ambii $>0$ ⇒ $f' > 0$.</div>
+    <div class="step" data-n="4"><div class="what">Monotonie</div>$f$ strict crescătoare pe $(-\infty, 0]\cup [2, +\infty)$.<br>$f$ strict descrescătoare pe $[0, 2]$.<div class="why">Consecință Lagrange: $f' > 0 \Rightarrow f$ crește; $f' < 0 \Rightarrow f$ scade.</div></div>
+    <div class="step" data-n="5"><div class="what">Extreme</div>$x = 0$ (semn $+\to -$): max local, $f(0) = 2$.<br>$x = 2$ (semn $-\to +$): min local, $f(2) = 8 - 12 + 2 = -2$.</div>
+    <div class="final">Max în $x=0$: $f(0)=2$. Min în $x=2$: $f(2)=-2$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">2</span></div>
+  <div class="prob">Studiați monotonia $f(x) = xe^{-x}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Derivata (regula produsului)</div>$f'(x) = 1\cdot e^{-x} + x\cdot (-e^{-x}) = e^{-x}(1 - x)$.</div>
+    <div class="step" data-n="2"><div class="what">Semnul</div>$e^{-x} > 0$ mereu. Deci semnul lui $f'$ depinde de $(1-x)$: $f' > 0 \Leftrightarrow x < 1$.</div>
+    <div class="step" data-n="3"><div class="what">Monotonie și max</div>$f$ crește pe $(-\infty, 1]$, scade pe $[1, +\infty)$. ⇒ $x=1$ este max absolut, $f(1) = \dfrac{1}{e}$.</div>
+    <div class="final">Max în $x=1$: $\dfrac{1}{e}\approx 0{,}37$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">3</span></div>
+  <div class="prob">Aflați extremele funcției $f(x) = x^2\ln x$ pe $(0, +\infty)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Derivata</div>$f'(x) = 2x\ln x + x^2\cdot \dfrac{1}{x} = 2x\ln x + x = x(2\ln x + 1)$.</div>
+    <div class="step" data-n="2"><div class="what">$f'(x) = 0$</div>$x > 0$ ⇒ $2\ln x + 1 = 0$ ⇒ $\ln x = -\dfrac{1}{2}$ ⇒ $x = e^{-1/2} = \dfrac{1}{\sqrt{e}}$.</div>
+    <div class="step" data-n="3"><div class="what">Semnul</div>Pentru $x < e^{-1/2}$: $\ln x < -1/2$ ⇒ $2\ln x + 1 < 0$ ⇒ $f' < 0$.<br>Pentru $x > e^{-1/2}$: $f' > 0$.</div>
+    <div class="step" data-n="4"><div class="what">Extremul</div>$x = \dfrac{1}{\sqrt{e}}$: <b>minim local</b>. $f\left(\dfrac{1}{\sqrt{e}}\right) = \dfrac{1}{e}\cdot \ln\dfrac{1}{\sqrt{e}} = \dfrac{1}{e}\cdot \left(-\dfrac{1}{2}\right) = -\dfrac{1}{2e}$.</div>
+    <div class="final">Min în $x = e^{-1/2}$: $-\dfrac{1}{2e}$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">4</span></div>
+  <div class="prob">Studiați monotonia $f(x) = \dfrac{x^2+1}{x}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Domeniul și derivata</div>$D = \mathbb{R}\setminus\{0\}$. $f(x) = x + \dfrac{1}{x}$, $f'(x) = 1 - \dfrac{1}{x^2} = \dfrac{x^2-1}{x^2}$.</div>
+    <div class="step" data-n="2"><div class="what">Semnul</div>$x^2 > 0$. Semnul lui $f'$ = semnul lui $x^2 - 1 = (x-1)(x+1)$. <br>$f' > 0$ pentru $|x| > 1$; $f' < 0$ pentru $0 < |x| < 1$.</div>
+    <div class="step" data-n="3"><div class="what">Extreme</div>$x = 1$ (semn $-\to+$): min local, $f(1) = 2$.<br>$x = -1$ (semn $+\to-$): max local, $f(-1) = -2$.</div>
+    <div class="final">Min în $x=1$: $f(1)=2$. Max în $x=-1$: $f(-1)=-2$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">5</span></div>
+  <div class="prob">Determinați $a$ astfel ca $f(x) = x^3 - 3ax + 1$ să aibă două puncte de extrem.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Derivata</div>$f'(x) = 3x^2 - 3a = 3(x^2 - a)$.</div>
+    <div class="step" data-n="2"><div class="what">Condiția</div>Două extreme ⇒ $f'$ are 2 rădăcini reale distincte ⇒ $x^2 - a = 0$ are 2 sol ⇒ $a > 0$.<div class="why">Pentru ca derivata să-și schimbe semnul în 2 puncte distincte.</div></div>
+    <div class="final">$a > 0$</div>
+  </div></details>
+</div>
+
+<div class="section-title">📐 Teorema lui Rolle</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">6</span></div>
+  <div class="prob">Verificați ipotezele teoremei lui Rolle pentru $f(x) = x^2 - 4x + 3$ pe $[1, 3]$ și aflați $c$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Verificăm ipotezele</div>1) $f$ polinom ⇒ continuă pe $[1, 3]$. ✓<br>2) $f$ derivabilă pe $(1, 3)$ — da, e polinom. ✓<br>3) $f(1) = 1 - 4 + 3 = 0$; $f(3) = 9 - 12 + 3 = 0$ ⇒ $f(1) = f(3)$. ✓</div>
+    <div class="step" data-n="2"><div class="what">Aplicăm Rolle</div>$\exists c\in (1, 3)$ cu $f'(c) = 0$.</div>
+    <div class="step" data-n="3"><div class="what">Calcul</div>$f'(x) = 2x - 4 = 0 \Rightarrow c = 2 \in (1, 3)$. ✓</div>
+    <div class="final">$c = 2$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">7</span></div>
+  <div class="prob">Verificați Rolle pentru $f(x) = \sin x$ pe $[0, \pi]$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Ipoteze</div>1) $\sin$ continuă pe $[0, \pi]$. ✓<br>2) $\sin$ derivabilă pe $(0, \pi)$. ✓<br>3) $\sin 0 = 0 = \sin \pi$. ✓</div>
+    <div class="step" data-n="2"><div class="what">Rolle</div>$\exists c\in (0, \pi)$ cu $\cos c = 0$ ⇒ $c = \dfrac{\pi}{2}$.</div>
+    <div class="final">$c = \dfrac{\pi}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">8</span></div>
+  <div class="prob">Folosind Rolle, arătați că ecuația $x^3 - 3x + 1 = 0$ are exact 3 rădăcini reale.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Studiu de monotonie</div>$f(x) = x^3 - 3x + 1$, $f'(x) = 3x^2 - 3 = 3(x-1)(x+1)$.<br>Semn $f'$: $+$ pe $(-\infty,-1)$, $-$ pe $(-1,1)$, $+$ pe $(1,\infty)$.</div>
+    <div class="step" data-n="2"><div class="what">Valorile cheie</div>$f(-1) = -1+3+1 = 3 > 0$.<br>$f(1) = 1-3+1 = -1 < 0$.<br>$\lim_{x\to-\infty}f = -\infty$, $\lim_{x\to+\infty}f = +\infty$.</div>
+    <div class="step" data-n="3"><div class="what">Cauchy-Bolzano pe fiecare interval</div>Pe $(-\infty,-1)$: $f(-\infty)<0$, $f(-1)>0$ ⇒ 1 rădăcină.<br>Pe $(-1,1)$: $f(-1)>0$, $f(1)<0$ ⇒ 1 rădăcină.<br>Pe $(1,+\infty)$: $f(1)<0$, $f(+\infty)>0$ ⇒ 1 rădăcină.</div>
+    <div class="step" data-n="4"><div class="what">Unicitate pe fiecare interval</div>$f$ strict monotonă pe fiecare ⇒ exact 1 rădăcină pe fiecare.</div>
+    <div class="final">Exact 3 rădăcini reale.</div>
+  </div></details>
+</div>
+
+<div class="section-title">📐 Teorema lui Lagrange</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">9</span></div>
+  <div class="prob">Aplicați teorema lui Lagrange pentru $f(x) = \ln x$ pe $[1, e]$ și aflați $c$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Verificăm ipotezele</div>$\ln$ continuă pe $[1, e]$ (deoarece $1, e > 0$). ✓<br>$\ln$ derivabilă pe $(1, e)$. ✓</div>
+    <div class="step" data-n="2"><div class="what">Formula Lagrange</div>$\exists c\in (1, e)$: $f'(c) = \dfrac{f(e) - f(1)}{e - 1} = \dfrac{1 - 0}{e - 1} = \dfrac{1}{e-1}$.</div>
+    <div class="step" data-n="3"><div class="what">Aflăm $c$</div>$f'(x) = \dfrac{1}{x}$. $\dfrac{1}{c} = \dfrac{1}{e-1} \Rightarrow c = e - 1 \approx 1{,}72$.<br>$c\in (1, e)$ ✓.</div>
+    <div class="final">$c = e - 1$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">10</span></div>
+  <div class="prob">Folosind Lagrange, arătați că $|\sin a - \sin b| \le |a - b|$ pentru orice $a, b \in \mathbb{R}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Aplicăm Lagrange pentru $\sin$ pe $[a, b]$</div>$\exists c\in (a, b)$: $\dfrac{\sin b - \sin a}{b - a} = \cos c$.<div class="why">$\sin$ e continuă și derivabilă peste tot — ipotezele se verifică automat.</div></div>
+    <div class="step" data-n="2"><div class="what">$|\cos c| \le 1$</div>$\left|\dfrac{\sin b - \sin a}{b - a}\right| = |\cos c| \le 1$.</div>
+    <div class="step" data-n="3"><div class="what">Înmulțim cu $|b-a|$</div>$|\sin b - \sin a| \le |b - a|$. ✓</div>
+    <div class="final">$|\sin a - \sin b| \le |a - b|$ (sin este Lipschitz cu constantă 1).</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">11</span></div>
+  <div class="prob">Folosind Lagrange, arătați că $\dfrac{1}{b} < \dfrac{\ln b - \ln a}{b - a} < \dfrac{1}{a}$ pentru $0 < a < b$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Lagrange pentru $\ln$ pe $[a,b]$</div>$\exists c\in (a, b)$: $\dfrac{\ln b - \ln a}{b - a} = \dfrac{1}{c}$.</div>
+    <div class="step" data-n="2"><div class="what">Mărginire pentru $\dfrac{1}{c}$</div>$a < c < b$ și $\dfrac{1}{x}$ descrescătoare ⇒ $\dfrac{1}{b} < \dfrac{1}{c} < \dfrac{1}{a}$.</div>
+    <div class="final">$\dfrac{1}{b} < \dfrac{\ln b - \ln a}{b - a} < \dfrac{1}{a}$ ✓</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">12</span></div>
+  <div class="prob">Folosind Lagrange, arătați că $e^x > 1 + x$ pentru $x > 0$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Aplicăm Lagrange pentru $e^x$ pe $[0, x]$</div>$\exists c\in (0, x)$: $\dfrac{e^x - e^0}{x - 0} = e^c$.</div>
+    <div class="step" data-n="2"><div class="what">Inegalitate</div>$\dfrac{e^x - 1}{x} = e^c > e^0 = 1$ (deoarece $c > 0$ și $e^x$ strict crescătoare).</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$e^x - 1 > x$ ⇒ $e^x > 1 + x$. ✓</div>
+    <div class="final">$e^x > 1 + x$, $\forall x > 0$.</div>
+  </div></details>
+</div>
+
+<div class="section-title">🔄 Convexitate și inflexiuni</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">13</span></div>
+  <div class="prob">Studiați convexitatea $f(x) = x^3 - 6x^2 + 5$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Calculăm $f''$</div>$f'(x) = 3x^2 - 12x$, $f''(x) = 6x - 12$.</div>
+    <div class="step" data-n="2"><div class="what">$f''(x) = 0$</div>$6x - 12 = 0 \Leftrightarrow x = 2$.</div>
+    <div class="step" data-n="3"><div class="what">Semnul lui $f''$</div>$f'' < 0$ pentru $x < 2$ ⇒ $f$ <b>concavă</b> pe $(-\infty, 2)$.<br>$f'' > 0$ pentru $x > 2$ ⇒ $f$ <b>convexă</b> pe $(2, \infty)$.</div>
+    <div class="step" data-n="4"><div class="what">Punct de inflexiune</div>$x = 2$: $f''$ schimbă semnul ⇒ punct de inflexiune.<br>$f(2) = 8 - 24 + 5 = -11$.</div>
+    <div class="final">Concavă pe $(-\infty, 2)$, convexă pe $(2, \infty)$. Inflexiune: $(2, -11)$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">14</span></div>
+  <div class="prob">Studiați convexitatea $f(x) = x^4 - 6x^2$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f''$</div>$f' = 4x^3 - 12x$, $f'' = 12x^2 - 12 = 12(x^2-1) = 12(x-1)(x+1)$.</div>
+    <div class="step" data-n="2"><div class="what">Semn</div>$f'' = 0 \Leftrightarrow x = \pm 1$.<br>$|x|>1$: $f''>0$ ⇒ convexă. $|x|<1$: $f''<0$ ⇒ concavă.</div>
+    <div class="step" data-n="3"><div class="what">Inflexiuni</div>$x = -1$: $f(-1) = 1 - 6 = -5$. Punct: $(-1, -5)$.<br>$x = 1$: $f(1) = -5$. Punct: $(1, -5)$.</div>
+    <div class="final">Convexă: $(-\infty, -1)\cup (1, \infty)$. Concavă: $(-1, 1)$. Inflexiuni: $(\pm 1, -5)$.</div>
+  </div></details>
+</div>
+
+<div class="section-title">📐 l'Hôpital</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">15</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{x\to 0}\dfrac{x - \sin x}{x^3}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Verificăm forma</div>$0 - 0 = 0$, numitor $0$. $\dfrac{0}{0}$.</div>
+    <div class="step" data-n="2"><div class="what">l'Hôpital 1</div>$\displaystyle\lim\dfrac{(x-\sin x)'}{(x^3)'} = \displaystyle\lim\dfrac{1 - \cos x}{3x^2}$. Forma $\dfrac{0}{0}$.</div>
+    <div class="step" data-n="3"><div class="what">l'Hôpital 2</div>$\displaystyle\lim\dfrac{\sin x}{6x}$. Forma $\dfrac{0}{0}$.</div>
+    <div class="step" data-n="4"><div class="what">l'Hôpital 3 (sau remarcabilă)</div>$\displaystyle\lim\dfrac{\cos x}{6} = \dfrac{1}{6}$.<div class="why">Sau direct: $\dfrac{\sin x}{6x} = \dfrac{1}{6}\cdot \dfrac{\sin x}{x}\to \dfrac{1}{6}$.</div></div>
+    <div class="final">$L = \dfrac{1}{6}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">16</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{x\to+\infty}\dfrac{\ln x}{x}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $\dfrac{\infty}{\infty}$</div>Eligibilă pentru l'Hôpital.</div>
+    <div class="step" data-n="2"><div class="what">Aplicăm</div>$\displaystyle\lim\dfrac{1/x}{1} = \displaystyle\lim\dfrac{1}{x} = 0$.<div class="why">Confirmă faptul fundamental că logaritmul crește mai încet decât orice polinom.</div></div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">17</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{x\to+\infty}\dfrac{x^2}{e^x}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$\dfrac{\infty}{\infty}$ — l'Hôpital de 2 ori</div>$\displaystyle\lim\dfrac{2x}{e^x}\stackrel{\frac{\infty}{\infty}}{=}\displaystyle\lim\dfrac{2}{e^x} = 0$.</div>
+    <div class="final">$L = 0$ (exponențialul bate polinomul).</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">18</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{x\to 0^+}x\ln x$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $0\cdot \infty$</div>Aducem la $\dfrac{\infty}{\infty}$: $x\ln x = \dfrac{\ln x}{1/x}$.</div>
+    <div class="step" data-n="2"><div class="what">l'Hôpital</div>$\displaystyle\lim\dfrac{1/x}{-1/x^2} = \displaystyle\lim(-x) = 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="section-title">📊 Studiul complet al funcției</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">19</span></div>
+  <div class="prob">Studiați complet și trasați graficul $f(x) = \dfrac{x^2}{x-1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Domeniul</div>$x - 1 \neq 0 \Rightarrow D = \mathbb{R}\setminus\{1\}$.</div>
+    <div class="step" data-n="2"><div class="what">Intersecții cu axele</div>$x = 0$: $f(0) = 0$ ⇒ $(0, 0)$.<br>$f(x) = 0 \Leftrightarrow x = 0$.</div>
+    <div class="step" data-n="3"><div class="what">Limite la capete</div>$\lim_{x\to\pm\infty}f(x) = \pm\infty$ (grad sus > grad jos).<br>$\lim_{x\to 1^-} = -\infty$, $\lim_{x\to 1^+} = +\infty$.</div>
+    <div class="step" data-n="4"><div class="what">Asimptote</div>Verticală: $x = 1$.<br>Oblică: $\dfrac{x^2}{x-1} = x + 1 + \dfrac{1}{x-1}$ ⇒ $y = x + 1$.</div>
+    <div class="step" data-n="5"><div class="what">Monotonie ($f'$)</div>$f'(x) = \dfrac{2x(x-1) - x^2}{(x-1)^2} = \dfrac{x^2-2x}{(x-1)^2} = \dfrac{x(x-2)}{(x-1)^2}$.<br>Semn: $x<0$: $+$. $0<x<1$: $-$. $1<x<2$: $-$. $x>2$: $+$.</div>
+    <div class="step" data-n="6"><div class="what">Extreme</div>$x = 0$: max local, $f(0) = 0$.<br>$x = 2$: min local, $f(2) = 4$.</div>
+    <div class="step" data-n="7"><div class="what">Tabel de variație</div>$\begin{array}{|c|cccccc|}\hline x & -\infty & 0 & 1 & 2 & +\infty \\\hline f' & + & 0 & - \,|\, - & 0 & + \\\hline f & \nearrow & 0\,\text{max} & \searrow\,|\,\searrow & 4\,\text{min} & \nearrow \\\hline \end{array}$</div>
+    <div class="final">Studiu complet. Asimptote: $x=1$, $y=x+1$. Max $0$, min $4$.</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">20</span></div>
+  <div class="prob">Studiați complet $f(x) = xe^{-x}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Domeniu</div>$D = \mathbb{R}$.</div>
+    <div class="step" data-n="2"><div class="what">Limite</div>$\lim_{x\to-\infty}xe^{-x} = (-\infty)\cdot \infty = -\infty$.<br>$\lim_{x\to+\infty}xe^{-x} = 0$ (l'Hôpital).</div>
+    <div class="step" data-n="3"><div class="what">Asimptote</div>Orizontală spre $+\infty$: $y = 0$.<br>Nu există asimptote verticale.</div>
+    <div class="step" data-n="4"><div class="what">$f'$ și monotonie</div>$f'(x) = e^{-x}(1-x)$. $f' > 0 \Leftrightarrow x < 1$.<br>Crescătoare pe $(-\infty, 1]$, descrescătoare pe $[1, +\infty)$.</div>
+    <div class="step" data-n="5"><div class="what">Extrem</div>$x = 1$: max absolut, $f(1) = \dfrac{1}{e}$.</div>
+    <div class="step" data-n="6"><div class="what">$f''$ și convexitate</div>$f''(x) = -e^{-x}(1-x) + e^{-x}(-1) = e^{-x}(x-2)$.<br>$f''>0$ pentru $x>2$, $f''<0$ pentru $x<2$.<br>Inflexiune în $x=2$: $f(2) = 2e^{-2}$.</div>
+    <div class="final">Max $(1, 1/e)$, inflexiune $(2, 2/e^2)$, asimptotă orizontală $y=0$ la $+\infty$.</div>
+  </div></details>
+</div>
+
+<!-- BAC -->
+<div class="section-title bac">🎓 Exerciții BAC reale</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">21</span><span class="src">BAC 2022 · S2 · Sub. III ex. 1c</span></div>
+  <div class="prob">Pentru $f(x) = \dfrac{x^2-3x+1}{e^x}$, demonstrați că ecuația $f(x) = n$ are soluție unică, pentru orice $n\in\mathbb{N}^*$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Studiu de monotonie</div>$f'(x) = \dfrac{(1-x)(x-4)}{e^x}$ (din exercițiul anterior).<br>$f'(x) = 0 \Leftrightarrow x=1$ sau $x=4$.</div>
+    <div class="step" data-n="2"><div class="what">Semn $f'$</div>$x<1$: $f'<0$. $1<x<4$: $f'>0$. $x>4$: $f'<0$.</div>
+    <div class="step" data-n="3"><div class="what">Variația funcției</div>$f$ descrescătoare pe $(-\infty, 1]$, crescătoare pe $[1, 4]$, descrescătoare pe $[4, +\infty)$.</div>
+    <div class="step" data-n="4"><div class="what">Limite la capete</div>$\lim_{x\to-\infty} = +\infty$ (num→$+\infty$, $e^x\to 0^+$).<br>$\lim_{x\to+\infty} = 0$.</div>
+    <div class="step" data-n="5"><div class="what">Extremele</div>Min $f(1) = -\dfrac{1}{e}\approx -0{,}37$.<br>Max local $f(4) = \dfrac{5}{e^4}\approx 0{,}09$.</div>
+    <div class="step" data-n="6"><div class="what">Analiza ec. $f(x) = n$ pentru $n\ge 1$</div>Cum $n \ge 1 > \dfrac{5}{e^4}$, ecuația $f(x) = n$ poate fi îndeplinită doar pe ramura unde $f$ atinge valoarea $n$.<br>Pe $(-\infty, 1]$: $f$ scade de la $+\infty$ la $-\frac{1}{e}$ — strict descrescătoare ⇒ atinge fiecare valoare din $[-\frac{1}{e}, +\infty)$ exact o dată.<br>Pe celelalte ramuri: $f\le \dfrac{5}{e^4} < 1 \le n$ ⇒ $f(x) = n$ nu poate fi îndeplinită.</div>
+    <div class="step" data-n="7"><div class="what">Concluzie</div>Ecuația $f(x) = n$ are <b>exact o</b> soluție pe $(-\infty, 1]$ pentru orice $n\ge 1$.</div>
+    <div class="final">Pentru orice $n\in\mathbb{N}^*$, ecuația $f(x)=n$ are soluție unică. ✓</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">22</span><span class="src">BAC 2024 · S1 · Sub. III ex. 1c</span></div>
+  <div class="prob">Pentru $f(x) = (2x-4)e^x + x^2 - 2x + 4$, arătați că ecuația $f(x) = 0$ are exact 2 soluții.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f'(x) = 2(x-1)(e^x+1)$</div>$e^x+1 > 0$ mereu ⇒ semn $f'$ = semn $(x-1)$.<br>$f' < 0$ pe $(-\infty, 1)$, $f' > 0$ pe $(1, \infty)$.</div>
+    <div class="step" data-n="2"><div class="what">Monotonie</div>$f$ strict descrescătoare pe $(-\infty, 1]$, strict crescătoare pe $[1, \infty)$.<br>⇒ $x=1$ minim absolut.</div>
+    <div class="step" data-n="3"><div class="what">Calculăm valori cheie</div>$f(0) = -4\cdot 1 + 0 - 0 + 4 = 0$ ⇒ $0$ este o rădăcină!<br>$f(1) = (-2)e + 1 - 2 + 4 = 3 - 2e \approx -2{,}44 < 0$.<br>$\lim_{x\to-\infty}f = +\infty - 0 = +\infty$ (deoarece $(2x-4)e^x\to 0^-$ pentru $x\to-\infty$, dar $x^2$ domină).<br>$\lim_{x\to+\infty}f = +\infty$.</div>
+    <div class="step" data-n="4"><div class="what">Aplicăm Cauchy-Bolzano</div>Pe $(-\infty, 1]$: $f$ continuă, strict descrescătoare. $f(-\infty) = +\infty$, $f(1) < 0$ ⇒ taie axa o dată. Cum $f(0) = 0$, aceasta e soluția pe această ramură.<br>Pe $(1, +\infty)$: $f$ continuă, strict crescătoare. $f(1) < 0$, $f(+\infty) = +\infty$ ⇒ exact o soluție.</div>
+    <div class="step" data-n="5"><div class="what">Total</div>$1 + 1 = 2$ soluții distincte.</div>
+    <div class="final">Ecuația $f(x) = 0$ are exact 2 soluții. ✓</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">23</span><span class="src">BAC 2025 · S1 · Sub. III ex. 1c</span></div>
+  <div class="prob">Pentru $f:(0,+\infty)\to\mathbb{R}$, $f(x) = x + \dfrac{2\ln x}{x+2}$, demonstrați că $f$ este bijectivă.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Strict crescătoare ⇒ injectivă</div>$f'(x) > 0$ pentru orice $x > 0$ (din punctul a al BAC).<div class="why">O funcție strict crescătoare este automat injectivă: $x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)$.</div></div>
+    <div class="step" data-n="2"><div class="what">Imaginea funcției</div>$\lim_{x\searrow 0}f(x) = 0 + \dfrac{2\cdot(-\infty)}{2} = -\infty$.<br>$\lim_{x\to+\infty}f(x) = +\infty$ (termenul $x$ domină).</div>
+    <div class="step" data-n="3"><div class="what">Continuitate + monotonie ⇒ surjectivă pe $\mathbb{R}$</div>$f$ continuă, strict crescătoare, $\lim$ la capete $\pm\infty$ ⇒ imaginea = $\mathbb{R}$ (Darboux).</div>
+    <div class="step" data-n="4"><div class="what">Concluzie</div>Injectivă + surjectivă = <b>bijectivă</b>.</div>
+    <div class="final">$f$ bijectivă (de la $(0,+\infty)$ la $\mathbb{R}$). ✓</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">24</span><span class="src">BAC 2021 · S2 · Sub. III ex. 1c</span></div>
+  <div class="prob">Pentru $f:(0,+\infty)\to\mathbb{R}$, $f(x) = x - 2 - 4\ln x + \dfrac{4}{x}$, arătați că ecuația $f(x) = 0$ are exact două soluții.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Folosim factorizarea $f'$</div>Din punctul a) BAC: $f'(x)$ se factorizează prin $(x-1)(x-4)$ ⇒ critic în $x=1, 4$ (semne diferite).</div>
+    <div class="step" data-n="2"><div class="what">Monotonie</div>$f$ are 2 puncte critice ⇒ 2 ramuri monotone.<br>$f(1)$ și $f(4)$ — extremele.</div>
+    <div class="step" data-n="3"><div class="what">Valori</div>$f(1) = 1 - 2 - 0 + 4 = 3$.<br>$f(4) = 4 - 2 - 4\ln 4 + 1 = 3 - 4\ln 4 \approx 3 - 5{,}54 = -2{,}54$.</div>
+    <div class="step" data-n="4"><div class="what">Limite</div>$\lim_{x\searrow 0}f = +\infty$, $\lim_{x\to+\infty}f = +\infty$.</div>
+    <div class="step" data-n="5"><div class="what">Aplicăm Cauchy-Bolzano</div>Pe $(1, 4)$: $f(1) = 3 > 0$, $f(4) < 0$ ⇒ 1 sol.<br>Pe $(4, +\infty)$: $f(4) < 0$, $f(+\infty) > 0$ ⇒ 1 sol.<br>Pe $(0, 1)$: $f(0^+) = +\infty$, $f(1) = 3 > 0$ ⇒ <b>NU</b> taie axa (același semn).</div>
+    <div class="step" data-n="6"><div class="what">Total</div>Exact 2 soluții în $(1, +\infty)$.</div>
+    <div class="final">$f(x) = 0$ are exact 2 soluții. ✓</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">25</span><span class="src">BAC 2023 · S1 · Sub. III ex. 1c</span></div>
+  <div class="prob">Pentru $f(x) = x + 3\ln\dfrac{x+3}{x-1}$, arătați că $f(x) \ge 0$ pentru orice $x\in (1, +\infty)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Studiu de monotonie</div>$f'(x) = \dfrac{(x-3)(x+5)}{(x-1)(x+3)}$ (din punctul a).</div>
+    <div class="step" data-n="2"><div class="what">Semn pe $(1, +\infty)$</div>$(x+5)>0$, $(x-1)>0$, $(x+3)>0$. Semnul $f'$ = semnul $(x-3)$.<br>$f' < 0$ pe $(1, 3)$, $f' > 0$ pe $(3, +\infty)$.</div>
+    <div class="step" data-n="3"><div class="what">$x=3$ minim absolut</div>$f(3) = 3 + 3\ln\dfrac{6}{2} = 3 + 3\ln 3$.</div>
+    <div class="step" data-n="4"><div class="what">Valoare</div>$3\ln 3 = \ln 27 \approx 3{,}3$. $f(3) \approx 6{,}3 > 0$.<div class="why">$\ln 3 \approx 1{,}1$, deci $3\ln 3 \approx 3{,}3$.</div></div>
+    <div class="step" data-n="5"><div class="what">Concluzie</div>$f(x) \ge f(3) = 3 + 3\ln 3 > 0$ pentru orice $x\in (1, +\infty)$.</div>
+    <div class="final">$f(x) > 0$ pe $(1, +\infty)$ ✓</div>
+  </div></details>
+</div>
+
+<!-- ATM -->
+<div class="section-title atm">⚔️ ATM / Politehnica · Avansate</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">26</span><span class="src atm">ATM</span></div>
+  <div class="prob">Arătați că $\ln(1+x) \le x$ pentru orice $x > -1$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Funcție ajutătoare</div>$g(x) = x - \ln(1+x)$. Vrem $g\ge 0$.</div>
+    <div class="step" data-n="2"><div class="what">Studiu</div>$g'(x) = 1 - \dfrac{1}{1+x} = \dfrac{x}{1+x}$.<br>$g' > 0$ pentru $x > 0$, $g' < 0$ pentru $-1 < x < 0$.<br>⇒ min absolut în $x = 0$.</div>
+    <div class="step" data-n="3"><div class="what">$g(0) = 0$</div>$g(x) \ge g(0) = 0$ ⇒ $x \ge \ln(1+x)$ ⇒ $\ln(1+x)\le x$. ✓</div>
+    <div class="final">$\ln(1+x)\le x$, $\forall x > -1$.</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">27</span><span class="src atm">ATM</span></div>
+  <div class="prob">Arătați că $e^x \ge 1 + x + \dfrac{x^2}{2}$ pentru orice $x \ge 0$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Funcție ajutătoare</div>$g(x) = e^x - 1 - x - \dfrac{x^2}{2}$. Vrem $g\ge 0$ pe $[0,\infty)$.</div>
+    <div class="step" data-n="2"><div class="what">$g'$ și $g''$</div>$g'(x) = e^x - 1 - x$.<br>$g''(x) = e^x - 1 \ge 0$ pentru $x\ge 0$.<br>⇒ $g'$ crește pe $[0,\infty)$, $g'(0) = 0$ ⇒ $g'\ge 0$ pe $[0,\infty)$.</div>
+    <div class="step" data-n="3"><div class="what">$g$ crește pe $[0,\infty)$</div>$g(0) = 0$ ⇒ $g(x)\ge 0$ pentru $x\ge 0$.</div>
+    <div class="final">$e^x \ge 1 + x + \dfrac{x^2}{2}$, $\forall x\ge 0$.</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">28</span><span class="src atm">Politehnica</span></div>
+  <div class="prob">Aflați numărul de soluții ale ecuației $x^5 - 5x + 1 = 0$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Studiu monotonie</div>$f(x) = x^5 - 5x + 1$, $f'(x) = 5x^4 - 5 = 5(x^2-1)(x^2+1)$.<br>$x^2+1>0$, deci $f'$ are semn de $(x-1)(x+1)$.<br>$f'>0$: $|x|>1$. $f'<0$: $|x|<1$.</div>
+    <div class="step" data-n="2"><div class="what">Variația</div>Crește pe $(-\infty,-1]$, scade pe $[-1,1]$, crește pe $[1,\infty)$.</div>
+    <div class="step" data-n="3"><div class="what">Valori cheie</div>$f(-1) = -1 + 5 + 1 = 5 > 0$.<br>$f(1) = 1 - 5 + 1 = -3 < 0$.<br>$f(-\infty) = -\infty$, $f(+\infty) = +\infty$.</div>
+    <div class="step" data-n="4"><div class="what">Cauchy-Bolzano</div>$(-\infty, -1)$: $-\infty < 0$, $f(-1) > 0$ ⇒ 1 sol.<br>$(-1, 1)$: $5 > 0$, $-3 < 0$ ⇒ 1 sol.<br>$(1, +\infty)$: $-3 < 0$, $+\infty > 0$ ⇒ 1 sol.</div>
+    <div class="final">3 soluții reale.</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">29</span><span class="src atm">ATM</span></div>
+  <div class="prob">Arătați că $f(x) = x^3 + 3x - 1$ este bijectivă pe $\mathbb{R}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Injectivitate</div>$f'(x) = 3x^2 + 3 > 0$ ⇒ strict crescătoare ⇒ injectivă.</div>
+    <div class="step" data-n="2"><div class="what">Surjectivitate</div>Continuă, strict crescătoare. $\lim_{x\to-\infty}f = -\infty$, $\lim_{x\to+\infty}f = +\infty$ ⇒ imaginea = $\mathbb{R}$.</div>
+    <div class="final">Bijectivă. ✓</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">30</span><span class="src atm">UMC tip</span></div>
+  <div class="prob">Folosind Lagrange, arătați că $\sqrt{n+1} - \sqrt{n} < \dfrac{1}{2\sqrt{n}}$ pentru $n\ge 1$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Aplicăm Lagrange pentru $\sqrt{x}$ pe $[n, n+1]$</div>$\exists c\in (n, n+1)$: $\dfrac{\sqrt{n+1}-\sqrt{n}}{1} = \dfrac{1}{2\sqrt{c}}$.</div>
+    <div class="step" data-n="2"><div class="what">Inegalitate</div>$c > n \Rightarrow \sqrt{c} > \sqrt{n}$ ⇒ $\dfrac{1}{2\sqrt{c}} < \dfrac{1}{2\sqrt{n}}$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$\sqrt{n+1} - \sqrt{n} = \dfrac{1}{2\sqrt{c}} < \dfrac{1}{2\sqrt{n}}$. ✓</div>
+    <div class="final">Demonstrat. ✓</div>
+  </div></details>
+</div>
+
+<!-- CULEGERE -->
+<div class="section-title adm">📚 Culegere · Pas cu Pas / 4MC</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">31</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Aflați $a, b, c$ ca $f(x) = ax^3 + bx + c$ să aibă $f(0) = 1$, $f'(1) = 0$, $f''(1) = 6$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f(0) = c = 1$</div></div>
+    <div class="step" data-n="2"><div class="what">$f'(x) = 3ax^2 + b$. $f'(1) = 3a + b = 0$</div></div>
+    <div class="step" data-n="3"><div class="what">$f''(x) = 6ax$. $f''(1) = 6a = 6 \Rightarrow a = 1$</div></div>
+    <div class="step" data-n="4"><div class="what">Din ec.2: $3 + b = 0 \Rightarrow b = -3$</div></div>
+    <div class="final">$a = 1$, $b = -3$, $c = 1$. $f(x) = x^3 - 3x + 1$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">32</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Studiați monotonia $f(x) = \dfrac{\ln x}{x}$ pe $(0, +\infty)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Derivata</div>$f'(x) = \dfrac{(1/x)\cdot x - \ln x\cdot 1}{x^2} = \dfrac{1 - \ln x}{x^2}$.</div>
+    <div class="step" data-n="2"><div class="what">Semn</div>$x^2 > 0$. $f' > 0 \Leftrightarrow \ln x < 1 \Leftrightarrow x < e$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>Crește pe $(0, e]$, descrește pe $[e, +\infty)$. Max în $x=e$: $f(e) = \dfrac{1}{e}$.</div>
+    <div class="final">Max în $x=e$: $\dfrac{1}{e}$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">33</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{x\to 1}\dfrac{x\ln x - x + 1}{(x-1)^2}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$\dfrac{0}{0}$</div>$f(1) = \ln 1 - 1 + 1 = 0$, $(1-1)^2 = 0$.</div>
+    <div class="step" data-n="2"><div class="what">l'Hôpital 1</div>$\displaystyle\lim\dfrac{\ln x + 1 - 1}{2(x-1)} = \displaystyle\lim\dfrac{\ln x}{2(x-1)}$. Iar $\dfrac{0}{0}$.</div>
+    <div class="step" data-n="3"><div class="what">l'Hôpital 2</div>$\displaystyle\lim\dfrac{1/x}{2} = \dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">34</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Aflați punctele de inflexiune ale funcției $f(x) = x^3 - 3x^2 + 1$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f''$</div>$f' = 3x^2 - 6x$, $f'' = 6x - 6 = 6(x-1)$.</div>
+    <div class="step" data-n="2"><div class="what">$f'' = 0$</div>$x = 1$.</div>
+    <div class="step" data-n="3"><div class="what">Schimbare de semn</div>$f''<0$ pentru $x<1$, $f''>0$ pentru $x>1$ ⇒ inflexiune în $x=1$.</div>
+    <div class="step" data-n="4"><div class="what">Valoare</div>$f(1) = 1 - 3 + 1 = -1$. Punct: $(1, -1)$.</div>
+    <div class="final">Inflexiune: $(1, -1)$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">35</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Folosind l'Hôpital, calculați $\displaystyle\lim_{x\to 0}\dfrac{e^x - 1 - x}{x^2}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$\dfrac{0}{0}$</div>$e^0 - 1 - 0 = 0$, $0^2 = 0$.</div>
+    <div class="step" data-n="2"><div class="what">l'Hôpital</div>$\displaystyle\lim\dfrac{e^x - 1}{2x}$. Iar $\dfrac{0}{0}$.</div>
+    <div class="step" data-n="3"><div class="what">l'Hôpital sau remarcabilă</div>$\displaystyle\lim\dfrac{e^x}{2} = \dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">36</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Aflați maximul funcției $f(x) = \sin x + \cos x$ pe $[0, 2\pi]$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f'$</div>$f'(x) = \cos x - \sin x$.</div>
+    <div class="step" data-n="2"><div class="what">$f'(x) = 0$</div>$\cos x = \sin x \Rightarrow \tan x = 1 \Rightarrow x = \dfrac{\pi}{4}$ sau $x = \dfrac{5\pi}{4}$.</div>
+    <div class="step" data-n="3"><div class="what">Valori</div>$f(\pi/4) = \dfrac{\sqrt 2}{2} + \dfrac{\sqrt 2}{2} = \sqrt 2$.<br>$f(5\pi/4) = -\sqrt 2$.<br>$f(0) = 1$, $f(2\pi) = 1$.</div>
+    <div class="step" data-n="4"><div class="what">Concluzie</div>Max = $\sqrt 2$ în $x = \dfrac{\pi}{4}$. Min = $-\sqrt 2$ în $x = \dfrac{5\pi}{4}$.</div>
+    <div class="final">Max $= \sqrt 2$ în $\pi/4$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">37</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Arătați că funcția $f(x) = x + \dfrac{1}{x}$ are valoarea minimă 2 pe $(0, +\infty)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f'(x) = 1 - \dfrac{1}{x^2}$</div>$f'(x) = 0 \Leftrightarrow x = 1$ (pe $(0,\infty)$).</div>
+    <div class="step" data-n="2"><div class="what">Semn</div>$x<1$: $f'<0$. $x>1$: $f'>0$ ⇒ min în $x=1$.</div>
+    <div class="step" data-n="3"><div class="what">$f(1) = 1 + 1 = 2$</div></div>
+    <div class="final">Min absolut = 2 în $x = 1$ ⇒ $x + \dfrac{1}{x}\ge 2$ pentru $x > 0$ (AM-GM).</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">38</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Aflați aria maximă a unui dreptunghi înscris într-un semicerc de rază 1.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Modelare</div>Semicerc cu centrul în origine, raza 1, $y\ge 0$. Dreptunghi cu vârfurile $(\pm x, 0)$ și $(\pm x, y)$ unde $x^2+y^2=1$, $0<x<1$.</div>
+    <div class="step" data-n="2"><div class="what">Aria</div>$A(x) = 2x\cdot y = 2x\sqrt{1-x^2}$.</div>
+    <div class="step" data-n="3"><div class="what">$A'$</div>$A'(x) = 2\sqrt{1-x^2} + 2x\cdot \dfrac{-x}{\sqrt{1-x^2}} = \dfrac{2(1-x^2) - 2x^2}{\sqrt{1-x^2}} = \dfrac{2 - 4x^2}{\sqrt{1-x^2}}$.</div>
+    <div class="step" data-n="4"><div class="what">$A' = 0$</div>$2 - 4x^2 = 0 \Rightarrow x = \dfrac{1}{\sqrt 2}$.</div>
+    <div class="step" data-n="5"><div class="what">Aria max</div>$A\left(\dfrac{1}{\sqrt 2}\right) = 2\cdot \dfrac{1}{\sqrt 2}\cdot \dfrac{1}{\sqrt 2} = 1$.</div>
+    <div class="final">Aria maximă = 1.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">39</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Studiați convexitatea $f(x) = \ln(1+x^2)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">$f'$</div>$f'(x) = \dfrac{2x}{1+x^2}$.</div>
+    <div class="step" data-n="2"><div class="what">$f''$ (cât)</div>$f''(x) = \dfrac{2(1+x^2) - 2x\cdot 2x}{(1+x^2)^2} = \dfrac{2 - 2x^2}{(1+x^2)^2} = \dfrac{2(1-x^2)}{(1+x^2)^2}$.</div>
+    <div class="step" data-n="3"><div class="what">Semn</div>$f''>0 \Leftrightarrow |x|<1$. ⇒ Convexă pe $(-1, 1)$, concavă pe $|x|>1$.</div>
+    <div class="step" data-n="4"><div class="what">Inflexiuni</div>$x = \pm 1$. $f(\pm 1) = \ln 2$.</div>
+    <div class="final">Inflexiuni: $(\pm 1, \ln 2)$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">40</span><span class="src adm">Culegere avansat</span></div>
+  <div class="prob">Folosind teorema lui Lagrange, demonstrați că pentru orice $a>0$ și $n\in\mathbb{N}^*$, există $c\in (a, a+1)$ astfel ca $(a+1)^n - a^n = nc^{n-1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Aplicăm Lagrange pentru $f(x) = x^n$ pe $[a, a+1]$</div>$f$ continuă și derivabilă peste tot.<br>$\exists c\in (a, a+1)$: $\dfrac{f(a+1) - f(a)}{(a+1) - a} = f'(c)$.</div>
+    <div class="step" data-n="2"><div class="what">Calcul</div>$\dfrac{(a+1)^n - a^n}{1} = nc^{n-1}$ ⇒ $(a+1)^n - a^n = nc^{n-1}$.</div>
+    <div class="final">Demonstrat prin Lagrange. ✓</div>
+  </div></details>
+</div>
+
+<div style="text-align:center;padding:50px 30px;background:linear-gradient(135deg,rgba(65,244,255,0.10),rgba(185,92,255,0.10),rgba(255,92,224,0.10));border:1px solid var(--border);border-radius:24px;margin:50px 0;">
+  <h2 style="font-size:32px;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;">🎯 40 exerciții · Rolul derivatelor</h2>
+  <p style="color:var(--dim);max-width:600px;margin:0 auto 20px;font-size:15px;">Fermat · Rolle · Lagrange · l'Hôpital · Studiu complet.</p>
+  <a href="index.html" style="display:inline-block;margin-top:20px;padding:12px 30px;background:linear-gradient(135deg,var(--c1),var(--c4));color:var(--bg);font-weight:700;text-decoration:none;border-radius:30px;letter-spacing:2px;">⌂ Înapoi la Index</a>
+</div>
+
+</main>
+</body>
+</html>

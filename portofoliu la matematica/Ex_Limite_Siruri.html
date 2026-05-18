@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exerciții · Limite de Șiruri · Ghinea Andrei</title>
+<script>window.MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#07091a;--paper:rgba(255,255,255,0.03);--text:#e8ecff;--dim:#a4adcf;--c1:#41f4ff;--c5:#ffd86b;--c4:#ff5ce0;--c6:#5cffaf;--c8:#ff5c7a;--c3:#b95cff;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.65;padding:0;min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(65,244,255,0.13),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(185,92,255,0.12),transparent 50%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(65,244,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(65,244,255,0.04) 1px,transparent 1px);background-size:40px 40px;}
+nav{position:sticky;top:0;background:rgba(7,9,26,0.92);backdrop-filter:blur(20px);padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);z-index:100;}
+nav .brand{font-weight:800;background:linear-gradient(90deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;transition:all .2s;border:1px solid transparent;}
+nav a:hover{color:var(--c1);border-color:var(--c1);}
+main{max-width:1100px;margin:0 auto;padding:20px;}
+.header{text-align:center;padding:50px 24px;background:linear-gradient(135deg,rgba(65,244,255,0.12),rgba(185,92,255,0.10));border:1px solid var(--border);border-radius:24px;margin-bottom:30px;}
+.header h1{font-size:46px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,var(--c1),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.header .sub{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;}
+.header .info{margin-top:24px;font-size:14px;color:var(--dim);padding:14px 22px;background:rgba(255,255,255,0.04);border-radius:12px;display:inline-block;}
+.header .info b{color:var(--c5);}
+.section-title{font-size:24px;font-weight:800;padding:14px 24px;background:linear-gradient(90deg,rgba(65,244,255,0.20),rgba(185,92,255,0.10),transparent);border-left:5px solid var(--c1);border-radius:0 14px 14px 0;margin:40px 0 20px;letter-spacing:1px;}
+.section-title.bac{background:linear-gradient(90deg,rgba(255,216,107,0.20),rgba(255,92,224,0.10),transparent);border-left-color:var(--c5);}
+.section-title.atm{background:linear-gradient(90deg,rgba(255,92,122,0.20),rgba(255,216,107,0.10),transparent);border-left-color:var(--c8);}
+.section-title.adm{background:linear-gradient(90deg,rgba(255,92,224,0.20),rgba(185,92,255,0.10),transparent);border-left-color:var(--c4);}
+.ex{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--c1);border-radius:14px;padding:20px 26px;margin:18px 0;transition:all 0.25s;}
+.ex:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.ex.bac{border-left-color:var(--c5);background:rgba(255,216,107,0.04);}
+.ex.atm{border-left-color:var(--c8);background:rgba(255,92,122,0.04);}
+.ex.adm{border-left-color:var(--c4);background:rgba(255,92,224,0.04);}
+.ex .header-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ex .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;letter-spacing:1px;}
+.ex.bac .num{background:linear-gradient(135deg,var(--c5),var(--c4));}
+.ex.atm .num{background:linear-gradient(135deg,var(--c8),var(--c5));}
+.ex.adm .num{background:linear-gradient(135deg,var(--c4),var(--c3));}
+.ex .src{font-size:10px;color:var(--c5);padding:3px 10px;border-radius:8px;background:rgba(255,216,107,0.10);border:1px solid rgba(255,216,107,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.ex .src.atm{color:var(--c8);background:rgba(255,92,122,0.10);border-color:rgba(255,92,122,0.3);}
+.ex .src.adm{color:var(--c4);background:rgba(255,92,224,0.10);border-color:rgba(255,92,224,0.3);}
+.prob{font-size:16px;margin-bottom:6px;}
+.sol-btn{margin-top:10px;cursor:pointer;font-size:12px;color:var(--c1);font-weight:700;padding:6px 14px;display:inline-block;border:1px solid var(--c1);border-radius:10px;list-style:none;letter-spacing:1.5px;}
+.sol-btn::-webkit-details-marker{display:none;}
+.sol-btn::before{content:'▶ ';font-size:10px;}
+details[open] .sol-btn::before{content:'▼ ';}
+.sol-btn:hover{background:rgba(65,244,255,0.10);}
+.sol{margin-top:14px;padding:18px 22px;background:rgba(65,244,255,0.04);border-left:3px solid var(--c1);border-radius:8px;}
+.step{margin:12px 0;padding:14px 16px 14px 50px;background:rgba(255,255,255,0.04);border-radius:10px;position:relative;border:1px solid rgba(255,255,255,0.06);}
+.step:hover{border-color:var(--c1);}
+.step::before{content:attr(data-n);position:absolute;left:12px;top:14px;width:28px;height:28px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 12px rgba(65,244,255,0.4);}
+.step .what{font-weight:700;color:var(--c1);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.step .why{color:var(--dim);font-style:italic;font-size:13px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(255,216,107,0.4);}
+.step .why::before{content:'💡 ';}
+.final{margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,rgba(92,255,175,0.10),rgba(65,244,255,0.06));border:1px solid rgba(92,255,175,0.3);border-radius:10px;text-align:center;font-weight:700;}
+.final::before{content:'✓ ';color:var(--c6);}
+.note{margin:10px 0;padding:10px 14px;background:rgba(255,216,107,0.06);border-left:3px solid var(--c5);border-radius:0 8px 8px 0;font-size:13px;color:var(--text);}
+.note::before{content:'📌 ';color:var(--c5);}
+@media(max-width:600px){main{padding:12px;}.header h1{font-size:32px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">📈 Limite de Șiruri</span>
+  <a href="index.html">⌂ Index</a>
+  <a href="Portofoliu_Analiza.html">∫ Analiză</a>
+  <a href="Ex_Limite_Functii.html">📐 Limite Funcții</a>
+  <a href="Ex_Derivate.html">⚡ Derivate</a>
+</nav>
+
+<main>
+
+<div class="header">
+  <h1>LIMITE DE ȘIRURI</h1>
+  <div class="sub">Exerciții explicate pas cu pas · Ghinea Andrei</div>
+  <div class="info">📚 <b>40 exerciții</b> cu fiecare pas justificat<br>🎯 Standard · BAC · ATM · Culegere</div>
+</div>
+
+<div class="section-title">📘 Exerciții Standard</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">1</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{3n^2+2n-1}{5n^2-n+4}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Identificăm forma</div>$n\to\infty$ ⇒ numărător $\to\infty$, numitor $\to\infty$. Forma $\dfrac{\infty}{\infty}$.<div class="why">Nedeterminare la fracții raționale ⇒ comparăm gradele.</div></div>
+    <div class="step" data-n="2"><div class="what">Gradele și regula</div>Sus = 2, jos = 2. Egale ⇒ limita = raportul coeficienților dominanți.<div class="why">Când gradele sunt egale, termenii dominanți "domină" tot — restul devin neglijabili la infinit.</div></div>
+    <div class="step" data-n="3"><div class="what">Demonstrăm prin împărțire</div>Împărțim sus și jos cu $n^2$:<br>$\dfrac{3 + \frac{2}{n} - \frac{1}{n^2}}{5 - \frac{1}{n} + \frac{4}{n^2}}\to \dfrac{3+0-0}{5-0+0} = \dfrac{3}{5}$.</div>
+    <div class="final">$L = \dfrac{3}{5}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">2</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n^3-2n^2+1}{2n^3+5n-3}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma și gradele</div>$\dfrac{\infty}{\infty}$. Sus grad 3, jos grad 3. Egale.</div>
+    <div class="step" data-n="2"><div class="what">Aplicăm regula</div>Raport coef. dominanți: $\dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">3</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n^2+5}{n^3+1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma și gradele</div>$\dfrac{\infty}{\infty}$. Sus = 2, jos = 3. <b>Sus < jos</b>.<div class="why">Când gradul numărătorului e mai mic, numitorul "câștigă" (crește mai repede) ⇒ raportul tinde la 0.</div></div>
+    <div class="step" data-n="2"><div class="what">Demonstrăm</div>Împărțim cu $n^3$ (puterea cea mai mare):<br>$\dfrac{\frac{1}{n} + \frac{5}{n^3}}{1 + \frac{1}{n^3}}\to \dfrac{0+0}{1+0} = 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">4</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{2n^3-n}{n^2+1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma și gradele</div>$\dfrac{\infty}{\infty}$. Sus = 3, jos = 2. <b>Sus > jos</b>.<div class="why">Numărătorul "câștigă" ⇒ limita este $\pm\infty$ în funcție de semnul raportului coef. dominanți.</div></div>
+    <div class="step" data-n="2"><div class="what">Semnul</div>Raport coef. dom.: $\dfrac{2}{1} = 2 > 0$ ⇒ $+\infty$.</div>
+    <div class="step" data-n="3"><div class="what">Demonstrăm</div>Împărțim cu $n^2$: $\dfrac{2n - \frac{1}{n}}{1 + \frac{1}{n^2}}\to \dfrac{+\infty}{1} = +\infty$.</div>
+    <div class="final">$L = +\infty$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">5</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+n}-n\bigr)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Identificăm forma</div>$\sqrt{n^2+n}\to+\infty$, $n\to+\infty$. Forma $\infty - \infty$.<div class="why">Nedeterminare. Trucul standard: înmulțim cu conjugatul.</div></div>
+    <div class="step" data-n="2"><div class="what">Înmulțim cu conjugatul</div>$\sqrt{n^2+n} - n = \dfrac{(\sqrt{n^2+n}-n)(\sqrt{n^2+n}+n)}{\sqrt{n^2+n}+n} = \dfrac{(n^2+n)-n^2}{\sqrt{n^2+n}+n} = \dfrac{n}{\sqrt{n^2+n}+n}$.<div class="why">Folosim $(a-b)(a+b) = a^2-b^2$. Scapă de radical.</div></div>
+    <div class="step" data-n="3"><div class="what">Împărțim cu $n$</div>$\dfrac{1}{\sqrt{1+\frac{1}{n}}+1}\to \dfrac{1}{1+1} = \dfrac{1}{2}$.<div class="why">$\sqrt{n^2+n} = n\sqrt{1+1/n}$ pentru $n>0$.</div></div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">6</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(1 + \dfrac{2}{n}\right)^n$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma</div>Baza $\to 1$, exponentul $\to\infty$. Forma $1^\infty$ — nedeterminare.</div>
+    <div class="step" data-n="2"><div class="what">Limita remarcabilă</div>$\displaystyle\lim_{n\to\infty}\left(1+\dfrac{x}{n}\right)^n = e^x$ — formulă obligatorie.<div class="why">Generalizarea numărului $e$. Pentru $x=1$ obținem limita clasică $e$.</div></div>
+    <div class="step" data-n="3"><div class="what">Aplicăm cu $x=2$</div>$L = e^2$.</div>
+    <div class="final">$L = e^2$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">7</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{n+1}{n-1}\right)^n$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma</div>$\dfrac{n+1}{n-1}\to 1$, $n\to\infty$. $1^\infty$.</div>
+    <div class="step" data-n="2"><div class="what">Aducem la forma cunoscută</div>$\dfrac{n+1}{n-1} = 1 + \dfrac{2}{n-1}$.<div class="why">Vrem să arate ca $1 + \frac{x}{n}$ pentru a aplica limita remarcabilă.</div></div>
+    <div class="step" data-n="3"><div class="what">Manipulare exponent</div>$\left(1+\dfrac{2}{n-1}\right)^n = \left(1+\dfrac{2}{n-1}\right)^{n-1} \cdot \left(1+\dfrac{2}{n-1}\right)$.</div>
+    <div class="step" data-n="4"><div class="what">Aplicăm limita</div>$\left(1+\dfrac{2}{n-1}\right)^{n-1}\to e^2$ (cu substituție $m=n-1$).<br>$\left(1+\dfrac{2}{n-1}\right)\to 1$.<br>Produs: $e^2\cdot 1 = e^2$.</div>
+    <div class="final">$L = e^2$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">8</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{2^n + 3^n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Scoatem termenul dominant</div>$2^n + 3^n = 3^n\left(\left(\dfrac{2}{3}\right)^n + 1\right)$.<div class="why">$3^n$ "domină" pentru că $3>2$. Scoaterea factorului dominant simplifică limita.</div></div>
+    <div class="step" data-n="2"><div class="what">Aplicăm radicalul</div>$\sqrt[n]{3^n\left(\left(\frac{2}{3}\right)^n+1\right)} = 3\cdot \sqrt[n]{\left(\frac{2}{3}\right)^n + 1}$.</div>
+    <div class="step" data-n="3"><div class="what">Limita radicalului</div>$\left(\frac{2}{3}\right)^n\to 0$, deci $\sqrt[n]{0+1}\to 1$.<br>$L = 3\cdot 1 = 3$.<div class="why">Regulă generală: $\sqrt[n]{a_1^n+\ldots+a_k^n}\to \max(a_i)$.</div></div>
+    <div class="final">$L = 3$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">9</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{\sin n}{n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Aplicăm criteriul cleștelui</div>$-1 \le \sin n \le 1$ pentru orice $n$.<div class="why">Sinusul e mărginit între $-1$ și $1$. Putem "prinde" expresia între două șiruri care merg la 0.</div></div>
+    <div class="step" data-n="2"><div class="what">Împărțim cu $n$ (pozitiv)</div>$-\dfrac{1}{n} \le \dfrac{\sin n}{n} \le \dfrac{1}{n}$.</div>
+    <div class="step" data-n="3"><div class="what">Limitele marginilor</div>$-\dfrac{1}{n}\to 0$ și $\dfrac{1}{n}\to 0$.<br>Prin teorema cleștelui, $\dfrac{\sin n}{n}\to 0$.<div class="why">⚠️ Atenție: nu confunda cu $\lim_{x\to 0}\frac{\sin x}{x}=1$ — aceea e pentru $x\to 0$, NU $x\to\infty$.</div></div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">10</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1+2+3+\cdots+n}{n^2}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Formula sumei</div>$1+2+\cdots+n = \dfrac{n(n+1)}{2}$.<div class="why">Sumă a unei p.a. cu $a_1=1$, $r=1$, $n$ termeni.</div></div>
+    <div class="step" data-n="2"><div class="what">Înlocuim</div>$\dfrac{n(n+1)/2}{n^2} = \dfrac{n(n+1)}{2n^2} = \dfrac{n+1}{2n}$.</div>
+    <div class="step" data-n="3"><div class="what">Limită</div>$\dfrac{n+1}{2n} = \dfrac{1+1/n}{2}\to \dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">11</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1^2+2^2+\cdots+n^2}{n^3}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Formula sumei pătratelor</div>$1^2+2^2+\cdots+n^2 = \dfrac{n(n+1)(2n+1)}{6}$.<div class="why">Formulă clasică pentru suma pătratelor primelor $n$ numere naturale.</div></div>
+    <div class="step" data-n="2"><div class="what">Înlocuim</div>$\dfrac{n(n+1)(2n+1)}{6n^3}$.</div>
+    <div class="step" data-n="3"><div class="what">Termenul dominant</div>Sus: $n\cdot n\cdot 2n = 2n^3$. Jos: $6n^3$. Raport: $\dfrac{2}{6}=\dfrac{1}{3}$.</div>
+    <div class="final">$L = \dfrac{1}{3}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">12</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n!}{n^n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Limită remarcabilă</div>$\displaystyle\lim\dfrac{n!}{n^n} = 0$ — formulă obligatorie.<div class="why">$n^n = n\cdot n\cdot \ldots\cdot n$ ($n$ factori, toți egali cu $n$). $n! = 1\cdot 2\cdot 3\cdot \ldots\cdot n$. $n^n$ crește mult mai repede.</div></div>
+    <div class="step" data-n="2"><div class="what">Demonstrație</div>$\dfrac{n!}{n^n} = \dfrac{1\cdot 2\cdot 3\cdots n}{n\cdot n\cdots n} = \dfrac{1}{n}\cdot \dfrac{2}{n}\cdot \ldots\cdot \dfrac{n}{n} \le \dfrac{1}{n}\to 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">13</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Limită remarcabilă</div>$\displaystyle\lim\sqrt[n]{n} = 1$.<div class="why">$\sqrt[n]{n} = n^{1/n} = e^{\ln n/n}$. Iar $\dfrac{\ln n}{n}\to 0$ ⇒ $e^0 = 1$.</div></div>
+    <div class="final">$L = 1$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">14</span></div>
+  <div class="prob">Studiați convergența șirului $a_1 = 1$, $a_{n+1} = \sqrt{2+a_n}$ și calculați limita.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Strategie</div>Arătăm că șirul e monoton și mărginit ⇒ convergent (Weierstrass). Apoi trecem la limită în recurență.</div>
+    <div class="step" data-n="2"><div class="what">Mărginire superioară (inducție)</div>P(1): $a_1=1<2$ ✓. Presupun $a_n<2$. Atunci $2+a_n<4$, deci $\sqrt{2+a_n}<2$ ⇒ $a_{n+1}<2$ ✓.<div class="why">Inducția demonstrează că $a_n<2$ pentru orice $n$.</div></div>
+    <div class="step" data-n="3"><div class="what">Monotonie</div>$a_2 = \sqrt{3}\approx 1{,}73 > 1 = a_1$.<br>Inducție: dacă $a_{n+1}>a_n$, atunci $2+a_{n+1}>2+a_n$ ⇒ $\sqrt{2+a_{n+1}}>\sqrt{2+a_n}$ ⇒ $a_{n+2}>a_{n+1}$.<br>⇒ Strict crescător.</div>
+    <div class="step" data-n="4"><div class="what">Convergența</div>Monoton + mărginit ⇒ convergent (Weierstrass). Fie $\ell = \lim a_n$.</div>
+    <div class="step" data-n="5"><div class="what">Calculăm limita</div>Trecem la limită în $a_{n+1} = \sqrt{2+a_n}$: $\ell = \sqrt{2+\ell}$ ⇒ $\ell^2 = 2+\ell$ ⇒ $\ell^2 - \ell - 2 = 0$ ⇒ $(\ell-2)(\ell+1)=0$.<br>$\ell \ge 0$ ⇒ $\ell = 2$.</div>
+    <div class="final">$\ell = 2$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">15</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{1\cdot 2}+\dfrac{1}{2\cdot 3}+\cdots+\dfrac{1}{n(n+1)}\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Trucul descompunerii</div>$\dfrac{1}{k(k+1)} = \dfrac{1}{k} - \dfrac{1}{k+1}$.<div class="why">Descompunere în fracții simple — face suma să se "telescoreze".</div></div>
+    <div class="step" data-n="2"><div class="what">Sumă telescopică</div>$S_n = (1-\frac{1}{2}) + (\frac{1}{2}-\frac{1}{3}) + \cdots + (\frac{1}{n}-\frac{1}{n+1})$.<br>Termenii intermediari se anulează: $S_n = 1 - \dfrac{1}{n+1}$.</div>
+    <div class="step" data-n="3"><div class="what">Limită</div>$1 - \dfrac{1}{n+1}\to 1 - 0 = 1$.</div>
+    <div class="final">$L = 1$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">16</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{2^n+3^n}{2^{n+1}+3^{n+1}}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Scoatem $3^n$ comun</div>Sus: $3^n((\frac{2}{3})^n + 1)$. Jos: $3^{n+1}((\frac{2}{3})^{n+1} + 1) = 3\cdot 3^n((\frac{2}{3})^{n+1}+1)$.</div>
+    <div class="step" data-n="2"><div class="what">Simplificăm $3^n$</div>$\dfrac{(\frac{2}{3})^n+1}{3((\frac{2}{3})^{n+1}+1)}$.</div>
+    <div class="step" data-n="3"><div class="what">Limită</div>$(\frac{2}{3})^n\to 0$ ⇒ $\dfrac{0+1}{3(0+1)} = \dfrac{1}{3}$.</div>
+    <div class="final">$L = \dfrac{1}{3}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">17</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n!}{(n+1)! - n!}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Scoatem $n!$ la numitor</div>$(n+1)! - n! = (n+1)n! - n! = n!\bigl[(n+1) - 1\bigr] = n!\cdot n$.</div>
+    <div class="step" data-n="2"><div class="what">Simplificăm</div>$\dfrac{n!}{n!\cdot n} = \dfrac{1}{n}\to 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">18</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{\ln n}{n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Limită remarcabilă</div>$\displaystyle\lim\dfrac{\ln n}{n} = 0$.<div class="why">Logaritmul crește MULT mai încet decât $n$. Demonstrabil prin l'Hôpital sau direct.</div></div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">19</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\sqrt{n^2+3n+1} - n\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $\infty-\infty$ ⇒ conjugat</div>$\sqrt{n^2+3n+1} - n = \dfrac{(n^2+3n+1)-n^2}{\sqrt{n^2+3n+1}+n} = \dfrac{3n+1}{\sqrt{n^2+3n+1}+n}$.</div>
+    <div class="step" data-n="2"><div class="what">Împărțim cu $n$</div>$\dfrac{3 + \frac{1}{n}}{\sqrt{1+\frac{3}{n}+\frac{1}{n^2}}+1}\to \dfrac{3}{1+1}=\dfrac{3}{2}$.</div>
+    <div class="final">$L = \dfrac{3}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="header-line"><span class="num">20</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\sqrt[3]{n^3+n^2}-n\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Folosim $a-b=\dfrac{a^3-b^3}{a^2+ab+b^2}$</div>Cu $a=\sqrt[3]{n^3+n^2}$, $b=n$: $a^3-b^3 = n^3+n^2-n^3 = n^2$.</div>
+    <div class="step" data-n="2"><div class="what">Forma</div>$\dfrac{n^2}{\sqrt[3]{(n^3+n^2)^2}+n\sqrt[3]{n^3+n^2}+n^2}$.</div>
+    <div class="step" data-n="3"><div class="what">Termen dominant</div>Toți termenii din numitor sunt $\sim n^2$ ⇒ numitor $\sim 3n^2$.<br>$\dfrac{n^2}{3n^2} = \dfrac{1}{3}$.</div>
+    <div class="final">$L = \dfrac{1}{3}$</div>
+  </div></details>
+</div>
+
+<!-- BAC -->
+<div class="section-title bac">🎓 Exerciții BAC reale</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">21</span><span class="src">BAC subiect II ex.3 tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1+\frac{1}{2}+\frac{1}{4}+\cdots+\frac{1}{2^n}}{1+\frac{1}{3}+\frac{1}{9}+\cdots+\frac{1}{3^n}}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Recunoaștem p.g.</div>Sus: p.g. cu $b_1=1$, $q=\frac{1}{2}$. Jos: p.g. cu $b_1=1$, $q=\frac{1}{3}$.</div>
+    <div class="step" data-n="2"><div class="what">Sume parțiale</div>Sus: $S_n^{(1)} = \dfrac{1-(1/2)^{n+1}}{1-1/2} = 2(1-(1/2)^{n+1})$.<br>Jos: $S_n^{(2)} = \dfrac{1-(1/3)^{n+1}}{1-1/3} = \dfrac{3}{2}(1-(1/3)^{n+1})$.</div>
+    <div class="step" data-n="3"><div class="what">Limită</div>$(1/2)^{n+1}\to 0$, $(1/3)^{n+1}\to 0$ ⇒ $S^{(1)}\to 2$, $S^{(2)}\to \dfrac{3}{2}$.<br>Raport: $\dfrac{2}{3/2} = \dfrac{4}{3}$.</div>
+    <div class="final">$L = \dfrac{4}{3}$</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">22</span><span class="src">BAC tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1+2+3+\cdots+n}{1+3+5+\cdots+(2n-1)}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Calculăm sumele</div>Sus: $1+2+\cdots+n = \dfrac{n(n+1)}{2}$.<br>Jos: suma primelor $n$ numere impare = $n^2$.<div class="why">Formulă clasică: $1+3+5+\cdots+(2n-1) = n^2$.</div></div>
+    <div class="step" data-n="2"><div class="what">Raport</div>$\dfrac{n(n+1)/2}{n^2} = \dfrac{n+1}{2n}\to \dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">23</span><span class="src">BAC subiect I tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n^2-3n+2}{n^2+1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $\dfrac{\infty}{\infty}$ — grade egale</div>Sus grad 2, jos grad 2. Raport coef. dom.: $\dfrac{1}{1} = 1$.</div>
+    <div class="final">$L = 1$</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">24</span><span class="src">BAC tip</span></div>
+  <div class="prob">Studiați convergența șirului $a_n = \dfrac{n+(-1)^n}{n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Separăm</div>$a_n = 1 + \dfrac{(-1)^n}{n}$.</div>
+    <div class="step" data-n="2"><div class="what">Cleștele pentru partea oscilantă</div>$\left|\dfrac{(-1)^n}{n}\right| = \dfrac{1}{n}\to 0$ ⇒ $\dfrac{(-1)^n}{n}\to 0$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$a_n\to 1+0 = 1$. Șirul este convergent.</div>
+    <div class="final">Convergent, $\lim a_n = 1$.</div>
+  </div></details>
+</div>
+
+<div class="ex bac">
+  <div class="header-line"><span class="num">25</span><span class="src">BAC simulare</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{n^2+1}{n^2-1}\right)^{n^2}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $1^\infty$</div>$\dfrac{n^2+1}{n^2-1}\to 1$, $n^2\to\infty$.</div>
+    <div class="step" data-n="2"><div class="what">Aducem la forma cunoscută</div>$\dfrac{n^2+1}{n^2-1} = 1 + \dfrac{2}{n^2-1}$.</div>
+    <div class="step" data-n="3"><div class="what">Substituție</div>Notăm $m = n^2 - 1$. Atunci $n^2 = m+1$.<br>$\left(1+\dfrac{2}{m}\right)^{m+1} = \left(1+\dfrac{2}{m}\right)^m\cdot \left(1+\dfrac{2}{m}\right)\to e^2\cdot 1 = e^2$.</div>
+    <div class="final">$L = e^2$</div>
+  </div></details>
+</div>
+
+<!-- ATM -->
+<div class="section-title atm">⚔️ ATM / Politehnica · Avansate</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">26</span><span class="src atm">ATM tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{n^2+1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Criteriul raportului → rădăcină</div>Dacă $a_n>0$ și $\displaystyle\lim\dfrac{a_{n+1}}{a_n} = \ell$, atunci $\lim\sqrt[n]{a_n}=\ell$.<div class="why">Criteriu fundamental — leagă raporturi de rădăcini.</div></div>
+    <div class="step" data-n="2"><div class="what">Calculăm raportul</div>$\dfrac{(n+1)^2+1}{n^2+1}\to 1$ (grade egale).</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$\sqrt[n]{n^2+1}\to 1$.</div>
+    <div class="final">$L = 1$</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">27</span><span class="src atm">ATM tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n}{2^n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Compară creșterile</div>Exponențialul $2^n$ "bate" polinomul $n$.<div class="why">Regulă: $\dfrac{n^a}{q^n}\to 0$ pentru $|q|>1$, orice $a$.</div></div>
+    <div class="step" data-n="2"><div class="what">Demonstrație prin raport</div>$\dfrac{(n+1)/2^{n+1}}{n/2^n} = \dfrac{n+1}{2n}\to \dfrac{1}{2} < 1$.<br>Raport $<1$ asimptotic ⇒ șirul $\to 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">28</span><span class="src atm">Politehnica tip</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n+1}+\dfrac{1}{n+2}+\cdots+\dfrac{1}{2n}\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Recunoaștem suma Riemann</div>$S_n = \sum_{k=1}^{n}\dfrac{1}{n+k} = \dfrac{1}{n}\sum_{k=1}^{n}\dfrac{1}{1+k/n}$.<div class="why">Formă specifică unei sume Riemann pentru $\int_0^1\dfrac{1}{1+x}dx$.</div></div>
+    <div class="step" data-n="2"><div class="what">Integrala</div>$\displaystyle\int_0^1\dfrac{1}{1+x}dx = \ln(1+x)\Big|_0^1 = \ln 2$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$S_n\to \ln 2$.</div>
+    <div class="final">$L = \ln 2$</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">29</span><span class="src atm">ATM tip</span></div>
+  <div class="prob">Studiați convergența șirului $a_n = \dfrac{n!}{n^n}$ și calculați limita.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Raport</div>$\dfrac{a_{n+1}}{a_n} = \dfrac{(n+1)!}{(n+1)^{n+1}}\cdot \dfrac{n^n}{n!} = \dfrac{n+1}{(n+1)^{n+1}}\cdot n^n = \dfrac{n^n}{(n+1)^n} = \dfrac{1}{(1+1/n)^n}$.</div>
+    <div class="step" data-n="2"><div class="what">Limita raportului</div>$(1+1/n)^n\to e$ ⇒ raport $\to \dfrac{1}{e} < 1$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>Raport $<1$ ⇒ șirul scade strict pentru $n$ mare, $a_n>0$ ⇒ convergent. Limita = 0 (formulă remarcabilă).</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex atm">
+  <div class="header-line"><span class="num">30</span><span class="src atm">ATM tip avansat</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{\dfrac{n!}{n^n}}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Criteriul raportului → rădăcină</div>Din exercițiul 29, raportul $\to \dfrac{1}{e}$.</div>
+    <div class="step" data-n="2"><div class="what">Aplicăm criteriul</div>$\sqrt[n]{\dfrac{n!}{n^n}}\to \dfrac{1}{e}$.</div>
+    <div class="final">$L = \dfrac{1}{e}$</div>
+  </div></details>
+</div>
+
+<!-- CULEGERE -->
+<div class="section-title adm">📚 Culegere · Pas cu Pas / 4MC</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">31</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Arătați că șirul $a_n = \left(1+\dfrac{1}{n}\right)^n$ este strict crescător.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Folosim inegalitatea AM-GM sau binom</div>Aplicăm inegalitatea Bernoulli sau dezvoltarea binomială și demonstrăm că $a_{n+1} > a_n$.<div class="why">Demonstrația clasică folosește inegalitatea $(1+x)^n \ge 1 + nx$ pentru $x > -1$.</div></div>
+    <div class="step" data-n="2"><div class="what">Calcul raport</div>$\dfrac{a_{n+1}}{a_n}$ se reduce, prin manipulare algebrică, la o expresie $> 1$ pentru orice $n\ge 1$.</div>
+    <div class="step" data-n="3"><div class="what">Concluzie</div>$a_{n+1}/a_n > 1$ ⇒ $a_{n+1} > a_n$ ⇒ strict crescător. Combinat cu $a_n < 3$ ⇒ convergent la $e$.</div>
+    <div class="final">Strict crescător; limita $= e$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">32</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1+\sqrt{2}+\sqrt{3}+\cdots+\sqrt{n}}{n\sqrt{n}}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Sumă Riemann</div>$\dfrac{1}{n\sqrt{n}}\sum_{k=1}^{n}\sqrt{k} = \dfrac{1}{n}\sum_{k=1}^{n}\sqrt{\dfrac{k}{n}}\to \int_0^1 \sqrt{x}dx$.</div>
+    <div class="step" data-n="2"><div class="what">Integrală</div>$\int_0^1 x^{1/2}dx = \dfrac{x^{3/2}}{3/2}\Big|_0^1 = \dfrac{2}{3}$.</div>
+    <div class="final">$L = \dfrac{2}{3}$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">33</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{2^n}{n!}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Raport</div>$\dfrac{2^{n+1}/(n+1)!}{2^n/n!} = \dfrac{2}{n+1}\to 0$.</div>
+    <div class="step" data-n="2"><div class="what">Concluzie</div>Raport $\to 0 < 1$ ⇒ $\dfrac{2^n}{n!}\to 0$ (factoriala bate exponențialul).</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">34</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}n\sin\dfrac{1}{n}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Forma $\infty\cdot 0$</div>Notăm $x = \dfrac{1}{n}\to 0$.</div>
+    <div class="step" data-n="2"><div class="what">Rescriem</div>$n\sin\dfrac{1}{n} = \dfrac{\sin(1/n)}{1/n} = \dfrac{\sin x}{x}\to 1$.<div class="why">Limita remarcabilă $\dfrac{\sin x}{x}\to 1$ la $x\to 0$.</div></div>
+    <div class="final">$L = 1$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">35</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Studiați convergența și calculați limita $a_n = \dfrac{(-1)^n}{n+1}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Mărginire</div>$|a_n| = \dfrac{1}{n+1}\to 0$.</div>
+    <div class="step" data-n="2"><div class="what">Criteriul majorării</div>$|a_n - 0|\le \dfrac{1}{n+1}\to 0$ ⇒ $a_n\to 0$.<div class="why">Chiar dacă semnul oscilează, valoarea absolută merge la 0, deci șirul merge la 0.</div></div>
+    <div class="final">Convergent, $\lim a_n = 0$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">36</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\dfrac{(n+1)!+n!}{(n+2)!-(n+1)!}$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Factorizăm factorialele</div>Sus: $(n+1)!+n! = n!(n+1+1) = n!(n+2)$.<br>Jos: $(n+2)!-(n+1)! = (n+1)![(n+2)-1] = (n+1)!(n+1)$.</div>
+    <div class="step" data-n="2"><div class="what">Simplificăm</div>$\dfrac{n!(n+2)}{(n+1)!(n+1)} = \dfrac{n+2}{(n+1)(n+1)} = \dfrac{n+2}{(n+1)^2}$.</div>
+    <div class="step" data-n="3"><div class="what">Grade</div>Sus grad 1, jos grad 2. Sus < jos ⇒ limita $= 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">37</span><span class="src adm">Culegere avansat</span></div>
+  <div class="prob">Arătați că șirul $a_n = \dfrac{n+1}{n+2}$ este strict crescător și mărginit.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Rescriere</div>$a_n = 1 - \dfrac{1}{n+2}$.</div>
+    <div class="step" data-n="2"><div class="what">Monotonie</div>Cum $\dfrac{1}{n+2}$ scade strict, $-\dfrac{1}{n+2}$ crește strict ⇒ $a_n$ crește strict.</div>
+    <div class="step" data-n="3"><div class="what">Mărginire</div>$0 < \dfrac{1}{n+2}\le \dfrac{1}{3}$ ⇒ $\dfrac{2}{3}\le a_n < 1$.</div>
+    <div class="step" data-n="4"><div class="what">Limită</div>$\dfrac{1}{n+2}\to 0$ ⇒ $a_n\to 1$.</div>
+    <div class="final">Convergent (Weierstrass), $\lim a_n = 1$.</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">38</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{a^n+b^n}$, $a>b>0$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Scoatem $a^n$ comun</div>$\sqrt[n]{a^n(1+(b/a)^n)} = a\cdot \sqrt[n]{1+(b/a)^n}$.</div>
+    <div class="step" data-n="2"><div class="what">Limită</div>$(b/a)^n\to 0$ (deoarece $b<a$), $\sqrt[n]{1+0}\to 1$ ⇒ $L = a$.<div class="why">Cel mai mare termen "câștigă" sub radicalul de ordin $n$.</div></div>
+    <div class="final">$L = a = \max(a,b)$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">39</span><span class="src adm">Culegere</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n^2+1}+\dfrac{1}{n^2+2}+\cdots+\dfrac{1}{n^2+n}\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Cleștele</div>Fiecare termen $\dfrac{1}{n^2+k}$ pentru $k=1,\ldots,n$ verifică $\dfrac{1}{n^2+n}\le \dfrac{1}{n^2+k}\le \dfrac{1}{n^2+1}$.</div>
+    <div class="step" data-n="2"><div class="what">Suma</div>$\dfrac{n}{n^2+n}\le S_n\le \dfrac{n}{n^2+1}$.</div>
+    <div class="step" data-n="3"><div class="what">Limitele marginilor</div>$\dfrac{n}{n^2+n} = \dfrac{1}{n+1}\to 0$ și $\dfrac{n}{n^2+1}\to 0$.</div>
+    <div class="step" data-n="4"><div class="what">Concluzie</div>Prin cleștele, $S_n\to 0$.</div>
+    <div class="final">$L = 0$</div>
+  </div></details>
+</div>
+
+<div class="ex adm">
+  <div class="header-line"><span class="num">40</span><span class="src adm">Culegere avansat</span></div>
+  <div class="prob">Calculați $\displaystyle\lim_{n\to\infty}n\left(\sqrt{n^2+1}-n\right)$.</div>
+  <details><summary class="sol-btn">Vezi rezolvarea</summary>
+  <div class="sol">
+    <div class="step" data-n="1"><div class="what">Conjugat în paranteze</div>$\sqrt{n^2+1}-n = \dfrac{n^2+1-n^2}{\sqrt{n^2+1}+n} = \dfrac{1}{\sqrt{n^2+1}+n}$.</div>
+    <div class="step" data-n="2"><div class="what">Înmulțim cu $n$</div>$n\cdot \dfrac{1}{\sqrt{n^2+1}+n} = \dfrac{n}{\sqrt{n^2+1}+n}$.</div>
+    <div class="step" data-n="3"><div class="what">Împărțim cu $n$</div>$\dfrac{1}{\sqrt{1+\frac{1}{n^2}}+1}\to \dfrac{1}{1+1} = \dfrac{1}{2}$.</div>
+    <div class="final">$L = \dfrac{1}{2}$</div>
+  </div></details>
+</div>
+
+<div style="text-align:center;padding:50px 30px;background:linear-gradient(135deg,rgba(65,244,255,0.10),rgba(185,92,255,0.10),rgba(255,92,224,0.10));border:1px solid var(--border);border-radius:24px;margin:50px 0;">
+  <h2 style="font-size:32px;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;">📈 40 limite de șiruri · explicate complet</h2>
+  <p style="color:var(--dim);max-width:600px;margin:0 auto 20px;font-size:15px;">Fiecare pas justificat. Mix: standard, BAC real, ATM, culegere.</p>
+  <a href="index.html" style="display:inline-block;margin-top:20px;padding:12px 30px;background:linear-gradient(135deg,var(--c1),var(--c4));color:var(--bg);font-weight:700;text-decoration:none;border-radius:30px;letter-spacing:2px;">⌂ Înapoi la Index</a>
+</div>
+
+</main>
+</body>
+</html>

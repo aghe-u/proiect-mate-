@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuitate · Ghinea Andrei</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#07091a;--paper:rgba(255,255,255,0.03);--text:#e8ecff;--dim:#a4adcf;--c1:#41f4ff;--c5:#ffd86b;--c4:#ff5ce0;--c6:#5cffaf;--c8:#ff5c7a;--c3:#b95cff;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(65,244,255,0.13),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(185,92,255,0.12),transparent 50%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(65,244,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(65,244,255,0.04) 1px,transparent 1px);background-size:40px 40px;}
+nav{position:sticky;top:0;background:rgba(7,9,26,0.92);backdrop-filter:blur(20px);padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);z-index:100;}
+nav .brand{font-weight:800;background:linear-gradient(90deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;transition:all .2s;border:1px solid transparent;}
+nav a:hover{color:var(--c1);border-color:var(--c1);}
+main{max-width:1100px;margin:0 auto;padding:20px;}
+.header{text-align:center;padding:50px 24px;background:linear-gradient(135deg,rgba(65,244,255,0.12),rgba(185,92,255,0.10));border:1px solid var(--border);border-radius:24px;margin-bottom:30px;}
+.header h1{font-size:46px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,var(--c1),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.header .sub{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;}
+.section-title{font-size:24px;font-weight:800;padding:14px 24px;background:linear-gradient(90deg,rgba(65,244,255,0.20),rgba(185,92,255,0.10),transparent);border-left:5px solid var(--c1);border-radius:0 14px 14px 0;margin:40px 0 20px;letter-spacing:1px;}
+.section-title.bac{background:linear-gradient(90deg,rgba(255,216,107,0.20),rgba(255,92,224,0.10),transparent);border-left-color:var(--c5);}
+.section-title.atm{background:linear-gradient(90deg,rgba(255,92,122,0.20),rgba(255,216,107,0.10),transparent);border-left-color:var(--c8);}
+.section-title.adm{background:linear-gradient(90deg,rgba(255,92,224,0.20),rgba(185,92,255,0.10),transparent);border-left-color:var(--c4);}
+.ex{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--c1);border-radius:14px;padding:20px 26px;margin:18px 0;transition:all 0.25s;}
+.ex:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.ex.bac{border-left-color:var(--c5);background:rgba(255,216,107,0.04);}.ex.atm{border-left-color:var(--c8);background:rgba(255,92,122,0.04);}.ex.adm{border-left-color:var(--c4);background:rgba(255,92,224,0.04);}
+.ex .header-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ex .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;}
+.ex.bac .num{background:linear-gradient(135deg,var(--c5),var(--c4));}.ex.atm .num{background:linear-gradient(135deg,var(--c8),var(--c5));}.ex.adm .num{background:linear-gradient(135deg,var(--c4),var(--c3));}
+.ex .src{font-size:10px;color:var(--c5);padding:3px 10px;border-radius:8px;background:rgba(255,216,107,0.10);border:1px solid rgba(255,216,107,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.ex .src.atm{color:var(--c8);background:rgba(255,92,122,0.10);border-color:rgba(255,92,122,0.3);}.ex .src.adm{color:var(--c4);background:rgba(255,92,224,0.10);border-color:rgba(255,92,224,0.3);}
+.prob{font-size:16px;margin-bottom:6px;}
+.sol-btn{margin-top:10px;cursor:pointer;font-size:12px;color:var(--c1);font-weight:700;padding:6px 14px;display:inline-block;border:1px solid var(--c1);border-radius:10px;list-style:none;letter-spacing:1.5px;}
+.sol-btn::-webkit-details-marker{display:none;}.sol-btn::before{content:'▶ ';font-size:10px;}details[open] .sol-btn::before{content:'▼ ';}.sol-btn:hover{background:rgba(65,244,255,0.10);}
+.sol{margin-top:14px;padding:18px 22px;background:rgba(65,244,255,0.04);border-left:3px solid var(--c1);border-radius:8px;}
+.step{margin:12px 0;padding:14px 16px 14px 50px;background:rgba(255,255,255,0.04);border-radius:10px;position:relative;border:1px solid rgba(255,255,255,0.06);}
+.step::before{content:attr(data-n);position:absolute;left:12px;top:14px;width:28px;height:28px;background:linear-gradient(135deg,var(--c1),var(--c3));color:var(--bg);font-weight:800;font-size:13px;border-radius:50%;display:grid;place-items:center;}
+.step .what{font-weight:700;color:var(--c1);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.step .why{color:var(--dim);font-style:italic;font-size:13px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(255,216,107,0.4);}
+.step .why::before{content:'💡 ';}
+.final{margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,rgba(92,255,175,0.10),rgba(65,244,255,0.06));border:1px solid rgba(92,255,175,0.3);border-radius:10px;text-align:center;font-weight:700;}
+.final::before{content:'✓ ';color:var(--c6);}
+@media(max-width:600px){main{padding:12px;}.header h1{font-size:32px;}}
+</style></head><body>
+
+<nav><span class="brand">🔗 Continuitate</span><a href="index.html">⌂ Index</a><a href="Portofoliu_Analiza.html">∫ Analiză</a><a href="Ex_Limite_Functii.html">📐 Limite F.</a></nav>
+
+<main>
+<div class="header"><h1>CONTINUITATE</h1><div class="sub">Definiție · Discontinuități · Weierstrass · Darboux</div></div>
+
+<div class="section-title">📘 Studiul continuității în punct</div>
+
+<div class="ex"><div class="header-line"><span class="num">1</span></div><div class="prob">Studiați continuitatea în $x_0=1$ a $f(x) = \begin{cases}x^2+1, & x\le 1\\ 2x, & x>1\end{cases}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm $f(1)$</div>Din prima ramură ($x\le 1$): $f(1)=1+1=2$.</div>
+<div class="step" data-n="2"><div class="what">Limită stânga</div>$\displaystyle\lim_{x\nearrow 1}(x^2+1) = 2$.<div class="why">Pentru $x<1$, folosim prima ramură.</div></div>
+<div class="step" data-n="3"><div class="what">Limită dreapta</div>$\displaystyle\lim_{x\searrow 1}(2x) = 2$.</div>
+<div class="step" data-n="4"><div class="what">Concluzie</div>$\ell_s = \ell_d = f(1) = 2$ ⇒ <b>continuă în $1$</b>.</div>
+<div class="final">Continuă în $x_0=1$ ✓</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">2</span></div><div class="prob">Determinați $a$ ca $f(x) = \begin{cases}\dfrac{\sin 2x}{x}, & x\neq 0\\ a, & x=0\end{cases}$ să fie continuă în 0.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Condiție</div>$\displaystyle\lim_{x\to 0}f(x) = f(0) = a$.</div>
+<div class="step" data-n="2"><div class="what">Limită</div>$\displaystyle\lim_{x\to 0}\dfrac{\sin 2x}{x} = 2\cdot\displaystyle\lim\dfrac{\sin 2x}{2x} = 2$.</div>
+<div class="final">$a=2$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">3</span></div><div class="prob">Determinați $a$, $b$ pentru continuitatea pe $\mathbb{R}$ a $f(x)=\begin{cases}x+a, & x<1\\ 3, & x=1\\ bx^2-1, & x>1\end{cases}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limită stânga</div>$\ell_s = 1+a$. Cerem $=f(1)=3$ ⇒ $a=2$.</div>
+<div class="step" data-n="2"><div class="what">Limită dreapta</div>$\ell_d = b-1=3$ ⇒ $b=4$.</div>
+<div class="final">$a=2$, $b=4$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">4</span></div><div class="prob">Studiați continuitatea $f(x)=\dfrac{x^2-4}{x-2}$ și prelungiți-o continuă.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Domeniul</div>$D=\mathbb{R}\setminus\{2\}$. Pe $D$, $f$ e raport de polinoame ⇒ continuă.</div>
+<div class="step" data-n="2"><div class="what">Studiu în $x_0=2$</div>$\displaystyle\lim_{x\to 2}\dfrac{(x-2)(x+2)}{x-2} = \displaystyle\lim(x+2) = 4$.</div>
+<div class="step" data-n="3"><div class="what">Prelungire</div>Definim $\tilde f(2) = 4$. Atunci $\tilde f$ continuă pe $\mathbb{R}$.</div>
+<div class="final">Prelungire continuă cu $\tilde f(2)=4$.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">5</span></div><div class="prob">Clasificați $x_0=0$ pentru $f(x)=\begin{cases}\dfrac{1}{x}, & x\neq 0\\ 0, & x=0\end{cases}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limite laterale</div>$\ell_s=\lim_{x\nearrow 0}\dfrac{1}{x}=-\infty$. $\ell_d=\lim_{x\searrow 0}\dfrac{1}{x}=+\infty$.</div>
+<div class="step" data-n="2"><div class="what">Tip</div>Limită laterală infinită ⇒ <b>discontinuitate de speța II</b>.</div>
+<div class="final">Speța II</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">6</span></div><div class="prob">Clasificați discontinuitatea în 0 pentru $f(x)=\begin{cases}x+1, & x\le 0\\ x+2, & x>0\end{cases}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limite laterale</div>$\ell_s=1$, $\ell_d=2$. Ambele finite dar nu egale.</div>
+<div class="step" data-n="2"><div class="what">Tip</div><b>Speța I — salt finit</b>.</div>
+<div class="final">Speța I (salt $=1$)</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">7</span></div><div class="prob">Studiați continuitatea $f(x)=\dfrac{1-\cos x}{x^2}$ pentru $x\neq 0$ și prelungiți.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limită în 0</div>$\displaystyle\lim_{x\to 0}\dfrac{1-\cos x}{x^2}=\dfrac{1}{2}$ (formulă remarcabilă).</div>
+<div class="step" data-n="2"><div class="what">Prelungire</div>$\tilde f(0) = \dfrac{1}{2}$ ⇒ continuă pe $\mathbb{R}$.</div>
+<div class="final">$\tilde f(0)=\dfrac{1}{2}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">8</span></div><div class="prob">Determinați $a$ astfel ca $f(x)=\begin{cases}|x-1|, & x\le 2\\ ax+1, & x>2\end{cases}$ continuă în $2$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$f(2)$ și limite</div>$f(2)=|2-1|=1$. $\ell_d=2a+1$. Cerem $2a+1=1 \Rightarrow a=0$.</div>
+<div class="final">$a=0$</div></div></details></div>
+
+<div class="section-title">🌊 Teoreme cu funcții continue</div>
+
+<div class="ex"><div class="header-line"><span class="num">9</span></div><div class="prob">Arătați că ecuația $x^3+x-1=0$ are exact o soluție reală.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Existență (Cauchy-Bolzano)</div>$f(x)=x^3+x-1$ continuă. $f(0)=-1<0$, $f(1)=1>0$ ⇒ $\exists c\in (0,1)$ cu $f(c)=0$.</div>
+<div class="step" data-n="2"><div class="what">Unicitate</div>$f'(x)=3x^2+1>0$ ⇒ strict crescătoare ⇒ injectivă ⇒ <b>o singură</b> soluție.</div>
+<div class="final">Exact o soluție reală.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">10</span></div><div class="prob">Arătați că ecuația $\cos x = x$ are soluție în $(0,\pi/2)$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Funcție ajutătoare</div>$g(x)=\cos x - x$. $g(0)=1>0$, $g(\pi/2)=0-\pi/2<0$.</div>
+<div class="step" data-n="2"><div class="what">Cauchy-Bolzano</div>$g$ continuă, schimbă semn ⇒ $\exists c\in (0,\pi/2)$ cu $g(c)=0$ ⇒ $\cos c = c$.</div>
+<div class="final">Soluția există în $(0,\pi/2)$.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">11</span></div><div class="prob">Arătați că $f:[0,1]\to\mathbb{R}$, $f(x)=\dfrac{1}{1+x^2}$ își atinge marginile.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Continuă pe interval închis</div>$f$ continuă pe $[0,1]$ (raport, numitor $>0$) ⇒ Weierstrass: atinge marginile.</div>
+<div class="step" data-n="2"><div class="what">Calculăm</div>$f$ descrescătoare pe $[0,1]$ (deoarece $1/(1+x^2)$ scade). Max $=f(0)=1$, min $=f(1)=\dfrac{1}{2}$.</div>
+<div class="final">Max=1 (în 0), min=1/2 (în 1)</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">12</span></div><div class="prob">$f:[0,2]\to\mathbb{R}$ continuă cu $f(0)=2, f(2)=5$. Există $c$ cu $f(c)=3$?</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Darboux</div>$3\in [2,5]$, $f$ continuă ⇒ $\exists c\in[0,2]$ cu $f(c)=3$. ✓</div>
+<div class="final">Da, există $c$.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">13</span></div><div class="prob">Arătați că $f(x)=x^5+2x+1$ are exact o rădăcină reală.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Existență</div>$f(-1)=-1-2+1=-2<0$, $f(0)=1>0$ ⇒ $\exists c\in (-1,0)$.</div>
+<div class="step" data-n="2"><div class="what">Unicitate</div>$f'(x)=5x^4+2>0$ ⇒ strict crescătoare.</div>
+<div class="final">Exact o rădăcină reală.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">14</span></div><div class="prob">Aflați $f([0,2])$ pentru $f(x)=x^2-2x$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Continuă + interval ⇒ imaginea interval (Darboux)</div>$f$ continuă, $f(0)=0, f(1)=-1, f(2)=0$.</div>
+<div class="step" data-n="2"><div class="what">Extreme pe $[0,2]$</div>$f'(x)=2x-2=0\Rightarrow x=1$ (min). $f(1)=-1$. Max = $0$ (atins în 0 și 2).</div>
+<div class="final">$f([0,2])=[-1,0]$</div></div></details></div>
+
+<div class="section-title">🔢 Continuitate cu modul / radical</div>
+
+<div class="ex"><div class="header-line"><span class="num">15</span></div><div class="prob">Studiați continuitatea $f(x)=|x-1|+|x+2|$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Sumă de funcții continue</div>$|x-1|$ și $|x+2|$ continue pe $\mathbb{R}$ ⇒ suma continuă pe $\mathbb{R}$.</div>
+<div class="final">Continuă pe $\mathbb{R}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">16</span></div><div class="prob">Studiați continuitatea $f(x)=\sqrt{x^2-1}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Domeniu</div>$x^2-1\ge 0 \Leftrightarrow x\in(-\infty,-1]\cup[1,\infty)$.</div>
+<div class="step" data-n="2"><div class="what">Continuitate</div>Compunere de funcții continue (polinom + radical) ⇒ continuă pe $D$.</div>
+<div class="final">Continuă pe $(-\infty,-1]\cup[1,\infty)$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">17</span></div><div class="prob">Aflați limitele laterale ale $f(x)=\dfrac{|x|}{x}$ în 0. Concluzii.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limite</div>$x>0$: $f=1$. $x<0$: $f=-1$. $\ell_s=-1$, $\ell_d=1$.</div>
+<div class="step" data-n="2"><div class="what">Concluzie</div>Limite laterale diferite ⇒ NU există limita în 0 ⇒ discontinuitate speța I.</div>
+<div class="final">Discontinuitate speța I în 0</div></div></details></div>
+
+<div class="section-title bac">🎓 Exerciții BAC tip</div>
+
+<div class="ex bac"><div class="header-line"><span class="num">18</span><span class="src">BAC tip</span></div><div class="prob">$f(x)=\begin{cases}x^2+a, & x\le 0\\ \ln(1+x)+b, & x>0\end{cases}$. Determinați $a, b$ ca $f$ continuă în 0 și $f(0)=1$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$f(0)=a=1$</div>Din prima ramură.</div>
+<div class="step" data-n="2"><div class="what">Continuitate</div>$\ell_s=a=1$, $\ell_d=\ln 1+b=b$. Cerem $b=1$.</div>
+<div class="final">$a=1$, $b=1$</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">19</span><span class="src">BAC tip</span></div><div class="prob">Arătați că ecuația $e^x + x - 2 = 0$ are exact o soluție reală.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Existență</div>$f(0)=1+0-2=-1<0$, $f(1)=e+1-2=e-1>0$ ⇒ Cauchy-Bolzano.</div>
+<div class="step" data-n="2"><div class="what">Unicitate</div>$f'(x)=e^x+1>0$ ⇒ strict crescătoare.</div>
+<div class="final">Exact o soluție în $(0,1)$.</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">20</span><span class="src">BAC tip</span></div><div class="prob">Pentru $f(x)=\dfrac{\sin^2 x}{x}$ ($x\neq 0$), aflați $f(0)$ ca să fie continuă.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limită</div>$\dfrac{\sin^2 x}{x} = \sin x\cdot \dfrac{\sin x}{x}\to 0\cdot 1=0$.</div>
+<div class="final">$f(0)=0$</div></div></details></div>
+
+<div class="section-title atm">⚔️ ATM / Avansate</div>
+
+<div class="ex atm"><div class="header-line"><span class="num">21</span><span class="src atm">ATM</span></div><div class="prob">Arătați că orice funcție continuă $f:[0,1]\to[0,1]$ are un punct fix.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Funcție ajutătoare</div>$g(x)=f(x)-x$. Continuă pe $[0,1]$.</div>
+<div class="step" data-n="2"><div class="what">Semne la capete</div>$g(0)=f(0)-0=f(0)\ge 0$. $g(1)=f(1)-1\le 0$ (deoarece $f(1)\in[0,1]$).</div>
+<div class="step" data-n="3"><div class="what">Darboux</div>$g$ continuă, $g(0)\ge 0\ge g(1)$ ⇒ $\exists c\in[0,1]$ cu $g(c)=0$ ⇒ $f(c)=c$.</div>
+<div class="final">Există punct fix ✓</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">22</span><span class="src atm">UMC</span></div><div class="prob">Studiați continuitatea $f(x)=[x]$ (partea întreagă).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">În puncte non-întregi</div>Constantă local ⇒ continuă.</div>
+<div class="step" data-n="2"><div class="what">În puncte întregi $n$</div>$\ell_s=n-1$, $\ell_d=n=f(n)$ ⇒ discontinuă de speța I (salt $1$).</div>
+<div class="final">Discontinuă în fiecare $n\in\mathbb{Z}$ (speța I).</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">23</span><span class="src atm">ATM</span></div><div class="prob">Studiați continuitatea $f(x)=\begin{cases}x\sin\frac{1}{x}, & x\neq 0\\ 0, & x=0\end{cases}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">În 0</div>$|x\sin\frac{1}{x}|\le |x|\to 0$ (cleștele) ⇒ $\lim_{x\to 0}f(x)=0=f(0)$.</div>
+<div class="step" data-n="2"><div class="what">În rest</div>Continuă ca produs de funcții continue.</div>
+<div class="final">Continuă pe $\mathbb{R}$ ✓</div></div></details></div>
+
+<div class="section-title adm">📚 Culegere</div>
+
+<div class="ex adm"><div class="header-line"><span class="num">24</span><span class="src adm">Culegere</span></div><div class="prob">Studiați continuitatea $f(x)=\sin\dfrac{1}{x}$ în 0 (extinsă cu $f(0)=0$).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Limită</div>$\sin\frac{1}{x}$ oscilează între $-1$ și $1$ când $x\to 0$. Limita NU există.</div>
+<div class="step" data-n="2"><div class="what">Tip</div>Limită laterală inexistentă ⇒ speța II.</div>
+<div class="final">Discontinuă speța II în 0.</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">25</span><span class="src adm">Culegere</span></div><div class="prob">Arătați că $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^3+x$ este bijectivă.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Injectivă</div>$f'(x)=3x^2+1>0$ ⇒ strict crescătoare.</div>
+<div class="step" data-n="2"><div class="what">Surjectivă</div>Continuă, $\lim_{\pm\infty}=\pm\infty$ ⇒ imagine = $\mathbb{R}$.</div>
+<div class="final">Bijectivă ✓</div></div></details></div>
+
+<div style="text-align:center;padding:50px 30px;background:linear-gradient(135deg,rgba(65,244,255,0.10),rgba(185,92,255,0.10));border:1px solid var(--border);border-radius:24px;margin:50px 0;">
+<h2 style="font-size:32px;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">🔗 25 exerciții · Continuitate</h2>
+<a href="index.html" style="display:inline-block;margin-top:20px;padding:12px 30px;background:linear-gradient(135deg,var(--c1),var(--c4));color:var(--bg);font-weight:700;text-decoration:none;border-radius:30px;letter-spacing:2px;">⌂ Index</a></div>
+
+</main></body></html>

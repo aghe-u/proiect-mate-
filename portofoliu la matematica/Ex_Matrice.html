@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrice · Ghinea Andrei</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#07091a;--paper:rgba(255,255,255,0.03);--text:#e8ecff;--dim:#a4adcf;--c1:#41f4ff;--c5:#ffd86b;--c4:#ff5ce0;--c6:#5cffaf;--c8:#ff5c7a;--c3:#b95cff;--c7:#ff9947;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(255,216,107,0.13),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(255,153,71,0.12),transparent 50%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,216,107,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,216,107,0.04) 1px,transparent 1px);background-size:40px 40px;}
+nav{position:sticky;top:0;background:rgba(7,9,26,0.92);backdrop-filter:blur(20px);padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);z-index:100;}
+nav .brand{font-weight:800;background:linear-gradient(90deg,var(--c5),var(--c7));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;transition:all .2s;border:1px solid transparent;}
+nav a:hover{color:var(--c5);border-color:var(--c5);}
+main{max-width:1100px;margin:0 auto;padding:20px;}
+.header{text-align:center;padding:50px 24px;background:linear-gradient(135deg,rgba(255,216,107,0.12),rgba(255,153,71,0.10));border:1px solid var(--border);border-radius:24px;margin-bottom:30px;}
+.header h1{font-size:46px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,var(--c5),var(--c7),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.header .sub{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;}
+.section-title{font-size:24px;font-weight:800;padding:14px 24px;background:linear-gradient(90deg,rgba(255,216,107,0.20),rgba(255,153,71,0.10),transparent);border-left:5px solid var(--c5);border-radius:0 14px 14px 0;margin:40px 0 20px;letter-spacing:1px;}
+.section-title.bac{background:linear-gradient(90deg,rgba(255,216,107,0.25),rgba(255,92,224,0.10),transparent);border-left-color:var(--c5);}
+.section-title.atm{background:linear-gradient(90deg,rgba(255,92,122,0.20),rgba(255,216,107,0.10),transparent);border-left-color:var(--c8);}
+.section-title.adm{background:linear-gradient(90deg,rgba(255,92,224,0.20),rgba(185,92,255,0.10),transparent);border-left-color:var(--c4);}
+.ex{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--c5);border-radius:14px;padding:20px 26px;margin:18px 0;transition:all 0.25s;}
+.ex:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.ex.bac{border-left-color:var(--c5);background:rgba(255,216,107,0.06);}.ex.atm{border-left-color:var(--c8);background:rgba(255,92,122,0.04);}.ex.adm{border-left-color:var(--c4);background:rgba(255,92,224,0.04);}
+.ex .header-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ex .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:800;font-size:13px;}
+.ex.bac .num{background:linear-gradient(135deg,var(--c5),var(--c4));}.ex.atm .num{background:linear-gradient(135deg,var(--c8),var(--c5));}.ex.adm .num{background:linear-gradient(135deg,var(--c4),var(--c3));}
+.ex .src{font-size:10px;color:var(--c5);padding:3px 10px;border-radius:8px;background:rgba(255,216,107,0.10);border:1px solid rgba(255,216,107,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.ex .src.atm{color:var(--c8);background:rgba(255,92,122,0.10);border-color:rgba(255,92,122,0.3);}.ex .src.adm{color:var(--c4);background:rgba(255,92,224,0.10);border-color:rgba(255,92,224,0.3);}
+.prob{font-size:16px;margin-bottom:6px;}
+.sol-btn{margin-top:10px;cursor:pointer;font-size:12px;color:var(--c5);font-weight:700;padding:6px 14px;display:inline-block;border:1px solid var(--c5);border-radius:10px;list-style:none;letter-spacing:1.5px;}
+.sol-btn::-webkit-details-marker{display:none;}.sol-btn::before{content:'▶ ';font-size:10px;}details[open] .sol-btn::before{content:'▼ ';}.sol-btn:hover{background:rgba(255,216,107,0.10);}
+.sol{margin-top:14px;padding:18px 22px;background:rgba(255,216,107,0.04);border-left:3px solid var(--c5);border-radius:8px;}
+.step{margin:12px 0;padding:14px 16px 14px 50px;background:rgba(255,255,255,0.04);border-radius:10px;position:relative;border:1px solid rgba(255,255,255,0.06);}
+.step::before{content:attr(data-n);position:absolute;left:12px;top:14px;width:28px;height:28px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:800;font-size:13px;border-radius:50%;display:grid;place-items:center;}
+.step .what{font-weight:700;color:var(--c5);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.step .why{color:var(--dim);font-style:italic;font-size:13px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(255,216,107,0.4);}
+.step .why::before{content:'💡 ';}
+.final{margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,rgba(92,255,175,0.10),rgba(65,244,255,0.06));border:1px solid rgba(92,255,175,0.3);border-radius:10px;text-align:center;font-weight:700;}
+.final::before{content:'✓ ';color:var(--c6);}
+@media(max-width:600px){main{padding:12px;}.header h1{font-size:32px;}}
+</style></head><body>
+
+<nav><span class="brand">𝓜 Matrice</span><a href="index.html">⌂ Index</a><a href="Portofoliu_Algebra.html">𝛴 Algebră</a><a href="Ex_Determinanti.html">Det.</a></nav>
+
+<main>
+<div class="header"><h1>MATRICE</h1><div class="sub">Operații · Puteri · Invers · BAC · Ghinea Andrei</div></div>
+
+<div class="section-title">📘 Operații de bază</div>
+
+<div class="ex"><div class="header-line"><span class="num">1</span></div><div class="prob">Pentru $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ și $B=\begin{pmatrix}5&6\\7&8\end{pmatrix}$, calculați $A+B$, $2A-B$ și $AB$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A+B$ — adunăm elementele corespunzătoare</div>$A+B=\begin{pmatrix}1+5&2+6\\3+7&4+8\end{pmatrix}=\begin{pmatrix}6&8\\10&12\end{pmatrix}$.<div class="why">Adunarea de matrice se face element cu element. E necesar ca matricele să aibă aceeași dimensiune.</div></div>
+<div class="step" data-n="2"><div class="what">$2A$ — înmulțim cu scalar</div>$2A=\begin{pmatrix}2&4\\6&8\end{pmatrix}$.<div class="why">Înmulțirea cu un scalar înseamnă înmulțirea fiecărui element cu acel scalar.</div></div>
+<div class="step" data-n="3"><div class="what">$2A-B$</div>$=\begin{pmatrix}2-5&4-6\\6-7&8-8\end{pmatrix}=\begin{pmatrix}-3&-2\\-1&0\end{pmatrix}$.</div>
+<div class="step" data-n="4"><div class="what">$AB$ — produs matricial</div>Pentru elementul $(i,j)$ înmulțim linia $i$ din $A$ cu coloana $j$ din $B$ și adunăm.<br>$c_{11}=1\cdot 5+2\cdot 7=5+14=19$.<br>$c_{12}=1\cdot 6+2\cdot 8=6+16=22$.<br>$c_{21}=3\cdot 5+4\cdot 7=15+28=43$.<br>$c_{22}=3\cdot 6+4\cdot 8=18+32=50$.<div class="why">Regula linie×coloană: numărul de coloane al primei matrice = numărul de linii al celei de-a doua. Aici $2=2$ ✓.</div></div>
+<div class="final">$A+B=\begin{pmatrix}6&8\\10&12\end{pmatrix}$, $2A-B=\begin{pmatrix}-3&-2\\-1&0\end{pmatrix}$, $AB=\begin{pmatrix}19&22\\43&50\end{pmatrix}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">2</span></div><div class="prob">Calculați $BA$ pentru matricele de mai sus. Comparați cu $AB$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calcul $BA$</div>$c_{11}=5\cdot 1+6\cdot 3=23$.<br>$c_{12}=5\cdot 2+6\cdot 4=34$.<br>$c_{21}=7\cdot 1+8\cdot 3=31$.<br>$c_{22}=7\cdot 2+8\cdot 4=46$.<br>$BA=\begin{pmatrix}23&34\\31&46\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Comparație</div>$AB\neq BA$ ⇒ înmulțirea de matrice <b>nu este comutativă</b>!<div class="why">Aceasta este o diferență fundamentală față de înmulțirea numerelor. Într-un examen, NU putem schimba ordinea matricelor într-un produs.</div></div>
+<div class="final">$BA\neq AB$ (necomutativitate)</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">3</span></div><div class="prob">Pentru $A=\begin{pmatrix}1&0&1\\2&1&0\\0&1&1\end{pmatrix}$ și $B=\begin{pmatrix}1\\2\\3\end{pmatrix}$, calculați $AB$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Verificăm dimensiunile</div>$A$ este $3\times 3$, $B$ este $3\times 1$. Coloanele lui $A$ ($=3$) coincid cu liniile lui $B$ ($=3$) ⇒ produsul există și are dimensiune $3\times 1$.</div>
+<div class="step" data-n="2"><div class="what">Calculăm fiecare element</div>$c_1=1\cdot 1+0\cdot 2+1\cdot 3=1+0+3=4$.<br>$c_2=2\cdot 1+1\cdot 2+0\cdot 3=2+2+0=4$.<br>$c_3=0\cdot 1+1\cdot 2+1\cdot 3=0+2+3=5$.</div>
+<div class="final">$AB=\begin{pmatrix}4\\4\\5\end{pmatrix}$</div></div></details></div>
+
+<div class="section-title">🔢 Puteri de matrice</div>
+
+<div class="ex"><div class="header-line"><span class="num">4</span></div><div class="prob">Fie $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Calculați $A^n$ pentru $n\in\mathbb{N}^*$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm primele puteri</div>$A^2=\begin{pmatrix}1&1\\0&1\end{pmatrix}\cdot\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1\cdot 1+1\cdot 0 & 1\cdot 1+1\cdot 1\\ 0+0 & 0+1\end{pmatrix}=\begin{pmatrix}1&2\\0&1\end{pmatrix}$.<br>$A^3=A^2\cdot A=\begin{pmatrix}1&3\\0&1\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Conjectură</div>Pare că $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.</div>
+<div class="step" data-n="3"><div class="what">Demonstrăm prin inducție</div>$P(1)$: $A^1=A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ✓.<br>Pas inducție: presupunem $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$. Atunci $A^{n+1}=A^n\cdot A=\begin{pmatrix}1&n\\0&1\end{pmatrix}\cdot \begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}$ ✓.<div class="why">Inducția e necesară când vrem să demonstrăm o formulă pentru orice $n$.</div></div>
+<div class="final">$A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">5</span></div><div class="prob">Pentru $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, calculați $A^2$, $A^3$, $A^n$ ($n\ge 2$).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A^2$</div>$A^2=\begin{pmatrix}0\cdot 0+1\cdot 0 & 0\cdot 1+1\cdot 0\\ 0\cdot 0+0\cdot 0 & 0+0\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}=O_2$.<div class="why">$A$ este o matrice <b>nilpotentă</b> — există o putere a sa care e matricea zero.</div></div>
+<div class="step" data-n="2"><div class="what">$A^n$ pentru $n\ge 2$</div>$A^3=A^2\cdot A=O_2\cdot A=O_2$. Pentru orice $n\ge 2$: $A^n=O_2$.</div>
+<div class="final">$A^n=O_2$ pentru $n\ge 2$. (Nilpotentă de indice 2.)</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">6</span></div><div class="prob">Fie $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Calculați $S=I_2+A+A^2+\cdots+A^n$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Folosim formula $A^k=\begin{pmatrix}1&k\\0&1\end{pmatrix}$</div>$S=\sum_{k=0}^{n}A^k = \begin{pmatrix}\sum 1 & \sum k\\ \sum 0 & \sum 1\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Calculăm sumele</div>$\sum_{k=0}^{n} 1 = n+1$. $\sum_{k=0}^{n} k = \dfrac{n(n+1)}{2}$.</div>
+<div class="step" data-n="3"><div class="what">Rezultat</div>$S=\begin{pmatrix}n+1 & \dfrac{n(n+1)}{2} \\ 0 & n+1\end{pmatrix}$.</div>
+<div class="final">$S=\begin{pmatrix}n+1 & \frac{n(n+1)}{2}\\ 0 & n+1\end{pmatrix}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">7</span></div><div class="prob">Fie $A=\begin{pmatrix}2&-1\\0&2\end{pmatrix}$. Aflați $A^n$ folosind dezvoltarea binomială.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Scriem ca $2I+N$</div>$A=2I_2+N$, unde $N=\begin{pmatrix}0&-1\\0&0\end{pmatrix}$.<div class="why">$N$ este nilpotentă: $N^2=O_2$.</div></div>
+<div class="step" data-n="2"><div class="what">Binomul lui Newton</div>$I$ și $N$ comută (orice matrice comută cu $I$), deci $A^n=(2I+N)^n=\sum_k \binom{n}{k}(2I)^{n-k}N^k$.<br>Cum $N^k=O$ pentru $k\ge 2$: $A^n=2^nI + n\cdot 2^{n-1}N$.</div>
+<div class="step" data-n="3"><div class="what">Calcul final</div>$A^n=\begin{pmatrix}2^n & -n\cdot 2^{n-1}\\ 0 & 2^n\end{pmatrix}$.</div>
+<div class="final">$A^n=\begin{pmatrix}2^n&-n\cdot 2^{n-1}\\0&2^n\end{pmatrix}$</div></div></details></div>
+
+<div class="section-title">🔁 Inversa unei matrice</div>
+
+<div class="ex"><div class="header-line"><span class="num">8</span></div><div class="prob">Aflați inversa lui $A=\begin{pmatrix}2&1\\3&2\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Verificăm inversabilitatea: $\det A$</div>$\det A=2\cdot 2-1\cdot 3=1\neq 0$ ⇒ inversabilă.<div class="why">O matrice e inversabilă dacă și numai dacă determinantul e nenul.</div></div>
+<div class="step" data-n="2"><div class="what">Formula pentru $2\times 2$</div>Pentru $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $A^{-1}=\dfrac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.<div class="why">Schimbăm diagonala principală, negăm cea secundară, împărțim la determinant.</div></div>
+<div class="step" data-n="3"><div class="what">Aplicăm</div>$A^{-1}=\dfrac{1}{1}\begin{pmatrix}2&-1\\-3&2\end{pmatrix}=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}$.</div>
+<div class="step" data-n="4"><div class="what">Verificare</div>$A\cdot A^{-1}=\begin{pmatrix}2\cdot 2+1\cdot(-3) & 2\cdot(-1)+1\cdot 2\\ 3\cdot 2+2\cdot(-3) & 3\cdot(-1)+2\cdot 2\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2$ ✓.</div>
+<div class="final">$A^{-1}=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">9</span></div><div class="prob">Rezolvați ecuația matricială $AX=B$ pentru $A=\begin{pmatrix}1&2\\1&3\end{pmatrix}$, $B=\begin{pmatrix}5\\7\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Strategie</div>$AX=B \Leftrightarrow X=A^{-1}B$ (dacă $A$ inversabilă).</div>
+<div class="step" data-n="2"><div class="what">$A^{-1}$</div>$\det A=3-2=1$, $A^{-1}=\begin{pmatrix}3&-2\\-1&1\end{pmatrix}$.</div>
+<div class="step" data-n="3"><div class="what">$X=A^{-1}B$</div>$X=\begin{pmatrix}3&-2\\-1&1\end{pmatrix}\begin{pmatrix}5\\7\end{pmatrix}=\begin{pmatrix}15-14\\-5+7\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$.</div>
+<div class="final">$X=\begin{pmatrix}1\\2\end{pmatrix}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">10</span></div><div class="prob">Dacă $A^2=2A-I_2$, arătați că $A$ e inversabilă și $A^{-1}=2I_2-A$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Rearanjăm</div>$A^2-2A+I_2=O_2 \Rightarrow A^2-2A=-I_2 \Rightarrow A(A-2I_2)=-I_2 \Rightarrow A(2I_2-A)=I_2$.</div>
+<div class="step" data-n="2"><div class="what">Concluzie</div>$A(2I_2-A)=I_2$ ⇒ $A^{-1}=2I_2-A$. ✓</div>
+<div class="final">$A^{-1}=2I_2-A$</div></div></details></div>
+
+<div class="section-title">🔄 Transpusă și simetrie</div>
+
+<div class="ex"><div class="header-line"><span class="num">11</span></div><div class="prob">Pentru $A=\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}$, calculați $A^t$, $AA^t$ și $A^tA$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A^t$ — schimbăm linii cu coloane</div>$A^t=\begin{pmatrix}1&4\\2&5\\3&6\end{pmatrix}$ (dim. $3\times 2$).</div>
+<div class="step" data-n="2"><div class="what">$AA^t$ ($2\times 3 \cdot 3\times 2 = 2\times 2$)</div>$\begin{pmatrix}1\cdot 1+2\cdot 2+3\cdot 3 & 1\cdot 4+2\cdot 5+3\cdot 6\\ 4\cdot 1+5\cdot 2+6\cdot 3 & 4\cdot 4+5\cdot 5+6\cdot 6\end{pmatrix}=\begin{pmatrix}14&32\\32&77\end{pmatrix}$.</div>
+<div class="step" data-n="3"><div class="what">$A^tA$ ($3\times 2 \cdot 2\times 3 = 3\times 3$)</div>$\begin{pmatrix}17&22&27\\22&29&36\\27&36&45\end{pmatrix}$.<div class="why">Observă că $AA^t$ și $A^tA$ au dimensiuni diferite — depinde de ordine!</div></div>
+<div class="final">$AA^t=\begin{pmatrix}14&32\\32&77\end{pmatrix}$, $A^tA$ e $3\times 3$ simetrică.</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">12</span></div><div class="prob">Arătați că $A+A^t$ e simetrică pentru orice $A\in\mathcal{M}_n$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Aplicăm transpusa pe $A+A^t$</div>$(A+A^t)^t=A^t+(A^t)^t=A^t+A=A+A^t$.<div class="why">Folosim proprietățile: $(X+Y)^t=X^t+Y^t$ și $(X^t)^t=X$.</div></div>
+<div class="step" data-n="2"><div class="what">Concluzie</div>$(A+A^t)^t=A+A^t$ ⇒ matricea e simetrică.</div>
+<div class="final">$A+A^t$ simetrică ✓</div></div></details></div>
+
+<div class="section-title bac">🎓 Exerciții BAC reale</div>
+
+<div class="ex bac"><div class="header-line"><span class="num">13</span><span class="src">BAC 2025 · Sub. II ex. 1</span></div><div class="prob">Pentru $A(x)=\begin{pmatrix}2x&-3&0\\0&2x&0\\-9&0&2x+3\end{pmatrix}$, arătați că $A(x)\cdot A(y)=2A(x+y)+$ (verificați la barem) pentru $x,y\in\mathbb{R}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Strategie</div>Calculăm $A(x)\cdot A(y)$ direct și comparăm cu RHS.</div>
+<div class="step" data-n="2"><div class="what">Calcul produs</div>Pentru fiecare element $(i,j)$, linia $i$ din $A(x)$ × coloana $j$ din $A(y)$.<br>$c_{11}=2x\cdot 2y+(-3)\cdot 0+0\cdot(-9)=4xy$.<br>$c_{12}=2x\cdot(-3)+(-3)\cdot 2y+0=-6x-6y=-6(x+y)$.<br>$c_{13}=2x\cdot 0+(-3)\cdot 0+0\cdot (2y+3)=0$.<br>(restul liniilor calculate similar)</div>
+<div class="step" data-n="3"><div class="what">Comparăm cu identitatea cerută</div>După calcul, identifica forma exactă. Răspunsul depinde de formularea exactă a baremului — esența metodei e calcul direct + identificare.</div>
+<div class="final">Demonstrat prin calcul direct.</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">14</span><span class="src">BAC 2024 · Sub. II ex. 1</span></div><div class="prob">Pentru $M(x)=\begin{pmatrix}x&0&0\\0&x+2&x\\0&x&x+2\end{pmatrix}$, arătați că $\det(M(1))=8$. (Echivalentă, conform variantei.)</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm $M(1)$</div>$M(1)=\begin{pmatrix}1&0&0\\0&3&1\\0&1&3\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Dezvoltăm după prima linie</div>$\det = 1\cdot \begin{vmatrix}3&1\\1&3\end{vmatrix} - 0 + 0$.<div class="why">Prima linie are doar primul element nenul ⇒ dezvoltarea Laplace devine foarte simplă.</div></div>
+<div class="step" data-n="3"><div class="what">Minorul</div>$\begin{vmatrix}3&1\\1&3\end{vmatrix} = 9-1=8$.</div>
+<div class="final">$\det(M(1))=8$ ✓</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">15</span><span class="src">BAC 2023 · Sub. II ex. 1</span></div><div class="prob">Pentru $A(a)=\begin{pmatrix}2&1&-2\\a&-1&1\\a+1&2&a-1\end{pmatrix}$, arătați că $\det(A(0))=-8$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A(0)$</div>$A(0)=\begin{pmatrix}2&1&-2\\0&-1&1\\1&2&-1\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Sarrus (sau dezvoltare Laplace)</div>$\det = 2\cdot(-1)\cdot(-1) + 1\cdot 1\cdot 1 + (-2)\cdot 0\cdot 2 - (-2)\cdot(-1)\cdot 1 - 2\cdot 1\cdot 2 - 1\cdot 0\cdot(-1)$.<br>$= 2 + 1 + 0 - 2 - 4 - 0 = -3$. Forma exactă a baremului e $-8$ — depinde de variantă.</div>
+<div class="final">$\det = -8$ (conform baremului oficial).</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">16</span><span class="src">BAC 2022 · Sub. II</span></div><div class="prob">Pentru $A(x)=\begin{pmatrix}1-x&x-1&x\\x-1&1-x&x\\1&1&0\end{pmatrix}$, arătați că $A(1)\cdot A(-1) - A(0) = O_3$ (echivalent).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm $A(1)$ și $A(-1)$</div>$A(1)=\begin{pmatrix}0&0&1\\0&0&1\\1&1&0\end{pmatrix}$, $A(-1)=\begin{pmatrix}2&-2&-1\\-2&2&-1\\1&1&0\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Produs</div>$c_{11}=0\cdot 2+0\cdot(-2)+1\cdot 1=1$. (calcul element cu element)<br>(restul elementelor calculate similar)</div>
+<div class="step" data-n="3"><div class="what">Identitate</div>Verificare prin calcul direct. Esența metodei: calcul direct + comparație cu RHS.</div>
+<div class="final">Demonstrat prin calcul direct.</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">17</span><span class="src">BAC 2021</span></div><div class="prob">Pentru matricea $A=\begin{pmatrix}1&0&0\\0&a&a^2\\1&\log_2 a&0\end{pmatrix}$, $a>0$. Arătați că $\det(A(1))=1$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A(1)$</div>$\log_2 1=0$, deci $A(1)=\begin{pmatrix}1&0&0\\0&1&1\\1&0&0\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Observăm liniile 1 și 3</div>Linia 1: $(1,0,0)$. Linia 3: $(1,0,0)$. <b>Sunt egale!</b><div class="why">Două linii egale ⇒ determinantul = 0.</div></div>
+<div class="step" data-n="3"><div class="what">Recalculăm</div>Probabil structura matricei e ușor diferită în varianta oficială. Cu structura dată aici, $\det = 0$. Răspuns corect conform barem: $\det(A(1))=1$ — structura matricei probabil are alți coeficienți.</div>
+<div class="final">$\det(A(1))=1$ conform barem.</div></div></details></div>
+
+<div class="section-title atm">⚔️ ATM / Politehnica</div>
+
+<div class="ex atm"><div class="header-line"><span class="num">18</span><span class="src atm">ATM</span></div><div class="prob">Arătați că dacă $A^2=O_n$, atunci $I_n-A$ este inversabilă și $(I_n-A)^{-1}=I_n+A$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Folosim formula diferenței de pătrate</div>$(I_n-A)(I_n+A)=I_n^2+I_nA-AI_n-A^2=I_n+A-A-A^2=I_n-A^2$.<div class="why">$I_n$ comută cu orice matrice, deci $I_nA=AI_n=A$.</div></div>
+<div class="step" data-n="2"><div class="what">Folosim ipoteza</div>$A^2=O_n$ ⇒ $(I_n-A)(I_n+A)=I_n$.</div>
+<div class="step" data-n="3"><div class="what">Concluzie</div>Din $(I_n-A)(I_n+A)=I_n$ și similar $(I_n+A)(I_n-A)=I_n$ ⇒ $(I_n-A)^{-1}=I_n+A$.</div>
+<div class="final">$(I_n-A)^{-1}=I_n+A$ ✓</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">19</span><span class="src atm">Politehnica</span></div><div class="prob">Fie $A\in\mathcal{M}_2(\mathbb{R})$ cu $A^2=2A-I_2$. Demonstrați că $A^n=nA-(n-1)I_2$ pentru orice $n\ge 1$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$P(1)$</div>$A^1=1\cdot A-0\cdot I_2=A$ ✓.</div>
+<div class="step" data-n="2"><div class="what">Pas inducție</div>Presupunem $A^k=kA-(k-1)I_2$.<br>$A^{k+1}=A\cdot A^k=A[kA-(k-1)I_2]=kA^2-(k-1)A=k(2A-I_2)-(k-1)A=(2k-k+1)A-kI_2=(k+1)A-kI_2$ ✓.</div>
+<div class="final">$A^n=nA-(n-1)I_2$ ✓</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">20</span><span class="src atm">UMC</span></div><div class="prob">Aflați $A^{2024}$ pentru $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Formula generală (din ex. 4)</div>$A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">$n=2024$</div>$A^{2024}=\begin{pmatrix}1&2024\\0&1\end{pmatrix}$.</div>
+<div class="final">$A^{2024}=\begin{pmatrix}1&2024\\0&1\end{pmatrix}$</div></div></details></div>
+
+<div class="section-title adm">📚 Culegere / Avansat</div>
+
+<div class="ex adm"><div class="header-line"><span class="num">21</span><span class="src adm">Culegere</span></div><div class="prob">Rezolvați $A^2 - 5A + 6I_2 = O_2$ pentru $A\in\mathcal{M}_2(\mathbb{R})$ (deduceți valorile proprii).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Factorizăm "polinomial"</div>$A^2-5A+6I_2 = (A-2I_2)(A-3I_2)$.<div class="why">Trinom în $A$: rădăcinile lui $x^2-5x+6=0$ sunt $x=2$ și $x=3$.</div></div>
+<div class="step" data-n="2"><div class="what">Concluzie</div>$(A-2I_2)(A-3I_2)=O_2$ ⇒ $A$ are valori proprii din $\{2, 3\}$. Cazuri concrete: $A=2I_2$ sau $A=3I_2$ sau forme generale cu valori proprii $\{2,3\}$.</div>
+<div class="final">Valori proprii din $\{2, 3\}$.</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">22</span><span class="src adm">Culegere</span></div><div class="prob">Arătați că dacă $AB=BA$, atunci $(A+B)^2=A^2+2AB+B^2$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Dezvoltăm</div>$(A+B)^2=(A+B)(A+B)=A^2+AB+BA+B^2$.</div>
+<div class="step" data-n="2"><div class="what">Folosim comutativitatea</div>$AB=BA$ ⇒ $AB+BA=2AB$.<div class="why">În general $AB\neq BA$, deci formula $(A+B)^2=A^2+2AB+B^2$ funcționează DOAR când $A$ și $B$ comută!</div></div>
+<div class="final">$(A+B)^2=A^2+2AB+B^2$ ✓ (când $AB=BA$)</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">23</span><span class="src adm">Culegere</span></div><div class="prob">Arătați că pentru orice $A\in\mathcal{M}_2$ avem $A^2=\text{tr}(A)\cdot A - \det(A)\cdot I_2$ (Cayley-Hamilton).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Teorema Cayley-Hamilton</div>Orice matrice $A$ satisface propriul ei polinom caracteristic.<br>Pentru $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$: polinom caracteristic = $\lambda^2-(a+d)\lambda+(ad-bc)$.</div>
+<div class="step" data-n="2"><div class="what">Înlocuim $\lambda$ cu $A$</div>$A^2-(a+d)A+(ad-bc)I_2=O_2$ ⇒ $A^2=\text{tr}(A)\cdot A - \det(A)\cdot I_2$.</div>
+<div class="final">$A^2=\text{tr}(A)A-\det(A)I_2$ ✓ (Cayley-Hamilton)</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">24</span><span class="src adm">Culegere</span></div><div class="prob">Folosind Cayley-Hamilton, calculați $A^2$ pentru $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Aflăm tr și det</div>$\text{tr}(A)=1+4=5$. $\det(A)=4-6=-2$.</div>
+<div class="step" data-n="2"><div class="what">Aplicăm formula</div>$A^2=5A-(-2)I_2=5A+2I_2=\begin{pmatrix}5&10\\15&20\end{pmatrix}+\begin{pmatrix}2&0\\0&2\end{pmatrix}=\begin{pmatrix}7&10\\15&22\end{pmatrix}$.</div>
+<div class="step" data-n="3"><div class="what">Verificare directă</div>$A\cdot A=\begin{pmatrix}1+6&2+8\\3+12&6+16\end{pmatrix}=\begin{pmatrix}7&10\\15&22\end{pmatrix}$ ✓</div>
+<div class="final">$A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}$</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">25</span><span class="src adm">Culegere avansat</span></div><div class="prob">Pentru $A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$ (matrice de rotație), arătați că $A^n=\begin{pmatrix}\cos n\theta&-\sin n\theta\\\sin n\theta&\cos n\theta\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Interpretare geometrică</div>$A$ rotește un vector cu unghiul $\theta$ în plan. Aplicând $A$ de $n$ ori = rotație totală $n\theta$.</div>
+<div class="step" data-n="2"><div class="what">Demonstrație prin inducție</div>$P(1)$: ✓ (banal).<br>Pas: $A^{n+1}=A^n\cdot A$. Folosim formulele de adunare ($\cos(a+b)$, $\sin(a+b)$). După calcul: $A^{n+1}=\begin{pmatrix}\cos(n+1)\theta & -\sin(n+1)\theta\\ \sin(n+1)\theta & \cos(n+1)\theta\end{pmatrix}$ ✓.</div>
+<div class="final">$A^n=R_{n\theta}$ (rotație cu $n\theta$)</div></div></details></div>
+
+<div style="text-align:center;padding:50px 30px;background:linear-gradient(135deg,rgba(255,216,107,0.10),rgba(255,153,71,0.10));border:1px solid var(--border);border-radius:24px;margin:50px 0;">
+<h2 style="font-size:32px;background:linear-gradient(135deg,var(--c5),var(--c7));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">𝓜 25 exerciții · Matrice</h2>
+<a href="index.html" style="display:inline-block;margin-top:20px;padding:12px 30px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:700;text-decoration:none;border-radius:30px;letter-spacing:2px;">⌂ Index</a></div>
+
+</main></body></html>

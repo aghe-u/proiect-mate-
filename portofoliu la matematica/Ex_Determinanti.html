@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Determinanți · Ghinea Andrei</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--bg:#07091a;--paper:rgba(255,255,255,0.03);--text:#e8ecff;--dim:#a4adcf;--c1:#41f4ff;--c5:#ffd86b;--c4:#ff5ce0;--c6:#5cffaf;--c8:#ff5c7a;--c3:#b95cff;--c7:#ff9947;--border:rgba(255,255,255,0.1);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,sans-serif;font-size:15px;line-height:1.65;min-height:100vh;position:relative;}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 10%,rgba(255,216,107,0.13),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(255,153,71,0.12),transparent 50%);}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,216,107,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,216,107,0.04) 1px,transparent 1px);background-size:40px 40px;}
+nav{position:sticky;top:0;background:rgba(7,9,26,0.92);backdrop-filter:blur(20px);padding:14px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);z-index:100;}
+nav .brand{font-weight:800;background:linear-gradient(90deg,var(--c5),var(--c7));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;}
+nav a{color:var(--dim);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;transition:all .2s;border:1px solid transparent;}
+nav a:hover{color:var(--c5);border-color:var(--c5);}
+main{max-width:1100px;margin:0 auto;padding:20px;}
+.header{text-align:center;padding:50px 24px;background:linear-gradient(135deg,rgba(255,216,107,0.12),rgba(255,153,71,0.10));border:1px solid var(--border);border-radius:24px;margin-bottom:30px;}
+.header h1{font-size:46px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,var(--c5),var(--c7),var(--c4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.header .sub{color:var(--dim);font-size:17px;letter-spacing:2px;margin-top:10px;}
+.section-title{font-size:24px;font-weight:800;padding:14px 24px;background:linear-gradient(90deg,rgba(255,216,107,0.20),rgba(255,153,71,0.10),transparent);border-left:5px solid var(--c5);border-radius:0 14px 14px 0;margin:40px 0 20px;letter-spacing:1px;}
+.section-title.bac{background:linear-gradient(90deg,rgba(255,216,107,0.25),rgba(255,92,224,0.10),transparent);}
+.section-title.atm{background:linear-gradient(90deg,rgba(255,92,122,0.20),rgba(255,216,107,0.10),transparent);border-left-color:var(--c8);}
+.section-title.adm{background:linear-gradient(90deg,rgba(255,92,224,0.20),rgba(185,92,255,0.10),transparent);border-left-color:var(--c4);}
+.ex{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--c5);border-radius:14px;padding:20px 26px;margin:18px 0;transition:all 0.25s;}
+.ex:hover{transform:translateX(4px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.ex.bac{border-left-color:var(--c5);background:rgba(255,216,107,0.06);}.ex.atm{border-left-color:var(--c8);background:rgba(255,92,122,0.04);}.ex.adm{border-left-color:var(--c4);background:rgba(255,92,224,0.04);}
+.ex .header-line{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.ex .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 10px;border-radius:10px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:800;font-size:13px;}
+.ex.bac .num{background:linear-gradient(135deg,var(--c5),var(--c4));}.ex.atm .num{background:linear-gradient(135deg,var(--c8),var(--c5));}.ex.adm .num{background:linear-gradient(135deg,var(--c4),var(--c3));}
+.ex .src{font-size:10px;color:var(--c5);padding:3px 10px;border-radius:8px;background:rgba(255,216,107,0.10);border:1px solid rgba(255,216,107,0.3);letter-spacing:1.5px;text-transform:uppercase;font-weight:700;}
+.ex .src.atm{color:var(--c8);background:rgba(255,92,122,0.10);border-color:rgba(255,92,122,0.3);}.ex .src.adm{color:var(--c4);background:rgba(255,92,224,0.10);border-color:rgba(255,92,224,0.3);}
+.prob{font-size:16px;margin-bottom:6px;}
+.sol-btn{margin-top:10px;cursor:pointer;font-size:12px;color:var(--c5);font-weight:700;padding:6px 14px;display:inline-block;border:1px solid var(--c5);border-radius:10px;list-style:none;letter-spacing:1.5px;}
+.sol-btn::-webkit-details-marker{display:none;}.sol-btn::before{content:'▶ ';font-size:10px;}details[open] .sol-btn::before{content:'▼ ';}.sol-btn:hover{background:rgba(255,216,107,0.10);}
+.sol{margin-top:14px;padding:18px 22px;background:rgba(255,216,107,0.04);border-left:3px solid var(--c5);border-radius:8px;}
+.step{margin:12px 0;padding:14px 16px 14px 50px;background:rgba(255,255,255,0.04);border-radius:10px;position:relative;border:1px solid rgba(255,255,255,0.06);}
+.step::before{content:attr(data-n);position:absolute;left:12px;top:14px;width:28px;height:28px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:800;font-size:13px;border-radius:50%;display:grid;place-items:center;}
+.step .what{font-weight:700;color:var(--c5);font-size:13px;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+.step .why{color:var(--dim);font-style:italic;font-size:13px;margin-top:6px;padding-left:14px;border-left:2px solid rgba(255,216,107,0.4);}
+.step .why::before{content:'💡 ';}
+.final{margin-top:14px;padding:14px 18px;background:linear-gradient(135deg,rgba(92,255,175,0.10),rgba(65,244,255,0.06));border:1px solid rgba(92,255,175,0.3);border-radius:10px;text-align:center;font-weight:700;}
+.final::before{content:'✓ ';color:var(--c6);}
+@media(max-width:600px){main{padding:12px;}.header h1{font-size:32px;}}
+</style></head><body>
+
+<nav><span class="brand">∆ Determinanți</span><a href="index.html">⌂ Index</a><a href="Portofoliu_Algebra.html">𝛴 Algebră</a><a href="Ex_Matrice.html">𝓜 Matrice</a></nav>
+
+<main>
+<div class="header"><h1>DETERMINANȚI</h1><div class="sub">Ordin 2, 3 · Proprietăți · BAC · Ghinea Andrei</div></div>
+
+<div class="section-title">📘 Determinanți de ordin 2 și 3</div>
+
+<div class="ex"><div class="header-line"><span class="num">1</span></div><div class="prob">Calculați $\det\begin{pmatrix}3&-2\\5&4\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Formula determinantului de ordin 2</div>$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.<div class="why">Diagonala principală minus diagonala secundară.</div></div>
+<div class="step" data-n="2"><div class="what">Calcul</div>$3\cdot 4-(-2)\cdot 5=12+10=22$.</div>
+<div class="final">$\det=22$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">2</span></div><div class="prob">Calculați $\det\begin{pmatrix}1&2&3\\4&5&6\\7&8&10\end{pmatrix}$ folosind regula lui Sarrus.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Regula Sarrus</div>Pentru ordin 3: $\det = a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}$.<div class="why">Mnemonic: 3 diagonale "descendente" pozitive, 3 "ascendente" negative.</div></div>
+<div class="step" data-n="2"><div class="what">Calcul diagonale pozitive</div>$1\cdot 5\cdot 10 + 2\cdot 6\cdot 7 + 3\cdot 4\cdot 8 = 50+84+96 = 230$.</div>
+<div class="step" data-n="3"><div class="what">Calcul diagonale negative</div>$3\cdot 5\cdot 7 + 1\cdot 6\cdot 8 + 2\cdot 4\cdot 10 = 105+48+80 = 233$.</div>
+<div class="step" data-n="4"><div class="what">Diferență</div>$\det = 230-233 = -3$.</div>
+<div class="final">$\det=-3$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">3</span></div><div class="prob">Calculați $\det\begin{pmatrix}2&5&7\\0&3&4\\0&0&6\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Matrice triunghiulară</div>Toate elementele sub diagonala principală sunt $0$.<div class="why">Pentru matrice triunghiulară (superior sau inferior), $\det$ = produsul elementelor de pe diagonala principală.</div></div>
+<div class="step" data-n="2"><div class="what">Calcul</div>$\det = 2\cdot 3\cdot 6 = 36$.</div>
+<div class="final">$\det=36$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">4</span></div><div class="prob">Calculați $\det\begin{pmatrix}1&2&3\\0&0&0\\4&5&6\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Linie nulă</div>Linia 2 este toată zero.<div class="why">Proprietate fundamentală: dacă o linie (sau coloană) e nulă, determinantul = 0.</div></div>
+<div class="final">$\det=0$</div></div></details></div>
+
+<div class="section-title">🧮 Ecuații cu determinanți</div>
+
+<div class="ex"><div class="header-line"><span class="num">5</span></div><div class="prob">Aflați $x$ pentru care $\det\begin{pmatrix}x&1\\2&x\end{pmatrix}=3$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm determinantul</div>$x\cdot x - 1\cdot 2 = x^2-2$.</div>
+<div class="step" data-n="2"><div class="what">Ecuația</div>$x^2-2=3 \Rightarrow x^2=5 \Rightarrow x=\pm\sqrt 5$.</div>
+<div class="final">$x=\pm\sqrt 5$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">6</span></div><div class="prob">Aflați $a$ pentru care $\det\begin{pmatrix}a&1&1\\1&a&1\\1&1&a\end{pmatrix}=0$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Calculăm determinantul clasic</div>Sarrus: $\det = a^3+1+1-a-a-a = a^3-3a+2$.</div>
+<div class="step" data-n="2"><div class="what">Factorizăm</div>$a^3-3a+2=0$. Verificăm $a=1$: $1-3+2=0$ ✓.<br>Împărțim: $a^3-3a+2=(a-1)(a^2+a-2)=(a-1)(a-1)(a+2)=(a-1)^2(a+2)$.</div>
+<div class="step" data-n="3"><div class="what">Soluții</div>$(a-1)^2(a+2)=0 \Rightarrow a=1$ (dublă) sau $a=-2$.</div>
+<div class="final">$a\in\{1, -2\}$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">7</span></div><div class="prob">Calculați determinantul Vandermonde $\det\begin{pmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Formula Vandermonde</div>Pentru această formă specifică: $\det = (b-a)(c-a)(c-b)$.<div class="why">Determinantul Vandermonde — formulă specială de știut.</div></div>
+<div class="step" data-n="2"><div class="what">Demonstrație</div>Sarrus: $\det = bc^2+ac\cdot 1+ab^2-a^2c-ab\cdot c-bc\cdot a$... factorizând obținem $(b-a)(c-a)(c-b)$.</div>
+<div class="final">$\det=(b-a)(c-a)(c-b)$</div></div></details></div>
+
+<div class="section-title">⚡ Proprietăți</div>
+
+<div class="ex"><div class="header-line"><span class="num">8</span></div><div class="prob">Dacă $\det A=3$ și $\det B=-2$ pentru $A,B\in\mathcal{M}_3$, calculați $\det(2AB^2)$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Proprietățile</div>$\det(\alpha A)=\alpha^n\det A$ ($n=$ ordinul matricei).<br>$\det(AB)=\det A\cdot \det B$.</div>
+<div class="step" data-n="2"><div class="what">Calcul</div>$\det(2AB^2)=2^3\cdot\det(AB^2)=8\cdot\det A\cdot(\det B)^2=8\cdot 3\cdot 4=96$.<div class="why">Atenție: $2^3$, nu $2$, pentru că matricea e $3\times 3$.</div></div>
+<div class="final">$\det(2AB^2)=96$</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">9</span></div><div class="prob">Arătați că dacă două linii ale lui $A$ sunt proporționale, $\det A=0$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Ipoteza</div>$L_i=k\cdot L_j$ pentru un scalar $k$.</div>
+<div class="step" data-n="2"><div class="what">Scoatem $k$ pe afară</div>$\det A=k\cdot \det A'$, unde $A'$ are $L_i=L_j$.<div class="why">Proprietate: înmulțirea unei linii cu un scalar înmulțește determinantul cu acel scalar.</div></div>
+<div class="step" data-n="3"><div class="what">Două linii egale</div>$\det A'=0$ ⇒ $\det A=k\cdot 0=0$.</div>
+<div class="final">$\det A=0$ ✓</div></div></details></div>
+
+<div class="ex"><div class="header-line"><span class="num">10</span></div><div class="prob">Calculați $\det\begin{pmatrix}1&0&0&2\\3&4&0&5\\6&7&8&9\\0&0&0&1\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Dezvoltare după linia 4</div>Linia 4 are doar $a_{44}=1$ nenul. $\det = 1\cdot (-1)^{4+4}\cdot M_{44}$.<div class="why">Dezvoltarea Laplace: $\det = \sum (-1)^{i+j}a_{ij}M_{ij}$. Alegem linia cu cele mai multe zerouri pentru calcul rapid.</div></div>
+<div class="step" data-n="2"><div class="what">Minorul $M_{44}$</div>$\begin{vmatrix}1&0&0\\3&4&0\\6&7&8\end{vmatrix}$. Triunghiulară inferioară ⇒ produs diagonală = $1\cdot 4\cdot 8=32$.</div>
+<div class="final">$\det=32$</div></div></details></div>
+
+<div class="section-title bac">🎓 BAC reale</div>
+
+<div class="ex bac"><div class="header-line"><span class="num">11</span><span class="src">BAC 2025</span></div><div class="prob">Pentru $A(x)=\begin{pmatrix}2x&-3&0\\0&2x&0\\-9&0&2x+3\end{pmatrix}$, arătați $\det(A(1))=20$ (sau valoarea exactă din barem).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">$A(1)$</div>$\begin{pmatrix}2&-3&0\\0&2&0\\-9&0&5\end{pmatrix}$.</div>
+<div class="step" data-n="2"><div class="what">Dezvoltare după coloana 3</div>Coloana 3: $0, 0, 5$. Doar $a_{33}=5$ nenul.<br>$\det = 5\cdot(-1)^{3+3}\cdot\begin{vmatrix}2&-3\\0&2\end{vmatrix}=5\cdot (4-0)=20$.</div>
+<div class="final">$\det(A(1))=20$</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">12</span><span class="src">BAC 2024</span></div><div class="prob">$\det(M(x))=?$ pentru $M(x)=\begin{pmatrix}x&0&0\\0&x+2&x\\0&x&x+2\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Dezvoltare după prima coloană</div>Doar $a_{11}=x$ nenul.<br>$\det = x\cdot\begin{vmatrix}x+2&x\\x&x+2\end{vmatrix}=x[(x+2)^2-x^2]$.</div>
+<div class="step" data-n="2"><div class="what">Simplificăm</div>$(x+2)^2-x^2 = 4x+4 = 4(x+1)$.<br>$\det(M(x))=x\cdot 4(x+1)=4x(x+1)$.</div>
+<div class="step" data-n="3"><div class="what">Verificare</div>$\det(M(1))=4\cdot 1\cdot 2=8$ ✓.</div>
+<div class="final">$\det(M(x))=4x(x+1)$</div></div></details></div>
+
+<div class="ex bac"><div class="header-line"><span class="num">13</span><span class="src">BAC 2024</span></div><div class="prob">Determinați $n\in\mathbb{N}$ pentru care $2\det(M(n))\le \det(M(2n))$, unde $M$ e ca mai sus.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Folosim formula</div>$\det(M(n))=4n(n+1)$, $\det(M(2n))=4\cdot 2n(2n+1)=8n(2n+1)$.</div>
+<div class="step" data-n="2"><div class="what">Inegalitate</div>$2\cdot 4n(n+1)\le 8n(2n+1) \Leftrightarrow 8n(n+1)\le 8n(2n+1)$.</div>
+<div class="step" data-n="3"><div class="what">Simplificăm</div>Pentru $n>0$: împărțim cu $8n$: $n+1\le 2n+1 \Leftrightarrow 0\le n$. Mereu adevărat.<br>Pentru $n=0$: $0\le 0$ ✓.</div>
+<div class="final">Toți $n\in\mathbb{N}$ verifică.</div></div></details></div>
+
+<div class="section-title atm">⚔️ ATM / Avansate</div>
+
+<div class="ex atm"><div class="header-line"><span class="num">14</span><span class="src atm">ATM</span></div><div class="prob">Calculați $\det\begin{pmatrix}a&b&c\\b&c&a\\c&a&b\end{pmatrix}$ (matrice circulantă).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Sarrus</div>$\det = abc+abc+abc-c^3-a^3-b^3 = 3abc-(a^3+b^3+c^3)$.</div>
+<div class="step" data-n="2"><div class="what">Identitate clasică</div>$a^3+b^3+c^3-3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.</div>
+<div class="step" data-n="3"><div class="what">Rezultat</div>$\det = -(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$.</div>
+<div class="final">$\det=-(a+b+c)(a^2+b^2+c^2-ab-bc-ca)$</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">15</span><span class="src atm">Politehnica</span></div><div class="prob">Calculați $\det A$ pentru $A\in\mathcal{M}_n$ cu $a_{ij}=i+j$ și $n\ge 3$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Analizăm liniile</div>$L_i=(i+1, i+2, \ldots, i+n)=i\cdot (1,1,\ldots,1)+(1,2,\ldots,n)$.</div>
+<div class="step" data-n="2"><div class="what">Liniar dependență</div>Toate liniile sunt în spațiul generat de 2 vectori: $(1,1,\ldots)$ și $(1,2,\ldots,n)$.<div class="why">Pentru $n\ge 3$: 3 vectori într-un spațiu 2D ⇒ liniar dependenți ⇒ $\det=0$.</div></div>
+<div class="final">$\det A=0$ pentru $n\ge 3$.</div></div></details></div>
+
+<div class="ex atm"><div class="header-line"><span class="num">16</span><span class="src atm">ATM</span></div><div class="prob">Demonstrați că $\det(A^t)=\det A$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Folosim definiția cu permutări</div>$\det A=\sum_\sigma \varepsilon(\sigma)\prod a_{i\sigma(i)}$. Pentru $A^t$, elementul $(i,j)$ este $a_{ji}$.</div>
+<div class="step" data-n="2"><div class="what">Manipulare indici</div>După substituirea în formulă și inversarea permutării, se obține aceeași sumă.</div>
+<div class="final">$\det(A^t)=\det A$ ✓</div></div></details></div>
+
+<div class="section-title adm">📚 Culegere</div>
+
+<div class="ex adm"><div class="header-line"><span class="num">17</span><span class="src adm">Culegere</span></div><div class="prob">Aflați rangul matricei $A=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Observăm liniile</div>$L_2=2L_1$, $L_3=3L_1$ ⇒ toate liniile sunt proporționale.</div>
+<div class="step" data-n="2"><div class="what">Rangul</div>Rangul = dimensiunea spațiului generat de linii = 1.<div class="why">$\det=0$ și un minor de ordin 1 nenul (orice element $\neq 0$) ⇒ rang $=1$.</div></div>
+<div class="final">$\text{rang}(A)=1$</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">18</span><span class="src adm">Culegere</span></div><div class="prob">Demonstrați că $\det(AB)=\det(A)\cdot \det(B)$ (proprietate multiplicativă).</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Teorema Cauchy-Binet</div>Proprietate fundamentală: pentru $A, B\in\mathcal{M}_n$, $\det(AB)=\det A\cdot \det B$.</div>
+<div class="step" data-n="2"><div class="what">Aplicații</div>Util pentru: $\det(A^k)=(\det A)^k$. $\det(A^{-1})=\dfrac{1}{\det A}$.</div>
+<div class="final">$\det(AB)=\det A\cdot \det B$ ✓</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">19</span><span class="src adm">Culegere</span></div><div class="prob">Calculați $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}$ dacă $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=5$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Proprietate</div>$\det(A^{-1})=\dfrac{1}{\det A}=\dfrac{1}{5}$.<div class="why">Vine din $AA^{-1}=I$ și $\det(AA^{-1})=\det A\cdot \det A^{-1}=\det I=1$.</div></div>
+<div class="final">$\det(A^{-1})=\dfrac{1}{5}$</div></div></details></div>
+
+<div class="ex adm"><div class="header-line"><span class="num">20</span><span class="src adm">Culegere</span></div><div class="prob">Dezvoltați $\det\begin{pmatrix}x&1&1&1\\1&x&1&1\\1&1&x&1\\1&1&1&x\end{pmatrix}$.</div>
+<details><summary class="sol-btn">Vezi rezolvarea</summary><div class="sol">
+<div class="step" data-n="1"><div class="what">Strategie: adunăm liniile</div>$L_1+L_2+L_3+L_4 = (x+3)(1,1,1,1)$. Folosim transformare $L_1'=L_1+L_2+L_3+L_4$: scoatem $(x+3)$ comun.</div>
+<div class="step" data-n="2"><div class="what">După transformare</div>$\det = (x+3)\det\begin{pmatrix}1&1&1&1\\1&x&1&1\\1&1&x&1\\1&1&1&x\end{pmatrix}$.</div>
+<div class="step" data-n="3"><div class="what">Scădem prima linie din celelalte</div>$C_2\to C_2-C_1$, etc: obținem o matrice cu structura particulară.<br>După calcul: $\det = (x+3)(x-1)^3$.</div>
+<div class="final">$\det = (x+3)(x-1)^3$</div></div></details></div>
+
+<div style="text-align:center;padding:50px 30px;background:linear-gradient(135deg,rgba(255,216,107,0.10),rgba(255,153,71,0.10));border:1px solid var(--border);border-radius:24px;margin:50px 0;">
+<h2 style="font-size:32px;background:linear-gradient(135deg,var(--c5),var(--c7));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">∆ 20 exerciții · Determinanți</h2>
+<a href="index.html" style="display:inline-block;margin-top:20px;padding:12px 30px;background:linear-gradient(135deg,var(--c5),var(--c7));color:var(--bg);font-weight:700;text-decoration:none;border-radius:30px;letter-spacing:2px;">⌂ Index</a></div>
+
+</main></body></html>

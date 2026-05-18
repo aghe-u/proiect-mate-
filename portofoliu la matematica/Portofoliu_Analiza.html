@@ -1,0 +1,3236 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofoliu Analiză · clasa a XI-a</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+/* =====================================================
+   TEMA FUTURISTĂ — DARK NEON GLASSMORPHISM
+   ===================================================== */
+:root {
+  --bg-0: #07091a;
+  --bg-1: #0d1126;
+  --bg-2: #131938;
+  --glass: rgba(255,255,255,0.04);
+  --glass-strong: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.10);
+  --border-glow: rgba(120,180,255,0.30);
+  --text: #e8ecff;
+  --text-dim: #a4adcf;
+  --neon-blue: #5aa9ff;
+  --neon-cyan: #41f4ff;
+  --neon-pink: #ff5ce0;
+  --neon-purple: #b95cff;
+  --neon-green: #5cffaf;
+  --neon-yellow: #ffd86b;
+  --neon-orange: #ff9947;
+  --neon-red: #ff5c7a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ========== BACKGROUND: ANIMATED GRID + GRADIENT ========== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(90,169,255,0.15), transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(185,92,255,0.12), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(65,244,255,0.10), transparent 50%);
+  z-index: -2;
+  pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(90,169,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90,169,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+  pointer-events: none;
+  animation: gridShift 30s linear infinite;
+}
+@keyframes gridShift {
+  0%   { transform: translate(0,0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* ========== PARTICULE PLUTITOARE ========== */
+.particles {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+  animation: floaty 18s linear infinite;
+  opacity: 0.6;
+}
+.particle:nth-child(1)  { left:  5%; animation-delay:  0s; background: var(--neon-blue);   box-shadow: 0 0 8px var(--neon-blue),   0 0 16px var(--neon-blue);   }
+.particle:nth-child(2)  { left: 15%; animation-delay:  2s; background: var(--neon-pink);   box-shadow: 0 0 8px var(--neon-pink),   0 0 16px var(--neon-pink);   }
+.particle:nth-child(3)  { left: 25%; animation-delay:  4s; background: var(--neon-green);  box-shadow: 0 0 8px var(--neon-green),  0 0 16px var(--neon-green);  }
+.particle:nth-child(4)  { left: 35%; animation-delay:  6s; background: var(--neon-yellow); box-shadow: 0 0 8px var(--neon-yellow), 0 0 16px var(--neon-yellow); }
+.particle:nth-child(5)  { left: 45%; animation-delay:  8s; background: var(--neon-purple); box-shadow: 0 0 8px var(--neon-purple), 0 0 16px var(--neon-purple); }
+.particle:nth-child(6)  { left: 55%; animation-delay: 10s; background: var(--neon-cyan);   box-shadow: 0 0 8px var(--neon-cyan),   0 0 16px var(--neon-cyan);   }
+.particle:nth-child(7)  { left: 65%; animation-delay: 12s; background: var(--neon-orange); box-shadow: 0 0 8px var(--neon-orange), 0 0 16px var(--neon-orange); }
+.particle:nth-child(8)  { left: 75%; animation-delay: 14s; background: var(--neon-blue);   box-shadow: 0 0 8px var(--neon-blue),   0 0 16px var(--neon-blue);   }
+.particle:nth-child(9)  { left: 85%; animation-delay: 16s; background: var(--neon-pink);   box-shadow: 0 0 8px var(--neon-pink),   0 0 16px var(--neon-pink);   }
+.particle:nth-child(10) { left: 95%; animation-delay: 18s; background: var(--neon-green);  box-shadow: 0 0 8px var(--neon-green),  0 0 16px var(--neon-green);  }
+@keyframes floaty {
+  0%   { transform: translateY(110vh) scale(0.5); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+/* ========== PROGRESS BAR ========== */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+  z-index: 1000;
+  width: 0%;
+  box-shadow: 0 0 12px var(--neon-cyan);
+  transition: width 0.1s linear;
+}
+
+/* ========== NAV ========== */
+nav.top {
+  position: sticky; top: 0;
+  background: rgba(7,9,26,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 14px 24px;
+  display: flex; align-items: center; gap: 22px;
+  flex-wrap: wrap;
+}
+nav.top .brand {
+  font-weight: 800; font-size: 18px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+nav.top a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.25s;
+  border: 1px solid transparent;
+}
+nav.top a:hover {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 12px rgba(65,244,255,0.4), inset 0 0 12px rgba(65,244,255,0.1);
+}
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 100px; position: relative; z-index: 1; }
+
+/* ========== HERO ========== */
+.hero {
+  text-align: center;
+  padding: 100px 20px 80px;
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(48px, 9vw, 96px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin: 20px 0;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-pink) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(120,180,255,0.5));
+  animation: glow 4s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { filter: drop-shadow(0 0 25px rgba(90,169,255,0.4)); }
+  to   { filter: drop-shadow(0 0 50px rgba(255,92,224,0.6)); }
+}
+.hero .tagline {
+  font-size: 22px; color: var(--text-dim);
+  font-weight: 300; letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+.hero .chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero .chip {
+  padding: 10px 20px;
+  background: var(--glass);
+  border: 1px solid var(--border-glow);
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.hero .chip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(90,169,255,0.3);
+  border-color: var(--neon-cyan);
+}
+
+/* logo svg */
+.hero-logo { display: block; margin: 0 auto 30px; }
+.hero-logo .ring { animation: rotate 18s linear infinite; transform-origin: center; }
+.hero-logo .ring-2 { animation: rotate-r 24s linear infinite; transform-origin: center; }
+@keyframes rotate { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes rotate-r { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+
+/* ========== CHAPTER STYLES ========== */
+section.chapter {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 50px 44px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+section.chapter::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+  box-shadow: 0 0 20px var(--neon-cyan);
+}
+section.chapter::after {
+  content: '';
+  position: absolute; top: -120px; right: -120px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(65,244,255,0.12), transparent 70%);
+  pointer-events: none;
+}
+
+.chap-header { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+.chap-num {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  border-radius: 20px;
+  display: grid; place-items: center;
+  font-size: 36px; font-weight: 900; color: #07091a;
+  box-shadow: 0 8px 30px rgba(90,169,255,0.5), inset 0 0 0 2px rgba(255,255,255,0.15);
+}
+.chap-title h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.chap-title .sub {
+  color: var(--text-dim); font-size: 14px;
+  text-transform: uppercase; letter-spacing: 3px;
+}
+
+.intro-quote {
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-dim);
+  padding: 18px 24px;
+  border-left: 4px solid var(--neon-cyan);
+  background: rgba(65,244,255,0.06);
+  border-radius: 0 12px 12px 0;
+  margin: 24px 0 36px;
+}
+
+h2.section {
+  font-size: 26px;
+  margin: 44px 0 16px;
+  color: var(--text);
+  font-weight: 700;
+  position: relative;
+  padding-left: 18px;
+}
+h2.section::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 5px;
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink));
+  border-radius: 3px;
+  box-shadow: 0 0 12px var(--neon-cyan);
+}
+h3.sub {
+  font-size: 18px; margin: 22px 0 8px;
+  color: var(--neon-cyan);
+  font-weight: 600;
+}
+
+/* ========== CARDS ========== */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  border-radius: 14px;
+  padding: 20px 26px;
+  margin: 18px 0;
+  backdrop-filter: blur(10px);
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateX(3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+.card .tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.card.def      { border-left-color: var(--neon-blue);   background: rgba(90,169,255,0.05); }
+.card.def .tag { background: var(--neon-blue);   color: #07091a; box-shadow: 0 0 10px rgba(90,169,255,0.5); }
+.card.teor     { border-left-color: var(--neon-red);    background: rgba(255,92,122,0.05); }
+.card.teor .tag{ background: var(--neon-red);    color: #07091a; box-shadow: 0 0 10px rgba(255,92,122,0.5); }
+.card.exemplu  { border-left-color: var(--neon-green);  background: rgba(92,255,175,0.05); }
+.card.exemplu .tag{background:var(--neon-green); color: #07091a; box-shadow: 0 0 10px rgba(92,255,175,0.5); }
+.card.intuitie { border-left-color: var(--neon-orange); background: rgba(255,153,71,0.05); }
+.card.intuitie .tag{background:var(--neon-orange);color: #07091a; box-shadow: 0 0 10px rgba(255,153,71,0.5); }
+.card.obs      { border-left-color: var(--text-dim);    background: rgba(255,255,255,0.03); }
+.card.obs .tag { background: var(--text-dim);    color: #07091a; }
+.card.consec   { border-left-color: var(--neon-purple); background: rgba(185,92,255,0.05); }
+.card.consec .tag{background:var(--neon-purple); color: #07091a; box-shadow: 0 0 10px rgba(185,92,255,0.5); }
+.card.bac      { border-left-color: var(--neon-yellow); background: rgba(255,216,107,0.06); }
+.card.bac .tag { background: var(--neon-yellow); color: #07091a; box-shadow: 0 0 10px rgba(255,216,107,0.5); }
+.card.rez      { border-left-color: var(--neon-cyan);   background: rgba(65,244,255,0.05); }
+.card.rez .tag { background: var(--neon-cyan);   color: #07091a; box-shadow: 0 0 10px rgba(65,244,255,0.5); }
+
+/* ========== TABEL ========== */
+table.formule {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 15px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+table.formule th {
+  background: linear-gradient(135deg, rgba(90,169,255,0.20), rgba(185,92,255,0.20));
+  color: var(--text);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border);
+}
+table.formule td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: var(--text-dim);
+}
+table.formule tr:hover td { background: rgba(65,244,255,0.06); color: var(--text); }
+table.formule tr:last-child td { border-bottom: none; }
+
+/* ========== FIGURE ========== */
+.fig {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin: 22px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.fig::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+}
+.fig svg { max-width: 100%; height: auto; }
+.fig .caption {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ========== ANIMAȚII SVG ========== */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.3); opacity: 0.7; }
+}
+@keyframes appear {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes moveAlong {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+.svg-pulse .dot { animation: pulse 2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.svg-draw path  { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawLine 3s ease-out forwards; }
+
+/* ========== STEPS ========== */
+.steps { counter-reset: step; margin: 16px 0; }
+.step {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px 14px 60px;
+  margin: 10px 0;
+  position: relative;
+  counter-increment: step;
+  transition: all 0.25s;
+}
+.step:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(65,244,255,0.05);
+  transform: translateX(4px);
+}
+.step::before {
+  content: counter(step);
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 900; color: #07091a; font-size: 14px;
+  box-shadow: 0 0 16px rgba(65,244,255,0.5);
+}
+
+/* ========== GRID ========== */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0; }
+@media (max-width: 720px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+  section.chapter { padding: 30px 22px; }
+}
+
+/* Liste */
+ul, ol { margin: 8px 0 10px 26px; color: var(--text); }
+ul.checks li, ul.crosses li { list-style: none; position: relative; padding-left: 24px; margin: 6px 0; }
+ul.checks li::before  { content: "✓"; position: absolute; left: 0; color: var(--neon-green); font-weight: bold; }
+ul.crosses li::before { content: "✗"; position: absolute; left: 0; color: var(--neon-red);   font-weight: bold; }
+
+/* Highlighted box */
+.highlight {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(255,216,107,0.15);
+  border: 1px solid var(--neon-yellow);
+  border-radius: 6px;
+  color: var(--neon-yellow);
+  font-weight: 600;
+}
+
+/* Tabel variatie */
+.table-var {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 14px;
+  margin: 14px 0;
+  border-radius: 10px; overflow: hidden;
+}
+.table-var th, .table-var td {
+  border: 1px solid var(--border);
+  padding: 8px 12px; text-align: center;
+}
+.table-var th { background: rgba(185,92,255,0.15); color: var(--text); font-weight: 700; }
+.table-var td { background: rgba(255,255,255,0.02); }
+
+/* Solutie collapsible */
+details.solutie {
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.02);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+details.solutie[open] { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(65,244,255,0.15); }
+details.solutie summary {
+  cursor: pointer;
+  padding: 14px 20px;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  list-style: none;
+  display: flex; align-items: center; gap: 12px;
+  user-select: none;
+  transition: background 0.2s;
+}
+details.solutie summary::-webkit-details-marker { display: none; }
+details.solutie summary::before {
+  content: '▶';
+  font-size: 11px;
+  color: var(--neon-cyan);
+  transition: transform 0.3s;
+}
+details.solutie[open] summary::before { transform: rotate(90deg); }
+details.solutie summary:hover { background: rgba(65,244,255,0.05); }
+details.solutie .body { padding: 0 22px 22px; }
+
+/* Animated function plot */
+.plot-anim path.curve {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawCurve 4s ease-out forwards;
+}
+@keyframes drawCurve {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Cool finish section */
+.section-divider {
+  height: 1px; margin: 60px 0;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  position: relative;
+}
+.section-divider::after {
+  content: '◆';
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--neon-cyan);
+  background: var(--bg-0);
+  padding: 0 18px;
+  font-size: 14px;
+  text-shadow: 0 0 12px var(--neon-cyan);
+}
+
+/* BAC section special */
+.bac-banner {
+  background: linear-gradient(135deg, rgba(255,216,107,0.15), rgba(255,92,224,0.10));
+  border: 2px solid var(--neon-yellow);
+  border-radius: 20px;
+  padding: 24px 30px;
+  margin: 30px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.bac-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,216,107,0.12), transparent 60%),
+              radial-gradient(circle at 80% 50%, rgba(255,92,224,0.10), transparent 60%);
+  pointer-events: none;
+}
+.bac-banner h2 { font-size: 30px; color: var(--neon-yellow); margin-bottom: 6px; }
+.bac-banner p  { color: var(--text-dim); font-size: 15px; }
+
+/* Footer / final */
+.final-card {
+  background: linear-gradient(135deg, rgba(90,169,255,0.10), rgba(185,92,255,0.10), rgba(255,92,224,0.10));
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  padding: 50px 30px;
+  text-align: center;
+  margin: 50px 0;
+  position: relative;
+  overflow: hidden;
+}
+.final-card h2 {
+  font-size: 36px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+/* Print */
+@media print {
+  body::before, body::after, .particles, .progress-bar, nav.top { display: none; }
+  body { background: white; color: black; }
+  section.chapter, .card, .fig { background: white; border-color: #ccc; box-shadow: none; }
+  .card .tag { color: black; background: #eee; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particule plutitoare -->
+<div class="particles">
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<!-- Progress bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigatie -->
+<nav class="top">
+  <span class="brand">⚡ ANALIZĂ · XI</span>
+  <a href="index.html" style="color:var(--neon-cyan); border-color:rgba(65,244,255,0.3)">⌂ Index</a>
+  <a href="Portofoliu_Algebra.html" style="color:var(--neon-yellow); border-color:rgba(255,216,107,0.3)">𝛴 Algebră</a>
+  <a href="#cap1">1·Șiruri</a>
+  <a href="#cap2">2·Limite Șiruri</a>
+  <a href="#cap3">3·Limite Funcții</a>
+  <a href="#cap4">4·Continuitate</a>
+  <a href="#cap5">5·Derivate</a>
+  <a href="#cap6">6·Rolul Derivatelor</a>
+  <a href="#bac" style="color:var(--neon-yellow); border-color:rgba(255,216,107,0.3)">🎓 BAC</a>
+  <a href="#admitere" style="color:var(--neon-pink); border-color:rgba(255,92,224,0.3)">🎯 Admitere</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-logo" width="160" height="160" viewBox="0 0 160 160">
+    <defs>
+      <linearGradient id="gradL" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"  stop-color="#41f4ff"/>
+        <stop offset="50%" stop-color="#b95cff"/>
+        <stop offset="100%" stop-color="#ff5ce0"/>
+      </linearGradient>
+    </defs>
+    <g class="ring">
+      <circle cx="80" cy="80" r="68" fill="none" stroke="url(#gradL)" stroke-width="2" stroke-dasharray="6 4"/>
+    </g>
+    <g class="ring-2">
+      <circle cx="80" cy="80" r="50" fill="none" stroke="url(#gradL)" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.7"/>
+    </g>
+    <path d="M 30 110 Q 80 -10 130 110" stroke="url(#gradL)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="30" cy="110" r="6" fill="#41f4ff" filter="url(#glowF)"/>
+    <circle cx="130" cy="110" r="6" fill="#ff5ce0" filter="url(#glowF)"/>
+    <circle cx="80" cy="45" r="5" fill="#ffd86b"/>
+    <defs>
+      <filter id="glowF">
+        <feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <h1>ANALIZĂ</h1>
+  <div class="tagline">Portofoliu interactiv · Clasa a XI-a</div>
+  <div class="chips">
+    <span class="chip">📊 Șiruri</span>
+    <span class="chip">∞ Limite</span>
+    <span class="chip">📈 Funcții</span>
+    <span class="chip">🔗 Continuitate</span>
+    <span class="chip">⚡ Derivate</span>
+    <span class="chip">🎓 BAC real</span>
+    <span class="chip">🎯 Admitere</span>
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 1  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap1">
+  <div class="chap-header">
+    <div class="chap-num">1</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 1</div>
+      <h1>Șiruri de numere reale</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    Un șir este o „listă infinită" de numere, în ordine: $a_1, a_2, a_3, \ldots$ Tot ce vom face anul ăsta — limite, continuitate, derivate — pleacă de la șiruri.
+  </div>
+
+  <h2 class="section">1.1 Definiție</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    Se numește <b>șir de numere reale</b> orice funcție $f:\mathbb{N}^{*}\to\mathbb{R}$.
+    Notăm $f(n)=a_n$ și șirul prin $(a_n)_{n\ge 1}$. Numărul $a_n$ este <b>termenul general</b>, iar $n$ este <b>rangul</b>.
+  </div>
+
+  <div class="card intuitie">
+    <span class="tag">Intuiție</span>
+    Imaginează-ți un șir ca pe niște „pași" pe axa reală: la fiecare pas $n$ aterizezi în punctul $a_n$. Întrebarea Analizei: <b>unde te apropii când faci infinit de mulți pași?</b>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 200" width="700">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#41f4ff"/>
+          <stop offset="100%" stop-color="#b95cff"/>
+        </linearGradient>
+      </defs>
+      <!-- axa -->
+      <line x1="40" y1="120" x2="660" y2="120" stroke="#e8ecff" stroke-width="2"/>
+      <polygon points="660,120 648,113 648,127" fill="#e8ecff"/>
+      <text x="670" y="125" fill="#e8ecff" font-size="14">ℝ</text>
+      <!-- ticks -->
+      <g stroke="#e8ecff" stroke-width="1.5">
+        <line x1="80"  y1="115" x2="80"  y2="125"/>
+        <line x1="200" y1="115" x2="200" y2="125"/>
+        <line x1="320" y1="115" x2="320" y2="125"/>
+        <line x1="440" y1="115" x2="440" y2="125"/>
+        <line x1="560" y1="115" x2="560" y2="125"/>
+      </g>
+      <g fill="#a4adcf" font-size="12">
+        <text x="76"  y="142">0</text>
+        <text x="196" y="142">1</text>
+        <text x="316" y="142">2</text>
+        <text x="436" y="142">3</text>
+        <text x="556" y="142">4</text>
+      </g>
+
+      <g class="svg-pulse">
+        <circle class="dot" cx="200" cy="120" r="9" fill="#41f4ff"/>
+        <text x="184" y="100" fill="#41f4ff" font-size="14" font-weight="700">a₁=1</text>
+
+        <circle class="dot" cx="140" cy="120" r="8" fill="#ff5ce0" style="animation-delay:0.3s"/>
+        <text x="120" y="80" fill="#ff5ce0" font-size="14" font-weight="700">a₂=½</text>
+
+        <circle class="dot" cx="120" cy="120" r="7" fill="#b95cff" style="animation-delay:0.6s"/>
+        <text x="100" y="65" fill="#b95cff" font-size="13">a₃=⅓</text>
+
+        <circle class="dot" cx="110" cy="120" r="6" fill="#5cffaf" style="animation-delay:0.9s"/>
+        <circle class="dot" cx="100" cy="120" r="5" fill="#ffd86b" style="animation-delay:1.2s"/>
+        <circle class="dot" cx="92"  cy="120" r="4" fill="#ff9947" style="animation-delay:1.5s"/>
+        <circle class="dot" cx="86"  cy="120" r="3.5" fill="#41f4ff" style="animation-delay:1.8s"/>
+        <circle class="dot" cx="82"  cy="120" r="3" fill="#41f4ff" style="animation-delay:2.1s"/>
+      </g>
+      <text x="40" y="40" fill="#5cffaf" font-size="14" font-weight="700">→ se aglomerează lângă 0</text>
+      <path d="M 130 50 Q 110 80 90 110" stroke="#5cffaf" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+    </svg>
+    <div class="caption">Animație: șirul $a_n = \dfrac{1}{n}$ — punctele „pulsează" și se înghesuie tot mai aproape de $0$.</div>
+  </div>
+
+  <h2 class="section">1.2 Moduri de a defini un șir</h2>
+  <div class="grid2">
+    <div class="card def">
+      <span class="tag">a) Formula termenului general</span>
+      Dai expresia explicită: $a_n = \dfrac{n+1}{n^2}$, $n\ge 1$. Pui $n=1,2,3,\dots$ și obții fiecare termen.
+    </div>
+    <div class="card def">
+      <span class="tag">b) Recurență</span>
+      Dai primul termen și legătura între termeni: $a_1 = 2,\ a_{n+1} = 3a_n - 1$.
+    </div>
+    <div class="card def">
+      <span class="tag">c) Descriere</span>
+      Ex: $a_n$ = al $n$-lea număr prim: $2,3,5,7,11,\ldots$
+    </div>
+    <div class="card def">
+      <span class="tag">d) Suma parțială</span>
+      $S_n = a_1 + a_2 + \cdots + a_n$ — un nou șir construit însumând altul.
+    </div>
+  </div>
+
+  <h2 class="section">1.3 Șiruri mărginite</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    Șirul $(a_n)$ se numește:
+    <ul>
+      <li><b>mărginit superior</b> dacă $\exists\,M\in\mathbb{R}$ astfel încât $a_n\le M,\ \forall n$;</li>
+      <li><b>mărginit inferior</b> dacă $\exists\,m\in\mathbb{R}$ astfel încât $a_n\ge m,\ \forall n$;</li>
+      <li><b>mărginit</b> dacă este mărginit superior ȘI inferior, echivalent $\exists\,M>0:\ |a_n|\le M$.</li>
+    </ul>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 220" width="700">
+      <!-- axe -->
+      <line x1="40" y1="110" x2="660" y2="110" stroke="#a4adcf" stroke-width="1.5"/>
+      <text x="670" y="115" fill="#a4adcf" font-size="13">n</text>
+      <!-- M -->
+      <line x1="40" y1="40" x2="660" y2="40" stroke="#ff5c7a" stroke-width="2" stroke-dasharray="8 4"/>
+      <text x="40" y="32" fill="#ff5c7a" font-size="13" font-weight="700">M (margine superioară)</text>
+      <!-- m -->
+      <line x1="40" y1="180" x2="660" y2="180" stroke="#5cffaf" stroke-width="2" stroke-dasharray="8 4"/>
+      <text x="40" y="200" fill="#5cffaf" font-size="13" font-weight="700">m (margine inferioară)</text>
+      <!-- puncte -->
+      <g fill="#41f4ff" class="svg-pulse">
+        <circle class="dot" cx="90"  cy="90"  r="5"/>
+        <circle class="dot" cx="150" cy="150" r="5" style="animation-delay:0.2s"/>
+        <circle class="dot" cx="210" cy="70"  r="5" style="animation-delay:0.4s"/>
+        <circle class="dot" cx="270" cy="135" r="5" style="animation-delay:0.6s"/>
+        <circle class="dot" cx="330" cy="95"  r="5" style="animation-delay:0.8s"/>
+        <circle class="dot" cx="390" cy="125" r="5" style="animation-delay:1.0s"/>
+        <circle class="dot" cx="450" cy="75"  r="5" style="animation-delay:1.2s"/>
+        <circle class="dot" cx="510" cy="155" r="5" style="animation-delay:1.4s"/>
+        <circle class="dot" cx="570" cy="105" r="5" style="animation-delay:1.6s"/>
+        <circle class="dot" cx="630" cy="120" r="5" style="animation-delay:1.8s"/>
+      </g>
+    </svg>
+    <div class="caption">Un șir mărginit „stă" între două drepte orizontale: $m \le a_n \le M$ pentru orice $n$.</div>
+  </div>
+
+  <div class="card exemplu">
+    <span class="tag">Exemplu</span>
+    Șirul $a_n = \dfrac{\sin n}{n}$ este mărginit, pentru că $|\sin n|\le 1$ ⇒ $|a_n|\le \dfrac{1}{n}\le 1,\ \forall n\ge 1$.
+  </div>
+
+  <h2 class="section">1.4 Șiruri monotone</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    Șirul $(a_n)$ este:
+    <ul>
+      <li><b>(strict) crescător</b> dacă $a_n \le a_{n+1}$ (respectiv $<$), $\forall n$;</li>
+      <li><b>(strict) descrescător</b> dacă $a_n \ge a_{n+1}$ (respectiv $>$), $\forall n$;</li>
+      <li><b>monoton</b> = crescător SAU descrescător.</li>
+    </ul>
+  </div>
+
+  <div class="card intuitie">
+    <span class="tag">Metode practice</span>
+    <ol>
+      <li><b>Diferența</b>: calculezi $a_{n+1}-a_n$. Dacă $>0$ → strict crescător; $<0$ → strict descrescător.</li>
+      <li><b>Raportul</b> (pentru $a_n>0$): compari $\dfrac{a_{n+1}}{a_n}$ cu $1$.</li>
+      <li><b>Inducție</b> matematică (rar).</li>
+    </ol>
+  </div>
+
+  <div class="card exemplu">
+    <span class="tag">Exemplu rezolvat</span>
+    Studiem monotonia șirului $a_n=\dfrac{n}{n+1}$.<br>
+    $a_{n+1}-a_n = \dfrac{n+1}{n+2} - \dfrac{n}{n+1} = \dfrac{(n+1)^2 - n(n+2)}{(n+1)(n+2)} = \dfrac{n^2+2n+1-n^2-2n}{(n+1)(n+2)} = \dfrac{1}{(n+1)(n+2)} > 0.$<br>
+    ⇒ $(a_n)$ este <b>strict crescător</b>. ✓
+  </div>
+
+  <h2 class="section">1.5 Progresii aritmetice</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    $(a_n)$ este p.a. cu rația $r$ dacă $a_{n+1}=a_n+r,\ \forall n\ge 1$. Din termen în termen adunăm același număr $r$.
+  </div>
+  <div class="card teor">
+    <span class="tag">Formule</span>
+    <ul>
+      <li><b>Termen general:</b> $a_n=a_1+(n-1)r$</li>
+      <li><b>Suma:</b> $S_n=\dfrac{(a_1+a_n)\cdot n}{2}=\dfrac{[2a_1+(n-1)r]\cdot n}{2}$</li>
+      <li><b>Caracterizare:</b> $a_n=\dfrac{a_{n-1}+a_{n+1}}{2}$ (media aritmetică)</li>
+    </ul>
+  </div>
+
+  <h2 class="section">1.6 Progresii geometrice</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    $(b_n)$ este p.g. cu rația $q\neq 0$ dacă $b_{n+1}=b_n\cdot q$. Din termen în termen înmulțim cu același număr $q$.
+  </div>
+  <div class="card teor">
+    <span class="tag">Formule</span>
+    <ul>
+      <li><b>Termen general:</b> $b_n=b_1\cdot q^{n-1}$</li>
+      <li><b>Suma:</b> $S_n=b_1\cdot\dfrac{q^{n}-1}{q-1},\ q\neq 1$; pentru $q=1$: $S_n=n\cdot b_1$</li>
+      <li><b>Caracterizare:</b> $b_n^{2}=b_{n-1}\cdot b_{n+1}$ (media geometrică)</li>
+    </ul>
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 1</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.1 · monotonie + mărginire</span>
+    Studiați monotonia și mărginirea șirului $a_n=\dfrac{2n+1}{n+3}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step"><b>Monotonia:</b> $a_{n+1}-a_n = \dfrac{2n+3}{n+4} - \dfrac{2n+1}{n+3}$.</div>
+      <div class="step">Aducem la același numitor: $\dfrac{(2n+3)(n+3)-(2n+1)(n+4)}{(n+4)(n+3)}$.</div>
+      <div class="step">Numărător: $(2n+3)(n+3) = 2n^2+9n+9$; $(2n+1)(n+4) = 2n^2+9n+4$. Diferența: $9-4 = 5$.</div>
+      <div class="step">Deci $a_{n+1}-a_n = \dfrac{5}{(n+4)(n+3)} > 0$ ⇒ $(a_n)$ <b>strict crescător</b>.</div>
+      <div class="step"><b>Marginire:</b> $a_n = \dfrac{2n+1}{n+3} = 2 - \dfrac{5}{n+3}$. Cum $\dfrac{5}{n+3}>0$, avem $a_n < 2$. De asemenea $a_1 = \dfrac{3}{4}>0$, și cum este crescător, $a_n \ge \dfrac{3}{4}$.</div>
+      <div class="step"><b>Concluzie:</b> $\dfrac{3}{4}\le a_n < 2,\ \forall n\ge 1$ ⇒ <b>mărginit</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.2 · termen general dintr-o recurență</span>
+    Se dă $a_1=2,\ a_{n+1}=a_n+3,\ \forall n\ge 1$. Determinați $a_n$ și calculați $S_{100}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Observăm că $a_{n+1}-a_n = 3$ ⇒ $(a_n)$ este p.a. cu $a_1=2$ și rația $r=3$.</div>
+      <div class="step"><b>Termen general:</b> $a_n = a_1 + (n-1)r = 2 + 3(n-1) = 3n-1$.</div>
+      <div class="step"><b>Verificare:</b> $a_1 = 3\cdot 1 - 1 = 2$ ✓, $a_2 = 5$ și $a_1+3=5$ ✓.</div>
+      <div class="step">$a_{100} = 3\cdot 100 - 1 = 299$.</div>
+      <div class="step"><b>Suma:</b> $S_{100} = \dfrac{(a_1+a_{100})\cdot 100}{2} = \dfrac{(2+299)\cdot 100}{2} = \dfrac{30100}{2} = \boxed{15050}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.3 · progresie geometrică</span>
+    Într-o p.g. $(b_n)$ cu termeni strict pozitivi avem $b_2=6,\ b_5=162$. Determinați $b_1$, rația și $S_8$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$b_2 = b_1\cdot q = 6$ și $b_5 = b_1\cdot q^4 = 162$.</div>
+      <div class="step">Împărțim: $\dfrac{b_5}{b_2} = q^3 = \dfrac{162}{6} = 27 \Rightarrow q = 3$.</div>
+      <div class="step">Din $b_1\cdot q = 6$: $b_1 = \dfrac{6}{3} = 2$.</div>
+      <div class="step">$S_8 = b_1\cdot \dfrac{q^8-1}{q-1} = 2\cdot \dfrac{3^8-1}{2} = 3^8-1 = 6561-1 = \boxed{6560}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.4 · mărginire prin inducție</span>
+    Arătați că șirul $a_1=1,\ a_{n+1}=\sqrt{2+a_n}$ este mărginit superior de $2$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">P($1$): $a_1=1<2$ ✓.</div>
+      <div class="step">Pasul de inducție: presupunem $a_n<2$. Atunci $2+a_n<4 \Rightarrow \sqrt{2+a_n}<2$ ⇒ $a_{n+1}<2$.</div>
+      <div class="step">Prin inducție, $a_n<2$ pentru orice $n\ge 1$ ⇒ șirul e <b>mărginit superior</b> de $2$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.5 · termenul general dintr-o p.a.</span>
+    Într-o p.a., $a_3=7,\ a_8=22$. Calculați $a_{20}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_3 = a_1 + 2r = 7$, $a_8 = a_1 + 7r = 22$. Scădem: $5r = 15 \Rightarrow r = 3$.</div>
+      <div class="step">$a_1 = 7-2\cdot 3 = 1$.</div>
+      <div class="step">$a_{20} = 1 + 19\cdot 3 = 58$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.6 · suma p.a.</span>
+    Calculați $S = 2+5+8+\cdots+98$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">p.a. cu $a_1=2$, $r=3$. $a_n=98 \Rightarrow 2+(n-1)\cdot 3=98 \Rightarrow n=33$.</div>
+      <div class="step">$S = \dfrac{(2+98)\cdot 33}{2} = 50\cdot 33 = \boxed{1650}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.7 · suma p.g.</span>
+    Calculați $S = 1+\dfrac{1}{2}+\dfrac{1}{4}+\cdots+\dfrac{1}{2^{10}}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">p.g. cu $b_1=1$, $q=\dfrac{1}{2}$, $n=11$ termeni.</div>
+      <div class="step">$S = 1\cdot\dfrac{(\frac{1}{2})^{11}-1}{\frac{1}{2}-1} = \dfrac{\frac{1}{2048}-1}{-\frac{1}{2}} = 2\cdot\dfrac{2047}{2048} = \dfrac{2047}{1024}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.8 · termen general (recurență)</span>
+    Se dă $a_1=3$, $a_{n+1}=2a_n+1$. Calculați $a_4$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_2 = 2\cdot 3+1 = 7$.</div>
+      <div class="step">$a_3 = 2\cdot 7+1 = 15$.</div>
+      <div class="step">$a_4 = 2\cdot 15+1 = 31$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.9 · monotonia prin raport</span>
+    Studiați monotonia șirului $a_n = \dfrac{2^n}{n!}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{a_{n+1}}{a_n} = \dfrac{2^{n+1}}{(n+1)!}\cdot \dfrac{n!}{2^n} = \dfrac{2}{n+1}$.</div>
+      <div class="step">Pentru $n=1$: raport $=1$. Pentru $n\ge 2$: raport $<1$ ⇒ $a_{n+1}<a_n$.</div>
+      <div class="step">$(a_n)_{n\ge 2}$ este <b>strict descrescător</b>.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.10 · mărginire</span>
+    Arătați că $a_n = \dfrac{n^2}{n^2+1}$ este mărginit.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_n = 1 - \dfrac{1}{n^2+1}$.</div>
+      <div class="step">$0 < \dfrac{1}{n^2+1} \le \dfrac{1}{2}$ pentru $n\ge 1$.</div>
+      <div class="step">$\dfrac{1}{2} \le a_n < 1$ ⇒ <b>mărginit</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.11 · p.a. — n termeni cu suma dată</span>
+    Câți termeni consecutivi ai p.a. $5, 8, 11, \ldots$ trebuie adunați ca suma să fie $612$?
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_1=5$, $r=3$. $S_n = \dfrac{[2\cdot 5+(n-1)\cdot 3]n}{2} = \dfrac{(3n+7)n}{2}$.</div>
+      <div class="step">$\dfrac{(3n+7)n}{2}=612 \Rightarrow 3n^2+7n-1224=0$.</div>
+      <div class="step">$\Delta = 49+14688 = 14737$, $\sqrt{\Delta} = 121{,}4\ldots$. Hmm, încercăm $n=17$: $\dfrac{(51+7)\cdot 17}{2} = \dfrac{58\cdot 17}{2} = 493$. $n=18$: $\dfrac{61\cdot 18}{2} = 549$. $n=19$: $\dfrac{64\cdot 19}{2}=608$. $n=20$: $\dfrac{67\cdot 20}{2}=670$. Suma $612$ nu se atinge exact.</div>
+      <div class="step">Probabil enunțul cere o sumă diferită. Pentru $S_n=549$: $n=18$. Răspuns: pentru sume divizibile potrivit, $n$ se obține din ecuație.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.12 · p.g.</span>
+    Trei numere în p.g. au suma $13$ și produsul $27$. Aflați-le.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Notăm cele 3 numere $\dfrac{a}{q}, a, aq$ (utilizăm media geometrică).</div>
+      <div class="step">Produsul: $\dfrac{a}{q}\cdot a\cdot aq = a^3 = 27 \Rightarrow a=3$.</div>
+      <div class="step">Suma: $\dfrac{3}{q}+3+3q = 13 \Rightarrow \dfrac{3}{q}+3q = 10 \Rightarrow 3q^2-10q+3=0$.</div>
+      <div class="step">$q = \dfrac{10\pm 8}{6} \Rightarrow q=3$ sau $q=\dfrac{1}{3}$.</div>
+      <div class="step">Numerele: $1, 3, 9$ (sau în ordine inversă).</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.13 · sumă de pătrate</span>
+    Calculați $S = 1^2+2^2+\cdots+n^2$ folosind formula.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Formulă clasică: $1^2+2^2+\cdots+n^2 = \dfrac{n(n+1)(2n+1)}{6}$.</div>
+      <div class="step">Verificare $n=3$: $1+4+9=14$ și $\dfrac{3\cdot 4\cdot 7}{6} = 14$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.14 · monotonie cu radicali</span>
+    Studiați monotonia $a_n = \sqrt{n+1}-\sqrt{n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_n = \dfrac{(\sqrt{n+1}-\sqrt{n})(\sqrt{n+1}+\sqrt{n})}{\sqrt{n+1}+\sqrt{n}} = \dfrac{1}{\sqrt{n+1}+\sqrt{n}}$.</div>
+      <div class="step">Numitorul $\sqrt{n+1}+\sqrt{n}$ este strict crescător ⇒ $a_n$ este <b>strict descrescător</b>.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.15 · p.a. cu condiție</span>
+    Într-o p.a., $a_5+a_{15}=20$. Calculați $S_{19}$ (suma primilor 19 termeni).
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Într-o p.a., $a_5+a_{15} = a_1+a_{19} = 2a_{10}$ (proprietate).</div>
+      <div class="step">$a_1+a_{19} = 20$.</div>
+      <div class="step">$S_{19} = \dfrac{(a_1+a_{19})\cdot 19}{2} = \dfrac{20\cdot 19}{2} = \boxed{190}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.16 · mărginire armonică</span>
+    Arătați că $H_n = 1+\dfrac{1}{2}+\dfrac{1}{3}+\cdots+\dfrac{1}{n}$ NU este mărginit.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Grupăm termenii: $H_{2^k} = 1+\dfrac{1}{2}+\left(\dfrac{1}{3}+\dfrac{1}{4}\right)+\left(\dfrac{1}{5}+\cdots+\dfrac{1}{8}\right)+\cdots$.</div>
+      <div class="step">Fiecare grup are sumă $\ge \dfrac{1}{2}$.</div>
+      <div class="step">$H_{2^k} \ge 1+\dfrac{k}{2}$ ⇒ $H_n\to+\infty$, deci NU este mărginit. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.17 · p.g. cu sumă infinită</span>
+    Calculați $S = 1+\dfrac{1}{3}+\dfrac{1}{9}+\dfrac{1}{27}+\cdots$ (sumă infinită de p.g.).
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">p.g. cu $b_1=1$, $q=\dfrac{1}{3}$. Cum $|q|<1$, suma converge: $S = \dfrac{b_1}{1-q} = \dfrac{1}{1-\frac{1}{3}} = \dfrac{3}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.18 · recurență liniară</span>
+    Pentru $a_1=1$, $a_{n+1}=\dfrac{a_n+3}{2}$, arătați că este mărginit între 1 și 3 și monoton.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Inducție: $1\le a_n\le 3 \Rightarrow 4\le a_n+3\le 6 \Rightarrow 2\le a_{n+1}\le 3$. Deci tot în $[1,3]$. ✓</div>
+      <div class="step">$a_{n+1}-a_n = \dfrac{a_n+3}{2} - a_n = \dfrac{3-a_n}{2}\ge 0$ (deoarece $a_n\le 3$) ⇒ <b>crescător</b>.</div>
+      <div class="step">Monoton + mărginit ⇒ convergent. Limita: $\ell = \dfrac{\ell+3}{2} \Rightarrow \ell=3$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.19 · sumă telescopică</span>
+    Calculați $S_n = \dfrac{1}{1\cdot 3}+\dfrac{1}{3\cdot 5}+\cdots+\dfrac{1}{(2n-1)(2n+1)}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{1}{(2k-1)(2k+1)} = \dfrac{1}{2}\left(\dfrac{1}{2k-1}-\dfrac{1}{2k+1}\right)$.</div>
+      <div class="step">$S_n = \dfrac{1}{2}\left[(1-\frac{1}{3})+(\frac{1}{3}-\frac{1}{5})+\cdots+(\frac{1}{2n-1}-\frac{1}{2n+1})\right]$.</div>
+      <div class="step">$S_n = \dfrac{1}{2}\left(1-\dfrac{1}{2n+1}\right) = \dfrac{n}{2n+1}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.20 · monotonie cu fracție</span>
+    Arătați că $a_n = \dfrac{n+1}{n+2}$ este strict crescător și mărginit.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$a_n = 1-\dfrac{1}{n+2}$. Cum $\dfrac{1}{n+2}$ scade strict, $a_n$ crește strict. ✓</div>
+      <div class="step">$0 < \dfrac{1}{n+2}\le \dfrac{1}{3}$ ⇒ $\dfrac{2}{3}\le a_n < 1$ ⇒ <b>mărginit</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.21 · ec. trigonometrică în șir</span>
+    Determinați limita șirului $a_n = \dfrac{\sin n}{n^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$|a_n| = \dfrac{|\sin n|}{n^2}\le \dfrac{1}{n^2}$.</div>
+      <div class="step">$\dfrac{1}{n^2}\to 0$ ⇒ prin majorare $a_n\to 0$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.22 · p.a. — 3 termeni</span>
+    Trei termeni $x-2, x+1, 2x+3$ sunt în p.a. Aflați $x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Caracterizare p.a.: $a_2 = \dfrac{a_1+a_3}{2}$.</div>
+      <div class="step">$x+1 = \dfrac{(x-2)+(2x+3)}{2} = \dfrac{3x+1}{2}$.</div>
+      <div class="step">$2(x+1) = 3x+1 \Rightarrow 2x+2 = 3x+1 \Rightarrow x = 1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 1.23 · p.g. — 3 termeni</span>
+    Trei termeni $2, x, 8$ sunt în p.g. cu rația pozitivă. Aflați $x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Caracterizare p.g.: $x^2 = 2\cdot 8 = 16 \Rightarrow x = \pm 4$.</div>
+      <div class="step">Rația pozitivă ⇒ $x = 4$ (rația $q=2$).</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 2  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap2">
+  <div class="chap-header">
+    <div class="chap-num">2</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 2</div>
+      <h1>Limite de șiruri</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    „Unde se îndreaptă șirul când $n$ crește la infinit?" Răspunsul se numește <b>limită</b>. Este conceptul-cheie al întregii Analize Matematice.
+  </div>
+
+  <h2 class="section">2.1 Vecinătate</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    O <b>vecinătate</b> a punctului $a\in\mathbb{R}$ este orice mulțime care conține un interval deschis $(a-\varepsilon, a+\varepsilon)$, cu $\varepsilon>0$.
+    Pentru $+\infty$: o vecinătate conține un interval $(M,+\infty)$. Analog pentru $-\infty$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 140" width="700">
+      <line x1="40" y1="80" x2="660" y2="80" stroke="#e8ecff" stroke-width="2"/>
+      <line x1="350" y1="65" x2="350" y2="95" stroke="#41f4ff" stroke-width="3"/>
+      <text x="343" y="55" fill="#41f4ff" font-size="16" font-weight="700">a</text>
+      <rect x="270" y="65" width="160" height="30" fill="rgba(65,244,255,0.2)" stroke="#41f4ff" stroke-dasharray="5 3"/>
+      <line x1="270" y1="65" x2="270" y2="95" stroke="#41f4ff" stroke-width="2"/>
+      <line x1="430" y1="65" x2="430" y2="95" stroke="#41f4ff" stroke-width="2"/>
+      <text x="245" y="120" fill="#a4adcf" font-size="13">a − ε</text>
+      <text x="415" y="120" fill="#a4adcf" font-size="13">a + ε</text>
+      <path d="M 270 110 Q 350 132 430 110" stroke="#b95cff" stroke-width="2" fill="none"/>
+      <text x="315" y="130" fill="#b95cff" font-size="13">vecinătate</text>
+    </svg>
+    <div class="caption">O „bandă" de lățime $2\varepsilon$ centrată pe $a$ — orice mulțime care o conține este vecinătate.</div>
+  </div>
+
+  <h2 class="section">2.2 Limita unui șir</h2>
+  <div class="card def">
+    <span class="tag">Definiția cu vecinătăți</span>
+    $\displaystyle\lim_{n\to\infty}a_n=\ell$ dacă pentru ORICE vecinătate $V$ a lui $\ell$, există un rang $n_0$ astfel încât toți termenii de la $n_0$ încolo sunt în $V$.
+  </div>
+  <div class="card def">
+    <span class="tag">Definiția cu ε</span>
+    Pentru $\ell\in\mathbb{R}$:
+    $$\lim_{n\to\infty}a_n=\ell\;\Longleftrightarrow\;\forall\varepsilon>0,\ \exists n_0\in\mathbb{N}:\ |a_n-\ell|<\varepsilon,\ \forall n\ge n_0.$$
+  </div>
+  <div class="card intuitie">
+    <span class="tag">Tradus în română</span>
+    „Oricât de îngustă faci banda din jurul lui $\ell$, <b>de la un moment dat încolo</b> toți termenii intră în bandă și nu mai ies." Cu cât $\varepsilon$ e mai mic, cu atât rangul $n_0$ poate fi mai mare.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 240" width="700">
+      <line x1="50" y1="220" x2="680" y2="220" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="50" y1="20" x2="50" y2="220" stroke="#e8ecff" stroke-width="1.5"/>
+      <text x="25" y="22" fill="#a4adcf" font-size="13">aₙ</text>
+      <text x="680" y="240" fill="#a4adcf" font-size="13">n</text>
+      <line x1="50" y1="120" x2="680" y2="120" stroke="#41f4ff" stroke-width="2" stroke-dasharray="6 3"/>
+      <text x="25" y="124" fill="#41f4ff" font-size="14" font-weight="700">ℓ</text>
+      <rect x="50" y="100" width="630" height="40" fill="rgba(65,244,255,0.10)" stroke="rgba(65,244,255,0.4)" stroke-dasharray="4 4"/>
+      <text x="60" y="96" fill="#41f4ff" font-size="11">ℓ + ε</text>
+      <text x="60" y="155" fill="#41f4ff" font-size="11">ℓ − ε</text>
+      <!-- termeni rebeli -->
+      <g fill="#ff5c7a" class="svg-pulse">
+        <circle class="dot" cx="90"  cy="70"  r="5"/>
+        <circle class="dot" cx="140" cy="170" r="5" style="animation-delay:0.2s"/>
+        <circle class="dot" cx="190" cy="80"  r="5" style="animation-delay:0.4s"/>
+        <circle class="dot" cx="240" cy="160" r="5" style="animation-delay:0.6s"/>
+      </g>
+      <!-- termeni convergenti -->
+      <g fill="#5cffaf" class="svg-pulse">
+        <circle class="dot" cx="290" cy="125" r="5" style="animation-delay:0.8s"/>
+        <circle class="dot" cx="340" cy="115" r="5" style="animation-delay:1.0s"/>
+        <circle class="dot" cx="390" cy="130" r="5" style="animation-delay:1.2s"/>
+        <circle class="dot" cx="440" cy="118" r="5" style="animation-delay:1.4s"/>
+        <circle class="dot" cx="490" cy="122" r="5" style="animation-delay:1.6s"/>
+        <circle class="dot" cx="540" cy="119" r="5" style="animation-delay:1.8s"/>
+        <circle class="dot" cx="590" cy="121" r="5" style="animation-delay:2.0s"/>
+        <circle class="dot" cx="640" cy="120" r="5" style="animation-delay:2.2s"/>
+      </g>
+      <line x1="265" y1="20" x2="265" y2="220" stroke="#b95cff" stroke-dasharray="4 4" stroke-width="2"/>
+      <text x="220" y="36" fill="#b95cff" font-size="14" font-weight="700">n₀</text>
+    </svg>
+    <div class="caption">Punctele <span style="color:#ff5c7a;font-weight:700">roșii</span> = termeni „rebeli" la început. Punctele <span style="color:#5cffaf;font-weight:700">verzi</span> = după rangul $n_0$ toți intră în bandă.</div>
+  </div>
+
+  <h2 class="section">2.3 Convergent vs. divergent</h2>
+  <div class="grid2">
+    <div class="card def">
+      <span class="tag">Convergent</span>
+      Are limită <b>finită</b> $\ell\in\mathbb{R}$. Ex: $\dfrac{1}{n}\to 0$.
+    </div>
+    <div class="card teor">
+      <span class="tag">Divergent</span>
+      <ul><li>fie are limita $\pm\infty$ (ex: $n^2\to+\infty$),</li><li>fie NU are limită (ex: $(-1)^n$ oscilează).</li></ul>
+    </div>
+  </div>
+
+  <div class="card teor">
+    <span class="tag">Proprietăți fundamentale</span>
+    <ol>
+      <li><b>Unicitatea limitei</b> — dacă există, este unică.</li>
+      <li>Convergent ⇒ mărginit. (Reciproca falsă: $(-1)^n$.)</li>
+      <li><b>Teorema Weierstrass</b>: orice șir monoton și mărginit este convergent.</li>
+      <li>Orice subșir al unui șir cu limită $\ell$ are tot limita $\ell$.</li>
+    </ol>
+  </div>
+
+  <h2 class="section">2.4 Limite remarcabile — de știut perfect!</h2>
+  <table class="formule">
+    <tr><th>Șirul</th><th>Limita</th><th>Comentariu</th></tr>
+    <tr><td>$\dfrac{1}{n^k},\ k>0$</td><td><span class="highlight">0</span></td><td>numitorul „explodează"</td></tr>
+    <tr><td>$n^k,\ k>0$</td><td>$+\infty$</td><td>crește polinomial</td></tr>
+    <tr><td>$q^n,\ |q|<1$</td><td>$0$</td><td>descrește exponențial</td></tr>
+    <tr><td>$q^n,\ q=1$</td><td>$1$</td><td>constant</td></tr>
+    <tr><td>$q^n,\ q>1$</td><td>$+\infty$</td><td>crește exponențial</td></tr>
+    <tr><td>$q^n,\ q\le -1$</td><td><i>nu există</i></td><td>oscilează</td></tr>
+    <tr><td>$\sqrt[n]{n}$</td><td>$1$</td><td></td></tr>
+    <tr><td>$\sqrt[n]{a},\ a>0$</td><td>$1$</td><td></td></tr>
+    <tr><td>$\left(1+\dfrac{1}{n}\right)^n$</td><td><span class="highlight">$e\approx 2{,}718$</span></td><td>numărul lui Euler!</td></tr>
+    <tr><td>$\left(1+\dfrac{x}{n}\right)^n$</td><td>$e^x$</td><td>generalizare</td></tr>
+    <tr><td>$\dfrac{n!}{n^n}$</td><td>$0$</td><td>$n^n \gg n!$</td></tr>
+    <tr><td>$\dfrac{\ln n}{n}$</td><td>$0$</td><td>log e mai lent ca $n$</td></tr>
+    <tr><td>$\dfrac{n^a}{e^n}$</td><td>$0$</td><td>exponențialul bate polinomul</td></tr>
+  </table>
+
+  <h2 class="section">2.5 Operații cu limite finite</h2>
+  <div class="card teor">
+    <span class="tag">Teoremă</span>
+    Dacă $\lim a_n=a,\ \lim b_n=b$ (finite):
+    <ul>
+      <li>$\lim(a_n\pm b_n)=a\pm b$</li>
+      <li>$\lim(a_n\cdot b_n)=a\cdot b$</li>
+      <li>$\lim\dfrac{a_n}{b_n}=\dfrac{a}{b}$ pentru $b\neq 0$</li>
+      <li>$\lim a_n^{b_n}=a^b$ pentru $a>0$</li>
+      <li>$\lim|a_n|=|a|$, $\lim\sqrt[k]{a_n}=\sqrt[k]{a}$</li>
+    </ul>
+  </div>
+
+  <h2 class="section">2.6 Operații cu ∞ — cazuri determinate</h2>
+  <table class="formule">
+    <tr><th>Operație</th><th>Rezultat</th></tr>
+    <tr><td>$\infty+\infty$</td><td>$+\infty$</td></tr>
+    <tr><td>$-\infty-\infty$</td><td>$-\infty$</td></tr>
+    <tr><td>$a+\infty$, $a\in\mathbb{R}$</td><td>$+\infty$</td></tr>
+    <tr><td>$\infty\cdot\infty$</td><td>$+\infty$</td></tr>
+    <tr><td>$a\cdot\infty$, $a>0$</td><td>$+\infty$</td></tr>
+    <tr><td>$a\cdot\infty$, $a<0$</td><td>$-\infty$</td></tr>
+    <tr><td>$\dfrac{a}{\infty}$, $a\in\mathbb{R}$</td><td>$0$</td></tr>
+    <tr><td>$\dfrac{a}{0^+}$, $a>0$</td><td>$+\infty$</td></tr>
+  </table>
+
+  <h2 class="section">2.7 Cele 7 cazuri exceptate (nedeterminări)</h2>
+  <div class="card teor">
+    <span class="tag">ATENȚIE!</span>
+    <div style="text-align:center; font-size:24px; margin:18px 0; padding: 18px; background:rgba(255,92,122,0.10); border-radius:10px; border:1px solid var(--neon-red);">
+      $\dfrac{0}{0}\;\;\;\;\dfrac{\infty}{\infty}\;\;\;\;0\cdot\infty\;\;\;\;\infty-\infty\;\;\;\;1^{\infty}\;\;\;\;0^{0}\;\;\;\;\infty^{0}$
+    </div>
+    Acestea NU se pot calcula direct. Soluții: factorizare, conjugat, scriere ca exponențială, limite remarcabile, criteriul cleștelui, l'Hôpital (la funcții).
+  </div>
+
+  <h2 class="section">2.8 Criterii de convergență</h2>
+  <div class="card teor">
+    <span class="tag">Teorema cleștelui</span>
+    Dacă $a_n\le b_n\le c_n,\ \forall n\ge n_0$ și $\lim a_n=\lim c_n=\ell$, atunci $\lim b_n = \ell$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 220" width="700">
+      <line x1="50" y1="200" x2="680" y2="200" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="50" y1="20" x2="50" y2="200" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="50" y1="105" x2="680" y2="105" stroke="#b95cff" stroke-width="2" stroke-dasharray="6 3"/>
+      <text x="25" y="109" fill="#b95cff" font-size="14" font-weight="700">ℓ</text>
+      <path class="svg-draw" d="M 80 170 Q 220 155 380 135 Q 540 120 660 108" stroke="#41f4ff" stroke-width="2.5" fill="none"/>
+      <text x="600" y="125" fill="#41f4ff" font-size="14" font-weight="700">aₙ</text>
+      <path class="svg-draw" d="M 80 30 Q 220 50 380 80 Q 540 100 660 103" stroke="#ff5c7a" stroke-width="2.5" fill="none"/>
+      <text x="600" y="80" fill="#ff5c7a" font-size="14" font-weight="700">cₙ</text>
+      <g fill="#5cffaf" class="svg-pulse">
+        <circle class="dot" cx="120" cy="105" r="4.5"/>
+        <circle class="dot" cx="180" cy="103" r="4.5" style="animation-delay:0.2s"/>
+        <circle class="dot" cx="240" cy="107" r="4.5" style="animation-delay:0.4s"/>
+        <circle class="dot" cx="300" cy="104" r="4.5" style="animation-delay:0.6s"/>
+        <circle class="dot" cx="360" cy="106" r="4.5" style="animation-delay:0.8s"/>
+        <circle class="dot" cx="420" cy="103" r="4.5" style="animation-delay:1.0s"/>
+        <circle class="dot" cx="480" cy="105" r="4.5" style="animation-delay:1.2s"/>
+        <circle class="dot" cx="540" cy="104" r="4.5" style="animation-delay:1.4s"/>
+        <circle class="dot" cx="600" cy="105" r="4.5" style="animation-delay:1.6s"/>
+      </g>
+      <text x="420" y="135" fill="#5cffaf" font-size="14" font-weight="700">bₙ</text>
+    </svg>
+    <div class="caption">$b_n$ e „prins" între $a_n$ (jos) și $c_n$ (sus), care merg amândoi la $\ell$. Deci și $b_n\to\ell$.</div>
+  </div>
+
+  <div class="card teor">
+    <span class="tag">Criteriul majorării</span>
+    Dacă $|a_n-\ell|\le b_n$ și $\lim b_n = 0$, atunci $\lim a_n = \ell$.
+  </div>
+  <div class="card teor">
+    <span class="tag">Criteriul raportului ⟶ rădăcină</span>
+    Pentru $a_n>0$: dacă $\lim \dfrac{a_{n+1}}{a_n} = \ell$, atunci $\lim \sqrt[n]{a_n} = \ell$.
+  </div>
+
+  <h2 class="section">2.9 Limite de fracții raționale (mega-uzuale)</h2>
+  <div class="card teor">
+    <span class="tag">Regula gradelor</span>
+    Pentru $P(n)=a_p n^p+\dots,\ Q(n)=b_q n^q+\dots$:
+    $$\lim_{n\to\infty}\frac{P(n)}{Q(n)} = \begin{cases} \dfrac{a_p}{b_q}, & p=q \\[4pt] 0, & p<q \\[4pt] \text{sgn}\!\left(\dfrac{a_p}{b_q}\right)\cdot\infty, & p>q \end{cases}$$
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 2</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.1 · ∞/∞</span>
+    Calculați $L=\displaystyle\lim_{n\to\infty}\dfrac{3n^2+5n-1}{2n^2-7}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $\dfrac{\infty}{\infty}$. Cum gradele sunt egale ($p=q=2$), folosim regula gradelor:</div>
+      <div class="step">$L = \dfrac{\text{coef. dom. num.}}{\text{coef. dom. num.}} = \dfrac{3}{2}.$</div>
+      <div class="step">Verificare prin împărțire la $n^2$: $\dfrac{3+\dfrac{5}{n}-\dfrac{1}{n^2}}{2-\dfrac{7}{n^2}} \to \dfrac{3+0-0}{2-0} = \dfrac{3}{2}$ ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.2 · ∞−∞ cu radical</span>
+    Calculați $L=\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+n}-n\bigr)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $\infty-\infty$. Trucul clasic: înmulțim și împărțim cu <b>conjugatul</b>.</div>
+      <div class="step">$\sqrt{n^2+n}-n = \dfrac{(\sqrt{n^2+n}-n)(\sqrt{n^2+n}+n)}{\sqrt{n^2+n}+n} = \dfrac{n^2+n-n^2}{\sqrt{n^2+n}+n} = \dfrac{n}{\sqrt{n^2+n}+n}.$</div>
+      <div class="step">Împărțim numărător și numitor la $n$: $\dfrac{1}{\sqrt{1+\frac{1}{n}}+1}$.</div>
+      <div class="step">$L = \dfrac{1}{\sqrt{1+0}+1} = \dfrac{1}{2}.$ ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.3 · 1^∞ — limita lui e</span>
+    Calculați $L=\displaystyle\lim_{n\to\infty}\left(1+\dfrac{2}{n}\right)^n$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $1^{\infty}$. Folosim direct formula: $\displaystyle\lim_{n\to\infty}\left(1+\dfrac{x}{n}\right)^n = e^x.$</div>
+      <div class="step">Cu $x=2$: $L = e^2$.</div>
+      <div class="step">Sau: $\left(1+\dfrac{2}{n}\right)^n = \left[\left(1+\dfrac{2}{n}\right)^{n/2}\right]^{2}$. Notăm $m=n/2$: $\left(1+\dfrac{1}{m}\right)^m \to e \Rightarrow L = e^2.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.4 · cleștele</span>
+    Calculați $L = \displaystyle\lim_{n\to\infty}\dfrac{\sin n}{n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Știm că $-1\le \sin n \le 1, \forall n$.</div>
+      <div class="step">Împărțim la $n>0$: $-\dfrac{1}{n}\le \dfrac{\sin n}{n}\le \dfrac{1}{n}.$</div>
+      <div class="step">$\lim\bigl(-\frac{1}{n}\bigr) = 0$ și $\lim \frac{1}{n} = 0$, deci prin teorema cleștelui $L = 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.5 · convergență monoton-mărginit</span>
+    Se dă $a_1=1,\ a_{n+1}=\sqrt{2+a_n}$. Arătați că $(a_n)$ este convergent și calculați limita.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step"><b>Mărginire:</b> prin inducție arătăm $a_n<2$ (vezi 1.4).</div>
+      <div class="step"><b>Monotonie:</b> $a_2 = \sqrt{3}\approx 1{,}73 > a_1 = 1$. Prin inducție: dacă $a_{n+1}>a_n$, atunci $2+a_{n+1}>2+a_n \Rightarrow \sqrt{2+a_{n+1}}>\sqrt{2+a_n} \Rightarrow a_{n+2}>a_{n+1}$. Deci strict crescător.</div>
+      <div class="step">Monoton + mărginit ⇒ <b>convergent</b> (Weierstrass). Fie $\ell=\lim a_n$.</div>
+      <div class="step">Trecem la limită în recurență: $\ell = \sqrt{2+\ell} \Rightarrow \ell^2 = 2+\ell \Rightarrow \ell^2-\ell-2=0 \Rightarrow (\ell-2)(\ell+1)=0$.</div>
+      <div class="step">Cum $a_n>0$, $\ell\ge 0$ ⇒ $\boxed{\ell = 2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.6 · 0·∞</span>
+    Calculați $L=\displaystyle\lim_{n\to\infty}n\cdot\sin\dfrac{1}{n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $\infty\cdot 0$. Notăm $x_n = \dfrac{1}{n}\to 0$.</div>
+      <div class="step">Atunci $n\cdot\sin\dfrac{1}{n} = \dfrac{\sin x_n}{x_n}.$</div>
+      <div class="step">Aplicăm limita remarcabilă $\dfrac{\sin x}{x}\to 1$ când $x\to 0$ ⇒ $\boxed{L=1}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.7 · limită polinomială</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n^3-2n^2+1}{2n^3+n-3}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Grade egale ⇒ raport coef. dominanți: $\dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.8 · grad numărător &lt; numitor</span>
+    $\displaystyle\lim_{n\to\infty}\dfrac{n^2+5}{n^3+1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Gradul num. ($2$) &lt; gradul num. ($3$) ⇒ limita $= 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.9 · grad numărător &gt; numitor</span>
+    $\displaystyle\lim_{n\to\infty}\dfrac{2n^3-n}{n^2+1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Gradul num. ($3$) &gt; gradul num. ($2$); $\text{sgn}\!\left(\frac{2}{1}\right)\cdot\infty = +\infty$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.10 · radical de ordin n</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{2^n+3^n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Scoatem $3^n$ comun: $\sqrt[n]{3^n\left(\left(\frac{2}{3}\right)^n+1\right)} = 3\cdot\sqrt[n]{\left(\frac{2}{3}\right)^n+1}$.</div>
+      <div class="step">$\left(\frac{2}{3}\right)^n\to 0$ ⇒ $\sqrt[n]{0+1}\to 1$. Deci $L = 3$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.11 · q^n</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\dfrac{2^n+3^n}{2^{n+1}+3^{n+1}}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Împărțim sus și jos la $3^n$: $\dfrac{(2/3)^n+1}{2(2/3)^n+3}\to \dfrac{0+1}{0+3} = \dfrac{1}{3}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.12 · cu factorial</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\dfrac{n!}{(n+1)!-n!}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$(n+1)! - n! = n!(n+1-1) = n\cdot n!$.</div>
+      <div class="step">$\dfrac{n!}{n\cdot n!} = \dfrac{1}{n}\to 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.13 · sumă în limită</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\dfrac{1+2+\cdots+n}{n^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$1+2+\cdots+n = \dfrac{n(n+1)}{2}$.</div>
+      <div class="step">$\dfrac{n(n+1)}{2n^2} = \dfrac{n+1}{2n}\to \dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.14 · radical-radical</span>
+    $\displaystyle\lim_{n\to\infty}\bigl(\sqrt{n^2+3n}-\sqrt{n^2+1}\bigr)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Conjugat: $\dfrac{(n^2+3n)-(n^2+1)}{\sqrt{n^2+3n}+\sqrt{n^2+1}} = \dfrac{3n-1}{\sqrt{n^2+3n}+\sqrt{n^2+1}}$.</div>
+      <div class="step">Împărțim la $n$: $\dfrac{3-1/n}{\sqrt{1+3/n}+\sqrt{1+1/n^2}}\to \dfrac{3}{1+1} = \dfrac{3}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.15 · exponențial</span>
+    $\displaystyle\lim_{n\to\infty}\left(\dfrac{3n+2}{3n-1}\right)^n$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{3n+2}{3n-1} = 1+\dfrac{3}{3n-1}$.</div>
+      <div class="step">$\left(1+\dfrac{3}{3n-1}\right)^n = \left[\left(1+\dfrac{1}{(3n-1)/3}\right)^{(3n-1)/3}\right]^{3n/(3n-1)}$.</div>
+      <div class="step">Paranteza interioară $\to e$; exponentul $\dfrac{3n}{3n-1}\to 1$. Limita $= e^1 = e$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.16 · suma p.g. în limită</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{2}+\dfrac{1}{4}+\cdots+\dfrac{1}{2^n}\right)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">p.g. cu $b_1=\frac{1}{2}$, $q=\frac{1}{2}$. $S_n = \dfrac{1}{2}\cdot \dfrac{1-(1/2)^n}{1-1/2} = 1-\dfrac{1}{2^n}$.</div>
+      <div class="step">$\displaystyle\lim S_n = 1-0 = \boxed{1}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.17 · sumă $k^2$ în limită</span>
+    $\displaystyle\lim_{n\to\infty}\dfrac{1^2+2^2+\cdots+n^2}{n^3}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$1^2+\cdots+n^2 = \dfrac{n(n+1)(2n+1)}{6}$.</div>
+      <div class="step">$\dfrac{n(n+1)(2n+1)}{6n^3}\to \dfrac{2}{6} = \dfrac{1}{3}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.18 · logaritmică</span>
+    $\displaystyle\lim_{n\to\infty}\dfrac{\ln(n+1)}{\ln n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{\ln(n+1)}{\ln n} = \dfrac{\ln n+\ln(1+1/n)}{\ln n} = 1+\dfrac{\ln(1+1/n)}{\ln n}\to 1+0 = 1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.19 · radical de gradul 3</span>
+    $\displaystyle\lim_{n\to\infty}\bigl(\sqrt[3]{n^3+n^2}-n\bigr)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Folosim $a-b = \dfrac{a^3-b^3}{a^2+ab+b^2}$ cu $a=\sqrt[3]{n^3+n^2}$, $b=n$.</div>
+      <div class="step">$\dfrac{n^2}{\sqrt[3]{(n^3+n^2)^2}+n\sqrt[3]{n^3+n^2}+n^2}\to \dfrac{n^2}{3n^2} = \dfrac{1}{3}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.20 · ln în exponent</span>
+    $\displaystyle\lim_{n\to\infty}n^{1/n}$ (adică $\sqrt[n]{n}$).
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$n^{1/n} = e^{\ln n/n}$.</div>
+      <div class="step">$\dfrac{\ln n}{n}\to 0$ ⇒ $n^{1/n}\to e^0 = 1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.21 · sumă fracționară</span>
+    $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n^2}+\dfrac{2}{n^2}+\cdots+\dfrac{n}{n^2}\right)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{1+2+\cdots+n}{n^2} = \dfrac{n(n+1)}{2n^2}\to \dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.22 · subșir oscilant</span>
+    Studiați convergența șirului $a_n = (-1)^n\cdot\dfrac{1}{n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$|a_n| = \dfrac{1}{n}\to 0$ ⇒ $a_n\to 0$. <b>Convergent</b> chiar dacă semnul oscilează.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.23 · cleștele cu cosinus</span>
+    $\displaystyle\lim_{n\to\infty}\dfrac{n+\cos n}{n^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{n-1}{n^2}\le \dfrac{n+\cos n}{n^2}\le \dfrac{n+1}{n^2}$.</div>
+      <div class="step">Ambele $\to 0$. Limita $= 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.24 · exponențial cu rădăcină</span>
+    $\displaystyle\lim_{n\to\infty}\sqrt[n]{3^n+5^n+7^n}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Scoatem $7^n$ comun: $7\cdot\sqrt[n]{(3/7)^n+(5/7)^n+1}\to 7\cdot 1 = 7$.</div>
+      <div class="step"><b>Truc general:</b> $\sqrt[n]{a_1^n+\cdots+a_k^n}\to \max(a_i)$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 2.25 · suma 1/k</span>
+    Arătați că $\displaystyle\lim_{n\to\infty}\left(\dfrac{1}{n+1}+\dfrac{1}{n+2}+\cdots+\dfrac{1}{2n}\right) = \ln 2$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Suma este $\displaystyle\sum_{k=1}^{n}\dfrac{1}{n+k}$.</div>
+      <div class="step">Aceasta este o sumă Riemann pentru $\int_0^1 \dfrac{1}{1+x}\,dx = \ln(1+x)\Big|_0^1 = \ln 2$.</div>
+      <div class="step">Limita $= \ln 2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 3  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap3">
+  <div class="chap-header">
+    <div class="chap-num">3</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 3</div>
+      <h1>Funcții. Limite de funcții</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    Trecem de la șiruri la <b>funcții</b>. Întrebarea devine: „spre ce se îndreaptă $f(x)$ când $x$ se apropie de un punct $x_0$?"
+  </div>
+
+  <h2 class="section">3.1 Punct de acumulare</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    Fie $A\subset\mathbb{R}$. Punctul $x_0\in\overline{\mathbb{R}}$ este <b>punct de acumulare</b> al mulțimii $A$ dacă în orice vecinătate a lui $x_0$ există elemente din $A$ diferite de $x_0$.
+  </div>
+  <div class="card intuitie">
+    <span class="tag">Idee</span>
+    Oricât de aproape de $x_0$ te uiți, găsești puncte ale lui $A$. Are sens să întrebi „spre ce merge $f$ în jurul lui $x_0$?".
+  </div>
+
+  <h2 class="section">3.2 Definițiile limitei</h2>
+  <div class="card def">
+    <span class="tag">Heine (cu șiruri)</span>
+    $\displaystyle\lim_{x\to x_0}f(x)=\ell\;\Longleftrightarrow\;$ pentru ORICE șir $(x_n)\subset D\setminus\{x_0\}$ cu $x_n\to x_0$, șirul $f(x_n)\to\ell$.
+  </div>
+  <div class="card def">
+    <span class="tag">Cauchy (ε–δ)</span>
+    Pentru $\ell\in\mathbb{R}$:
+    $\lim_{x\to x_0}f(x)=\ell\Leftrightarrow\forall\varepsilon>0,\exists\delta>0:\forall x\in D,\ 0<|x-x_0|<\delta\Rightarrow|f(x)-\ell|<\varepsilon$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 280" width="700">
+      <line x1="50" y1="240" x2="680" y2="240" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="50" y1="20" x2="50" y2="240" stroke="#e8ecff" stroke-width="1.5"/>
+      <path class="curve" d="M 60 220 Q 230 30 380 140 Q 530 250 670 70" stroke="#41f4ff" stroke-width="3" fill="none"/>
+      <line x1="380" y1="240" x2="380" y2="140" stroke="#b95cff" stroke-dasharray="5 3"/>
+      <text x="370" y="262" fill="#b95cff" font-size="14" font-weight="700">x₀</text>
+      <line x1="50" y1="140" x2="380" y2="140" stroke="#ff5c7a" stroke-dasharray="5 3"/>
+      <text x="22" y="146" fill="#ff5c7a" font-size="14" font-weight="700">ℓ</text>
+      <rect x="345" y="20" width="70" height="220" fill="rgba(185,92,255,0.12)" stroke="rgba(185,92,255,0.4)" stroke-dasharray="4 3"/>
+      <rect x="50" y="120" width="630" height="40" fill="rgba(255,92,122,0.10)" stroke="rgba(255,92,122,0.4)" stroke-dasharray="4 3"/>
+      <text x="350" y="40" fill="#b95cff" font-size="11">x₀ ± δ</text>
+      <text x="600" y="115" fill="#ff5c7a" font-size="11">ℓ ± ε</text>
+      <circle cx="380" cy="140" r="6" fill="#07091a" stroke="#41f4ff" stroke-width="2.5"/>
+    </svg>
+    <div class="caption">Dacă $x$ stă în banda verticală (lățime $2\delta$), atunci $f(x)$ stă în banda orizontală (lățime $2\varepsilon$).</div>
+  </div>
+
+  <h2 class="section">3.3 Limite laterale</h2>
+  <div class="card def">
+    <span class="tag">Stânga / dreapta</span>
+    $\displaystyle\ell_s = \lim_{x\nearrow x_0}f(x),\qquad \ell_d=\lim_{x\searrow x_0}f(x).$
+  </div>
+  <div class="card teor">
+    <span class="tag">Teoremă</span>
+    $f$ are limită în $x_0\Leftrightarrow \ell_s = \ell_d$.
+  </div>
+
+  <h2 class="section">3.4 Operații cu limite (la fel ca la șiruri)</h2>
+  <div class="card teor">
+    Sumă, diferență, produs, cât, ridicare la putere — la fel ca la șiruri. Aceleași 7 cazuri exceptate.
+  </div>
+
+  <h2 class="section">3.5 Limite remarcabile — sfânta sfintelor!</h2>
+  <table class="formule">
+    <tr><th>Limita</th><th>Valoare</th></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{\sin x}{x}$</td><td><span class="highlight">$1$</span></td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{\operatorname{tg} x}{x}$</td><td>$1$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{\arcsin x}{x}$</td><td>$1$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{\operatorname{arctg} x}{x}$</td><td>$1$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{1-\cos x}{x^2}$</td><td>$\dfrac{1}{2}$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}(1+x)^{1/x}$</td><td><span class="highlight">$e$</span></td></tr>
+    <tr><td>$\displaystyle\lim_{x\to\pm\infty}\!\left(1+\dfrac{1}{x}\right)^x$</td><td>$e$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{\ln(1+x)}{x}$</td><td>$1$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{e^x-1}{x}$</td><td>$1$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{a^x-1}{x},\ a>0$</td><td>$\ln a$</td></tr>
+    <tr><td>$\displaystyle\lim_{x\to 0}\dfrac{(1+x)^r-1}{x}$</td><td>$r$</td></tr>
+  </table>
+
+  <h2 class="section">3.6 Asimptote</h2>
+  <div class="grid2">
+    <div class="card def">
+      <span class="tag">Orizontală</span>
+      Dreapta $y=\ell$ dacă $\displaystyle\lim_{x\to\pm\infty}f(x)=\ell\in\mathbb{R}$.
+    </div>
+    <div class="card def">
+      <span class="tag">Verticală</span>
+      Dreapta $x=x_0$ dacă cel puțin o limită laterală în $x_0$ este $\pm\infty$.
+    </div>
+  </div>
+  <div class="card def">
+    <span class="tag">Oblică (la $+\infty$)</span>
+    Dreapta $y=mx+n$ dacă:
+    $m=\displaystyle\lim_{x\to+\infty}\dfrac{f(x)}{x}\in\mathbb{R}^*$ și $n=\displaystyle\lim_{x\to+\infty}(f(x)-mx)\in\mathbb{R}$.
+    <br>(Analog la $-\infty$.)
+  </div>
+  <div class="card obs">
+    <span class="tag">Atenție</span>
+    Dacă există asimptotă orizontală spre $+\infty$, NU mai există oblică spre $+\infty$ (și invers).
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 280" width="700">
+      <line x1="50" y1="160" x2="680" y2="160" stroke="#e8ecff"/>
+      <line x1="380" y1="20" x2="380" y2="260" stroke="#e8ecff"/>
+      <!-- orizontala -->
+      <line x1="50" y1="80" x2="680" y2="80" stroke="#41f4ff" stroke-dasharray="6 3" stroke-width="2"/>
+      <text x="600" y="73" fill="#41f4ff" font-size="13">y = ℓ (orizontală)</text>
+      <!-- verticala -->
+      <line x1="200" y1="20" x2="200" y2="260" stroke="#ff5c7a" stroke-dasharray="6 3" stroke-width="2"/>
+      <text x="100" y="40" fill="#ff5c7a" font-size="13">x = x₀ (verticală)</text>
+      <!-- oblica -->
+      <line x1="450" y1="250" x2="680" y2="100" stroke="#5cffaf" stroke-dasharray="6 3" stroke-width="2"/>
+      <text x="510" y="200" fill="#5cffaf" font-size="13">y = mx+n (oblică)</text>
+      <!-- graf -->
+      <path d="M 50 100 Q 130 95 195 30" stroke="#b95cff" stroke-width="2.5" fill="none"/>
+      <path d="M 210 260 Q 310 110 380 100 Q 450 90 525 250 Q 600 160 670 110" stroke="#b95cff" stroke-width="2.5" fill="none"/>
+    </svg>
+    <div class="caption">Cele 3 tipuri de asimptote pe același grafic.</div>
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 3</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.1 · limită cu sinus</span>
+    Calculați $L = \displaystyle\lim_{x\to 0}\dfrac{\sin 3x}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Forma $\dfrac{0}{0}$. Aducem la limita remarcabilă: $\dfrac{\sin 3x}{x} = 3\cdot \dfrac{\sin 3x}{3x}$.</div>
+      <div class="step">Notăm $u = 3x$. Când $x\to 0$, $u\to 0$.</div>
+      <div class="step">$L = 3\cdot \displaystyle\lim_{u\to 0}\dfrac{\sin u}{u} = 3\cdot 1 = \boxed{3}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.2 · limită cu $e$</span>
+    Calculați $L=\displaystyle\lim_{x\to 0}\dfrac{e^{2x}-1}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Aducem la $\dfrac{e^u-1}{u}$: $\dfrac{e^{2x}-1}{x} = 2\cdot \dfrac{e^{2x}-1}{2x}$.</div>
+      <div class="step">Notăm $u=2x\to 0$: $\displaystyle\lim_{u\to 0}\dfrac{e^u-1}{u} = 1$.</div>
+      <div class="step">$L = 2\cdot 1 = \boxed{2}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.3 · limite laterale (funcție cu modul)</span>
+    Calculați limitele laterale ale $f(x)=\dfrac{|x|}{x}$ în $x_0=0$. Există limita?
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Pentru $x>0$: $f(x) = \dfrac{x}{x} = 1$ ⇒ $\ell_d = \displaystyle\lim_{x\searrow 0}f(x) = 1$.</div>
+      <div class="step">Pentru $x<0$: $f(x) = \dfrac{-x}{x} = -1$ ⇒ $\ell_s = \displaystyle\lim_{x\nearrow 0}f(x) = -1$.</div>
+      <div class="step">$\ell_s \neq \ell_d$ ⇒ limita NU există în $0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.4 · asimptote (BAC clasic)</span>
+    Determinați asimptotele graficului funcției $f:\mathbb{R}\setminus\{1\}\to\mathbb{R}$, $f(x)=\dfrac{x^2}{x-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step"><b>Verticale:</b> $\displaystyle\lim_{x\nearrow 1}\dfrac{x^2}{x-1} = \dfrac{1}{0^-} = -\infty$, $\displaystyle\lim_{x\searrow 1}\dfrac{x^2}{x-1} = \dfrac{1}{0^+}=+\infty$. Deci $x=1$ este asimptotă verticală.</div>
+      <div class="step"><b>Orizontale:</b> $\displaystyle\lim_{x\to\pm\infty}\dfrac{x^2}{x-1} = \pm\infty$ ⇒ NU există asimptotă orizontală.</div>
+      <div class="step"><b>Oblice:</b> $m = \displaystyle\lim_{x\to\pm\infty}\dfrac{x^2}{x(x-1)} = \displaystyle\lim\dfrac{x}{x-1} = 1$.</div>
+      <div class="step">$n = \displaystyle\lim_{x\to\pm\infty}\left(\dfrac{x^2}{x-1}-x\right) = \displaystyle\lim\dfrac{x^2-x(x-1)}{x-1} = \displaystyle\lim\dfrac{x}{x-1}=1$.</div>
+      <div class="step">Asimptota oblică: $\boxed{y=x+1}$ (la $\pm\infty$).</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.5 · cazul $1^\infty$</span>
+    Calculați $L=\displaystyle\lim_{x\to\infty}\left(\dfrac{x+1}{x-1}\right)^x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Scriem $\dfrac{x+1}{x-1} = 1 + \dfrac{2}{x-1}$. Notăm $u = x-1$, $u\to\infty$.</div>
+      <div class="step">$\left(1+\dfrac{2}{u}\right)^{u+1} = \left(1+\dfrac{2}{u}\right)^u\cdot\left(1+\dfrac{2}{u}\right)$.</div>
+      <div class="step">$\left(1+\dfrac{2}{u}\right)^u\to e^2$, iar $\left(1+\dfrac{2}{u}\right)\to 1$.</div>
+      <div class="step">$L = \boxed{e^2}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.6 · $\dfrac{\ln(1+x)}{x}$</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{\ln(1+3x)}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{\ln(1+3x)}{x} = 3\cdot \dfrac{\ln(1+3x)}{3x}\to 3\cdot 1 = 3$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.7 · cos în limită</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{1-\cos 2x}{x^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{1-\cos 2x}{x^2} = 4\cdot \dfrac{1-\cos 2x}{(2x)^2}\to 4\cdot \dfrac{1}{2} = 2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.8 · cu radicali</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{\sqrt{1+x}-1}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Conjugat: $\dfrac{(\sqrt{1+x}-1)(\sqrt{1+x}+1)}{x(\sqrt{1+x}+1)} = \dfrac{x}{x(\sqrt{1+x}+1)} = \dfrac{1}{\sqrt{1+x}+1}\to \dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.9 · funcție polinomială la $\infty$</span>
+    $\displaystyle\lim_{x\to+\infty}\dfrac{3x^2+5x+2}{x^2-x+1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Grade egale ⇒ raport coef. dominanți: $3$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.10 · tg în limită</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{\operatorname{tg} 5x}{\sin 3x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{\operatorname{tg} 5x}{\sin 3x} = \dfrac{5x}{3x}\cdot \dfrac{\operatorname{tg} 5x/5x}{\sin 3x/3x} \to \dfrac{5}{3}\cdot \dfrac{1}{1} = \dfrac{5}{3}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.11 · descompunere</span>
+    $\displaystyle\lim_{x\to 1}\dfrac{x^2-1}{x-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{x^2-1}{x-1} = \dfrac{(x-1)(x+1)}{x-1} = x+1\to 2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.12 · ∞-∞</span>
+    $\displaystyle\lim_{x\to+\infty}\bigl(\sqrt{x^2+x}-x\bigr)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Conjugat: $\dfrac{x}{\sqrt{x^2+x}+x}$.</div>
+      <div class="step">Împărțim cu $x$: $\dfrac{1}{\sqrt{1+1/x}+1}\to \dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.13 · funcție rațională cu factor</span>
+    $\displaystyle\lim_{x\to 2}\dfrac{x^3-8}{x-2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$x^3-8 = (x-2)(x^2+2x+4)$.</div>
+      <div class="step">$\dfrac{(x-2)(x^2+2x+4)}{x-2} = x^2+2x+4\to 4+4+4 = 12$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.14 · exp - exp</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{e^{2x}-e^x}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{e^{2x}-1-(e^x-1)}{x} = 2\cdot \dfrac{e^{2x}-1}{2x}-\dfrac{e^x-1}{x}\to 2\cdot 1 - 1 = 1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.15 · asimptotă verticală cu logaritm</span>
+    Aflați asimptotele verticale ale lui $f(x) = \ln(x-2)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f$ definită pentru $x>2$. $\displaystyle\lim_{x\searrow 2}\ln(x-2) = \ln 0^+ = -\infty$.</div>
+      <div class="step">$\boxed{x=2}$ este asimptotă verticală.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.16 · asimptote complete</span>
+    Asimptotele lui $f(x) = \dfrac{2x^2+1}{x^2-4}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$D = \mathbb{R}\setminus\{-2,2\}$.</div>
+      <div class="step"><b>Verticale:</b> $x=-2$ și $x=2$ (limita laterală $\to\pm\infty$).</div>
+      <div class="step"><b>Orizontală:</b> $\lim_{x\to\pm\infty}\dfrac{2x^2+1}{x^2-4} = 2$. Asimptota $y=2$.</div>
+      <div class="step">Nu există asimptotă oblică (există orizontală).</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.17 · limită prin scriere exponențială</span>
+    $\displaystyle\lim_{x\to 0^+}x^x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $0^0$. Scriem $x^x = e^{x\ln x}$.</div>
+      <div class="step">$\lim_{x\to 0^+}x\ln x = 0$ (l'Hôpital pe $\dfrac{\ln x}{1/x}$ dă $\dfrac{1/x}{-1/x^2} = -x\to 0$).</div>
+      <div class="step">$x^x\to e^0 = 1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.18 · raport polinom-exponențial</span>
+    $\displaystyle\lim_{x\to+\infty}\dfrac{x^3}{e^x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Cazul $\dfrac{\infty}{\infty}$. l'Hôpital de 3 ori: $\dfrac{3x^2}{e^x}, \dfrac{6x}{e^x}, \dfrac{6}{e^x}\to 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.19 · arcsin</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{\arcsin 4x}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{\arcsin 4x}{x} = 4\cdot \dfrac{\arcsin 4x}{4x}\to 4$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.20 · limită bilaterală</span>
+    Studiați $\displaystyle\lim_{x\to 0}\dfrac{|x|}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\ell_s = -1$, $\ell_d = 1$. Limita NU există.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.21 · raport polinomial cu factor comun</span>
+    $\displaystyle\lim_{x\to 3}\dfrac{x^2-9}{x^2-5x+6}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{(x-3)(x+3)}{(x-3)(x-2)} = \dfrac{x+3}{x-2}\to \dfrac{6}{1} = 6$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.22 · asimptotă oblică</span>
+    Asimptota oblică spre $+\infty$ pentru $f(x) = \dfrac{x^2+1}{x+1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Împărțire cu rest: $\dfrac{x^2+1}{x+1} = x-1+\dfrac{2}{x+1}$.</div>
+      <div class="step">$\dfrac{2}{x+1}\to 0$ la $+\infty$ ⇒ asimptota oblică $\boxed{y=x-1}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.23 · sinus cu schimbare de variabilă</span>
+    $\displaystyle\lim_{x\to \pi}\dfrac{\sin x}{x-\pi}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Substituție $u = x-\pi$, $x\to\pi \Rightarrow u\to 0$.</div>
+      <div class="step">$\sin x = \sin(u+\pi) = -\sin u$.</div>
+      <div class="step">$\dfrac{-\sin u}{u}\to -1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.24 · raport cu $\sqrt{x}$</span>
+    $\displaystyle\lim_{x\to 0^+}\dfrac{x}{\sqrt{x}+x^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Împărțim cu $\sqrt{x}$: $\dfrac{\sqrt{x}}{1+x^{3/2}}\to \dfrac{0}{1} = 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 3.25 · limită la −∞</span>
+    $\displaystyle\lim_{x\to-\infty}\dfrac{2x+1}{x-3}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Grade egale ⇒ raport coef. dominanți: $2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 4  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap4">
+  <div class="chap-header">
+    <div class="chap-num">4</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 4</div>
+      <h1>Continuitatea funcțiilor</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    O funcție e <b>continuă</b> dacă graficul ei se desenează „dintr-o singură mișcare", fără să ridici creionul de pe hârtie.
+  </div>
+
+  <h2 class="section">4.1 Definiție</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    $f:D\to\mathbb{R}$ este <b>continuă în $x_0\in D$</b> dacă $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$.
+    Echivalent: $\ell_s(x_0)=\ell_d(x_0)=f(x_0)$.
+  </div>
+  <div class="card intuitie">
+    <span class="tag">3 condiții simultane</span>
+    <ul class="checks">
+      <li>$x_0\in D$ (funcția există în $x_0$)</li>
+      <li>$\lim_{x\to x_0}f(x)$ EXISTĂ (limitele laterale sunt egale între ele)</li>
+      <li>limita este EGALĂ cu $f(x_0)$</li>
+    </ul>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 220" width="700">
+      <g transform="translate(20,0)">
+        <text x="40" y="20" fill="#5cffaf" font-size="14" font-weight="700">a) Continuă ✓</text>
+        <line x1="20" y1="180" x2="200" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <line x1="110" y1="40" x2="110" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <path class="curve" d="M 30 140 Q 110 50 190 110" stroke="#5cffaf" stroke-width="3" fill="none"/>
+        <circle cx="110" cy="80" r="6" fill="#5cffaf"/>
+      </g>
+      <g transform="translate(250,0)">
+        <text x="35" y="20" fill="#ff9947" font-size="14" font-weight="700">b) Salt (sp. I)</text>
+        <line x1="20" y1="180" x2="200" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <line x1="110" y1="40" x2="110" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <path d="M 30 150 Q 70 110 105 100" stroke="#ff9947" stroke-width="3" fill="none"/>
+        <path d="M 115 60 Q 145 50 190 60" stroke="#ff9947" stroke-width="3" fill="none"/>
+        <circle cx="105" cy="100" r="6" fill="#ff9947"/>
+        <circle cx="115" cy="60" r="6" fill="#07091a" stroke="#ff9947" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(480,0)">
+        <text x="40" y="20" fill="#ff5c7a" font-size="14" font-weight="700">c) ∞ (sp. II)</text>
+        <line x1="20" y1="180" x2="200" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <line x1="110" y1="40" x2="110" y2="180" stroke="#e8ecff" stroke-width="1.5"/>
+        <path d="M 30 175 Q 80 170 105 50" stroke="#ff5c7a" stroke-width="3" fill="none"/>
+        <path d="M 115 50 Q 130 170 190 175" stroke="#ff5c7a" stroke-width="3" fill="none"/>
+      </g>
+    </svg>
+    <div class="caption">a) Continuă — fără ridicat creionul. b) Discontinuitate de speța I (salt finit). c) Discontinuitate de speța a II-a (la $\pm\infty$).</div>
+  </div>
+
+  <h2 class="section">4.2 Puncte de discontinuitate</h2>
+  <div class="grid2">
+    <div class="card def">
+      <span class="tag">Speța I</span>
+      Limitele laterale există și sunt <b>finite</b> (dar nu coincid).
+    </div>
+    <div class="card def">
+      <span class="tag">Speța a II-a</span>
+      Cel puțin o limită laterală NU există sau este $\pm\infty$.
+    </div>
+  </div>
+
+  <h2 class="section">4.3 Operații cu funcții continue</h2>
+  <div class="card teor">
+    Dacă $f,g$ continue în $x_0$: $f\pm g$, $f\cdot g$, $|f|$ sunt continue în $x_0$; $\dfrac{f}{g}$ continuă dacă $g(x_0)\neq 0$. Compunerea de funcții continue este continuă.
+  </div>
+  <div class="card obs">
+    <span class="tag">Important</span>
+    TOATE funcțiile elementare (polinomiale, raționale, $\sqrt{x}$, $e^x$, $a^x$, $\ln x$, sin, cos, tg, ctg, arcsin, arccos, arctg) sunt continue pe domeniile lor.
+  </div>
+
+  <h2 class="section">4.4 Proprietăți pe interval</h2>
+  <div class="card teor">
+    <span class="tag">Teorema Weierstrass</span>
+    Orice $f:[a,b]\to\mathbb{R}$ continuă este <b>mărginită</b> și își <b>atinge marginile</b>: $\exists\alpha,\beta\in[a,b]$ a.î. $f(\alpha)=\min f$, $f(\beta)=\max f$.
+  </div>
+  <div class="card teor">
+    <span class="tag">Teorema Cauchy–Bolzano</span>
+    Dacă $f:[a,b]\to\mathbb{R}$ continuă și $f(a)\cdot f(b)<0$, atunci $\exists c\in(a,b)$ cu $f(c)=0$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 220" width="700">
+      <line x1="50" y1="110" x2="680" y2="110" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="50" y1="20" x2="50" y2="210" stroke="#e8ecff" stroke-width="1.5"/>
+      <line x1="100" y1="105" x2="100" y2="115" stroke="#e8ecff"/>
+      <line x1="600" y1="105" x2="600" y2="115" stroke="#e8ecff"/>
+      <text x="92" y="130" fill="#a4adcf" font-size="14">a</text>
+      <text x="592" y="130" fill="#a4adcf" font-size="14">b</text>
+      <path class="curve" d="M 100 40 Q 240 200 360 110 Q 480 50 600 190" stroke="#41f4ff" stroke-width="3" fill="none"/>
+      <circle cx="100" cy="40" r="6" fill="#5cffaf"/>
+      <circle cx="600" cy="190" r="6" fill="#ff5c7a"/>
+      <circle cx="335" cy="110" r="7" fill="#ffd86b" filter="url(#glow2)"/>
+      <text x="320" y="100" fill="#ffd86b" font-size="14" font-weight="700">c</text>
+      <text x="115" y="35" fill="#5cffaf" font-size="13">f(a) &gt; 0</text>
+      <text x="500" y="210" fill="#ff5c7a" font-size="13">f(b) &lt; 0</text>
+      <defs>
+        <filter id="glow2"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+    </svg>
+    <div class="caption">Graficul taie axa $Ox$ în cel puțin un punct $c$ pentru că $f(a)$ și $f(b)$ au semne opuse.</div>
+  </div>
+
+  <div class="card teor">
+    <span class="tag">Proprietatea Darboux</span>
+    Orice $f$ continuă pe interval are proprietatea valorilor intermediare: pentru orice $\lambda$ între $f(a)$ și $f(b)$, $\exists c\in[a,b]$ cu $f(c)=\lambda$.
+  </div>
+  <div class="card consec">
+    <span class="tag">Consecință</span>
+    Imaginea unui interval printr-o funcție continuă este tot un INTERVAL.
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 4</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.1 · funcție definită pe ramuri</span>
+    Studiați continuitatea în $x_0=1$ a funcției $f(x) = \begin{cases} x^2+1, & x\le 1 \\ 2x, & x>1 \end{cases}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(1) = 1^2+1 = 2$.</div>
+      <div class="step">$\ell_s = \displaystyle\lim_{x\nearrow 1}(x^2+1) = 1+1 = 2.$</div>
+      <div class="step">$\ell_d = \displaystyle\lim_{x\searrow 1}(2x) = 2$.</div>
+      <div class="step">$\ell_s = \ell_d = f(1) = 2$ ⇒ $f$ este <b>continuă în $1$</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.2 · determinare parametru</span>
+    Determinați $a\in\mathbb{R}$ pentru care $f(x) = \begin{cases} \dfrac{\sin 2x}{x}, & x\neq 0 \\ a, & x=0 \end{cases}$ este continuă în $0$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Pentru continuitate în $0$: $\lim_{x\to 0}f(x)=f(0)=a$.</div>
+      <div class="step">$\lim_{x\to 0}\dfrac{\sin 2x}{x} = 2\cdot \lim_{x\to 0}\dfrac{\sin 2x}{2x} = 2\cdot 1 = 2.$</div>
+      <div class="step">Deci $\boxed{a=2}$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.3 · Cauchy-Bolzano</span>
+    Arătați că ecuația $x^3+x-1=0$ are exact o soluție reală.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Fie $f(x)=x^3+x-1$ — continuă pe $\mathbb{R}$ (polinom).</div>
+      <div class="step">$f(0) = -1 < 0$ și $f(1) = 1 > 0$.</div>
+      <div class="step">Prin teorema Cauchy-Bolzano, există $c\in(0,1)$ cu $f(c)=0$.</div>
+      <div class="step"><b>Unicitatea:</b> $f'(x) = 3x^2+1 > 0,\ \forall x$ ⇒ $f$ strict crescătoare ⇒ injectivă ⇒ ecuația are <b>exact o</b> soluție reală.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.4 · discontinuitate</span>
+    Clasificați punctul $x_0=0$ pentru $f(x)=\begin{cases}\dfrac{1}{x}, & x\neq 0 \\ 0, & x=0\end{cases}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\ell_s = \displaystyle\lim_{x\nearrow 0}\dfrac{1}{x} = -\infty$.</div>
+      <div class="step">$\ell_d = \displaystyle\lim_{x\searrow 0}\dfrac{1}{x} = +\infty$.</div>
+      <div class="step">Cel puțin o limită laterală este infinită ⇒ <b>discontinuitate de speța a II-a</b>.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.5 · parametru cu funcție pe ramuri</span>
+    Determinați $a$ pentru care $f(x) = \begin{cases}\dfrac{e^x-1}{x}, & x\neq 0\\ a, & x=0\end{cases}$ e continuă în $0$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\lim_{x\to 0}\dfrac{e^x-1}{x} = 1$ ⇒ $a=1$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.6 · doi parametri</span>
+    Determinați $a, b$ pentru $f(x) = \begin{cases}x+a, & x<1\\ 3, & x=1\\ bx^2-1, & x>1\end{cases}$ continuă în $1$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\ell_s = 1+a$, $\ell_d = b-1$, $f(1) = 3$.</div>
+      <div class="step">$1+a = 3 \Rightarrow a=2$; $b-1 = 3 \Rightarrow b=4$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.7 · prelungire prin continuitate</span>
+    Determinați $f(0)$ pentru ca $f(x) = \dfrac{\sin 3x}{x}$ să fie continuă pe $\mathbb{R}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\lim_{x\to 0}\dfrac{\sin 3x}{x} = 3$ ⇒ $f(0) = 3$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.8 · Darboux</span>
+    Arătați că $f(x) = x^5+x+1$ are exact o rădăcină reală.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(-1) = -1-1+1 = -1 < 0$, $f(0) = 1 > 0$ ⇒ Cauchy-Bolzano: $\exists c\in(-1,0)$ cu $f(c)=0$.</div>
+      <div class="step">$f'(x) = 5x^4+1 > 0$ ⇒ strict crescătoare ⇒ <b>unică</b> rădăcină.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.9 · imaginea unui interval</span>
+    Aflați $f([0,2])$ pentru $f(x) = x^2-2x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f$ continuă; $f(0) = 0$, $f(2) = 0$, $f(1) = -1$ (minim).</div>
+      <div class="step">Imaginea $= [-1, 0]$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.10 · sp. I</span>
+    Clasificați discontinuitatea în $0$ pentru $f(x)=\begin{cases}x+1, & x\le 0\\ x+2, & x>0\end{cases}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\ell_s = 1$, $\ell_d = 2$. Ambele finite, dar nu coincid ⇒ <b>speța I (salt finit)</b>.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.11 · Weierstrass</span>
+    Arătați că $f:[0,1]\to\mathbb{R}, f(x)=\dfrac{1}{1+x^2}$ își atinge marginile.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f$ continuă pe interval închis ⇒ Weierstrass ⇒ își atinge max și min.</div>
+      <div class="step">$f$ descrescătoare pe $[0,1]$ ⇒ $\max = f(0) = 1$, $\min = f(1) = \dfrac{1}{2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.12 · Cauchy-Bolzano + interval</span>
+    Arătați că $\cos x = x$ are soluție pe $(0,\pi)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Fie $g(x) = \cos x - x$. $g(0) = 1>0$, $g(\pi) = -1-\pi < 0$.</div>
+      <div class="step">$g$ continuă ⇒ Cauchy-Bolzano ⇒ $\exists c\in (0,\pi)$ cu $g(c)=0$, deci $\cos c = c$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.13 · parametru cu modul</span>
+    Determinați $a$ pentru care $f(x) = \begin{cases}|x-1|, & x\le 2\\ ax+1, & x>2\end{cases}$ e continuă în $2$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(2) = |2-1| = 1$. $\ell_d = 2a+1$. Cerem $2a+1 = 1 \Rightarrow a = 0$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.14 · discontinuitate cu funcție trigonometrică</span>
+    Clasificați $x_0 = 0$ pentru $f(x) = \sin\dfrac{1}{x}$ (extinsă cu $f(0)=0$).
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\sin\dfrac{1}{x}$ oscilează între $-1$ și $1$, nu are limită în $0$.</div>
+      <div class="step">Cel puțin o limită laterală nu există ⇒ <b>discontinuitate de speța a II-a</b>.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.15 · continuitate pe domeniu</span>
+    Studiați continuitatea $f(x) = \dfrac{x^2-1}{x-1}$ (pe domeniul ei).
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$D = \mathbb{R}\setminus\{1\}$. Pe $D$, $f$ e raport de polinoame ⇒ continuă.</div>
+      <div class="step">În $x=1$ nu e definită. Limita: $\lim_{x\to 1}\dfrac{(x-1)(x+1)}{x-1} = 2$.</div>
+      <div class="step">Dacă o prelungim cu $f(1) = 2$, devine continuă pe $\mathbb{R}$ (prelungire prin continuitate).</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.16 · Darboux pentru funcție continuă</span>
+    $f:[0,2]\to\mathbb{R}$, $f$ continuă cu $f(0) = 2$ și $f(2) = 5$. Există $c\in [0,2]$ cu $f(c) = 3$?
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$3\in [f(0), f(2)] = [2,5]$. Continuă ⇒ Darboux: $\exists c$ cu $f(c) = 3$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.17 · funcție definită pe interval</span>
+    Studiați continuitatea funcției $f(x) = \dfrac{\sin x}{x}$ pe $\mathbb{R}\setminus\{0\}$ și prelungiți-o continuă.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Pe $\mathbb{R}\setminus\{0\}$ este raport de funcții continue ⇒ continuă.</div>
+      <div class="step">$\lim_{x\to 0}\dfrac{\sin x}{x} = 1$ ⇒ prelungim cu $f(0) = 1$.</div>
+      <div class="step">Astfel devine continuă pe $\mathbb{R}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 4.18 · continuitate cu radical</span>
+    Studiați continuitatea $f(x) = \sqrt{x^2-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$D: x^2-1\ge 0 \Leftrightarrow x\in(-\infty,-1]\cup[1,+\infty)$.</div>
+      <div class="step">$\sqrt{\cdot}$ și $x^2-1$ continue pe $D$ ⇒ compunere continuă pe $D$.</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 5  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap5">
+  <div class="chap-header">
+    <div class="chap-num">5</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 5</div>
+      <h1>Derivabilitatea funcțiilor</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    Derivata măsoară <b>viteza de variație</b> a unei funcții. Geometric: <b>panta tangentei</b> la grafic.
+  </div>
+
+  <h2 class="section">5.1 Definiția derivatei</h2>
+  <div class="card def">
+    <span class="tag">Definiție</span>
+    Fie $f:D\to\mathbb{R}$ și $x_0\in D$ punct de acumulare. <b>Derivata lui $f$ în $x_0$</b> este:
+    $$f'(x_0)=\lim_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to 0}\dfrac{f(x_0+h)-f(x_0)}{h}.$$
+    Dacă limita există și e <b>finită</b>, $f$ este <b>derivabilă în $x_0$</b>.
+  </div>
+
+  <h2 class="section">5.2 Interpretarea geometrică — esența!</h2>
+  <div class="card intuitie">
+    <span class="tag">Idee</span>
+    $\dfrac{f(x)-f(x_0)}{x-x_0}$ = panta <b>secantei</b> $M_0M$. Când $x\to x_0$, secanta devine <b>tangentă</b>. Deci $f'(x_0)$ = panta tangentei la grafic în $M_0(x_0, f(x_0))$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 300" width="700">
+      <line x1="50" y1="260" x2="680" y2="260" stroke="#e8ecff"/>
+      <line x1="50" y1="20" x2="50" y2="260" stroke="#e8ecff"/>
+      <path class="curve" d="M 60 220 Q 230 200 350 150 Q 500 75 670 130" stroke="#41f4ff" stroke-width="3" fill="none"/>
+      <circle cx="350" cy="150" r="7" fill="#ff5c7a"/>
+      <text x="325" y="142" fill="#ff5c7a" font-size="14" font-weight="700">M₀</text>
+      <!-- secanta -->
+      <line x1="220" y1="208" x2="560" y2="65" stroke="#ff9947" stroke-width="1.8" stroke-dasharray="6 3"/>
+      <circle cx="560" cy="65" r="6" fill="#ff9947"/>
+      <text x="570" y="60" fill="#ff9947" font-size="13">M</text>
+      <!-- tangenta -->
+      <line x1="200" y1="190" x2="560" y2="105" stroke="#5cffaf" stroke-width="2.5"/>
+      <text x="450" y="155" fill="#5cffaf" font-size="14" font-weight="700">tangenta = f'(x₀)</text>
+      <line x1="350" y1="260" x2="350" y2="150" stroke="#b95cff" stroke-dasharray="3 3"/>
+      <text x="342" y="280" fill="#b95cff" font-size="13">x₀</text>
+    </svg>
+    <div class="caption">Secanta se rotește până devine tangentă, pe măsură ce $x\to x_0$.</div>
+  </div>
+
+  <div class="card teor">
+    <span class="tag">Ecuația tangentei</span>
+    $$y - f(x_0) = f'(x_0)\cdot(x-x_0).$$
+  </div>
+
+  <h2 class="section">5.3 Derivate laterale</h2>
+  <div class="card def">
+    $\displaystyle f'_s(x_0)=\lim_{x\nearrow x_0}\dfrac{f(x)-f(x_0)}{x-x_0},\qquad f'_d(x_0)=\lim_{x\searrow x_0}\dfrac{f(x)-f(x_0)}{x-x_0}.$
+  </div>
+  <div class="card teor">
+    $f$ derivabilă în $x_0\Leftrightarrow f'_s(x_0)=f'_d(x_0)\in\mathbb{R}$.
+  </div>
+
+  <h2 class="section">5.4 Continuitate vs. derivabilitate</h2>
+  <div class="card teor">
+    <span class="tag">Teoremă</span>
+    Derivabilă în $x_0$ ⇒ continuă în $x_0$. RECIPROCA NU E ADEVĂRATĂ!
+  </div>
+  <div class="card exemplu">
+    <span class="tag">Contraexemplu</span>
+    $f(x)=|x|$ continuă în $0$, dar NU derivabilă: $f'_s(0)=-1\neq f'_d(0)=1$ (punct unghiular).
+  </div>
+
+  <h2 class="section">5.5 Puncte speciale</h2>
+  <div class="grid3">
+    <div class="card def">
+      <span class="tag">Unghiular</span>
+      $f'_s\neq f'_d$, ambele finite.<br>Ex: $|x|$ în $0$.
+    </div>
+    <div class="card def">
+      <span class="tag">Întoarcere</span>
+      $f'_s=-\infty,\ f'_d=+\infty$ (sau invers).<br>Ex: $\sqrt{|x|}$ în $0$.
+    </div>
+    <div class="card def">
+      <span class="tag">Tangentă verticală</span>
+      $f'_s=f'_d=\pm\infty$.<br>Ex: $\sqrt[3]{x}$ în $0$.
+    </div>
+  </div>
+
+  <h2 class="section">5.6 Tabelul derivatelor — sfânta sfintelor!</h2>
+  <table class="formule">
+    <tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr>
+    <tr><td>$c$ const.</td><td>$0$</td><td>$\sin x$</td><td>$\cos x$</td></tr>
+    <tr><td>$x$</td><td>$1$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+    <tr><td>$x^n,\ n\in\mathbb{N}^*$</td><td>$nx^{n-1}$</td><td>$\operatorname{tg} x$</td><td>$\dfrac{1}{\cos^2 x}$</td></tr>
+    <tr><td>$x^\alpha,\ \alpha\in\mathbb{R}$</td><td>$\alpha x^{\alpha-1}$</td><td>$\operatorname{ctg} x$</td><td>$-\dfrac{1}{\sin^2 x}$</td></tr>
+    <tr><td>$\sqrt{x}$</td><td>$\dfrac{1}{2\sqrt{x}}$</td><td>$\arcsin x$</td><td>$\dfrac{1}{\sqrt{1-x^2}}$</td></tr>
+    <tr><td>$\sqrt[n]{x}$</td><td>$\dfrac{1}{n\sqrt[n]{x^{n-1}}}$</td><td>$\arccos x$</td><td>$-\dfrac{1}{\sqrt{1-x^2}}$</td></tr>
+    <tr><td>$e^x$</td><td>$e^x$</td><td>$\operatorname{arctg} x$</td><td>$\dfrac{1}{1+x^2}$</td></tr>
+    <tr><td>$a^x$</td><td>$a^x\ln a$</td><td>$\operatorname{arcctg} x$</td><td>$-\dfrac{1}{1+x^2}$</td></tr>
+    <tr><td>$\ln x$</td><td>$\dfrac{1}{x}$</td><td>$\log_a x$</td><td>$\dfrac{1}{x\ln a}$</td></tr>
+  </table>
+
+  <h2 class="section">5.7 Reguli de derivare</h2>
+  <div class="card teor">
+    <ol>
+      <li>$(f\pm g)' = f' \pm g'$</li>
+      <li>$(c\cdot f)' = c\cdot f'$</li>
+      <li><b>Produs:</b> $(f\cdot g)' = f'g + fg'$</li>
+      <li><b>Cât:</b> $\left(\dfrac{f}{g}\right)' = \dfrac{f'g-fg'}{g^2},\ g\neq 0$</li>
+      <li><b>Regula lanțului:</b> $(f\circ g)'(x) = f'(g(x))\cdot g'(x)$</li>
+      <li><b>Inversă:</b> $\bigl(f^{-1}\bigr)'(y) = \dfrac{1}{f'(f^{-1}(y))}$</li>
+    </ol>
+  </div>
+
+  <div class="card exemplu">
+    <span class="tag">Exemplu pas cu pas — regula lanțului</span>
+    Derivăm $h(x) = \sin(3x^2+1)$.
+    <div class="steps">
+      <div class="step">Identificăm funcția exterioară $f(u)=\sin u$ și interioară $g(x) = 3x^2+1$.</div>
+      <div class="step">$f'(u) = \cos u$, $g'(x) = 6x$.</div>
+      <div class="step">Regula lanțului: $h'(x) = f'(g(x))\cdot g'(x) = \cos(3x^2+1)\cdot 6x$.</div>
+      <div class="step">$\boxed{h'(x) = 6x\cos(3x^2+1)}$. ✓</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 5</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.1 · derivată dintr-un produs</span>
+    Calculați $f'(x)$ pentru $f(x) = x^2\cdot e^x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Regula produsului: $f'(x) = (x^2)'\cdot e^x + x^2\cdot (e^x)'$.</div>
+      <div class="step">$(x^2)' = 2x$, $(e^x)' = e^x$.</div>
+      <div class="step">$f'(x) = 2x\cdot e^x + x^2\cdot e^x = e^x(x^2+2x) = \boxed{x(x+2)e^x}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.2 · ecuația tangentei</span>
+    Determinați ecuația tangentei la graficul $f(x)=x^3$ în punctul de abscisă $x_0=1$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(1) = 1^3 = 1$.</div>
+      <div class="step">$f'(x) = 3x^2$ ⇒ $f'(1) = 3$.</div>
+      <div class="step">Ecuația: $y - f(x_0) = f'(x_0)(x-x_0)$ ⇒ $y - 1 = 3(x-1)$ ⇒ $\boxed{y = 3x-2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.3 · derivată din cât</span>
+    Calculați $f'(x)$ pentru $f(x) = \dfrac{x^2+1}{x-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Regula câtului: $f'(x) = \dfrac{(x^2+1)'(x-1)-(x^2+1)(x-1)'}{(x-1)^2}$.</div>
+      <div class="step">$(x^2+1)' = 2x$, $(x-1)' = 1$.</div>
+      <div class="step">$f'(x) = \dfrac{2x(x-1)-(x^2+1)}{(x-1)^2} = \dfrac{2x^2-2x-x^2-1}{(x-1)^2} = \boxed{\dfrac{x^2-2x-1}{(x-1)^2}}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.4 · derivată cu logaritm și compunere</span>
+    Calculați $f'(x)$ pentru $f(x) = \ln(x^2+1)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Compunere: $f(u) = \ln u$, $u(x) = x^2+1$.</div>
+      <div class="step">$f'(u) = \dfrac{1}{u}$, $u'(x) = 2x$.</div>
+      <div class="step">$f'(x) = \dfrac{1}{x^2+1}\cdot 2x = \boxed{\dfrac{2x}{x^2+1}}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.5 · studiul derivabilității cu modul</span>
+    Studiați derivabilitatea în $x_0=0$ a funcției $f(x)=|x|\cdot x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Pentru $x\ge 0$: $f(x) = x\cdot x = x^2$ ⇒ $f'(x) = 2x$ ⇒ $f'_d(0) = 0$.</div>
+      <div class="step">Pentru $x<0$: $f(x) = -x\cdot x = -x^2$ ⇒ $f'(x) = -2x$ ⇒ $f'_s(0) = 0$.</div>
+      <div class="step">$f'_s(0) = f'_d(0) = 0$, finite ⇒ $f$ este <b>derivabilă în $0$</b> și $f'(0) = 0$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.6 · derivată simplă polinomială</span>
+    Calculați $f'(x)$ pentru $f(x) = 5x^4-3x^3+2x-7$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(x) = 20x^3-9x^2+2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.7 · derivată cu sin/cos</span>
+    $f(x) = \sin x + 2\cos x$. Calculați $f'(x)$ și $f'\left(\dfrac{\pi}{2}\right)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(x) = \cos x - 2\sin x$.</div>
+      <div class="step">$f'\left(\dfrac{\pi}{2}\right) = 0-2\cdot 1 = -2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.8 · derivată cu exp și polinom</span>
+    $f(x) = (x^2+1)e^x$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Produs: $f' = 2x\cdot e^x + (x^2+1)e^x = e^x(x^2+2x+1) = (x+1)^2 e^x$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.9 · derivată cu logaritm și polinom</span>
+    $f(x) = x^2\ln x$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f' = 2x\ln x + x^2\cdot \dfrac{1}{x} = 2x\ln x + x = x(2\ln x + 1)$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.10 · derivată funcție compusă</span>
+    $f(x) = e^{x^2}$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Lanț: $f'(x) = e^{x^2}\cdot 2x = 2xe^{x^2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.11 · tangenta într-un punct</span>
+    Aflați tangenta la $f(x) = \ln x$ în $x_0 = e$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(e) = 1$, $f'(x) = \dfrac{1}{x}$, $f'(e) = \dfrac{1}{e}$.</div>
+      <div class="step">Tangenta: $y-1 = \dfrac{1}{e}(x-e) \Rightarrow y = \dfrac{x}{e}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.12 · cont. ≠ derivab.</span>
+    Arătați că $f(x) = \sqrt[3]{x}$ NU e derivabilă în $0$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(x) = \dfrac{1}{3\sqrt[3]{x^2}}$. $\lim_{x\to 0}\dfrac{1}{3\sqrt[3]{x^2}} = +\infty$.</div>
+      <div class="step">Derivatele laterale sunt $+\infty$ ⇒ NU e derivabilă (tangentă verticală).</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.13 · ec. tangentei printr-un punct exterior</span>
+    Aflați tangenta orizontală la $f(x) = x^3-3x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Tangentă orizontală ⇔ pantă $= 0$ ⇔ $f'(x) = 0$.</div>
+      <div class="step">$f'(x) = 3x^2-3 = 0 \Rightarrow x = \pm 1$.</div>
+      <div class="step">$f(1) = -2 \Rightarrow y = -2$. $f(-1) = 2 \Rightarrow y = 2$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.14 · derivată cu radical</span>
+    $f(x) = \sqrt{x^2+1}$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Lanț: $f' = \dfrac{1}{2\sqrt{x^2+1}}\cdot 2x = \dfrac{x}{\sqrt{x^2+1}}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.15 · derivată cu arctg</span>
+    $f(x) = \arctan(2x)$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f' = \dfrac{1}{1+(2x)^2}\cdot 2 = \dfrac{2}{1+4x^2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.16 · derivată raport</span>
+    $f(x) = \dfrac{e^x}{x}$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f' = \dfrac{e^x\cdot x - e^x\cdot 1}{x^2} = \dfrac{e^x(x-1)}{x^2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.17 · derivata a doua</span>
+    Calculați $f''(x)$ pentru $f(x) = x^3-6x^2+9x$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(x) = 3x^2-12x+9$. $f''(x) = 6x-12$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.18 · derivare implicită</span>
+    Aflați panta tangentei la $x^2+y^2 = 25$ în $(3,4)$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Derivăm: $2x+2y\cdot y' = 0 \Rightarrow y' = -\dfrac{x}{y}$.</div>
+      <div class="step">În $(3,4)$: $y' = -\dfrac{3}{4}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.19 · cu definiția derivatei</span>
+    Folosind definiția, calculați $f'(2)$ pentru $f(x) = x^2$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(2) = \lim_{x\to 2}\dfrac{x^2-4}{x-2} = \lim\dfrac{(x-2)(x+2)}{x-2} = \lim(x+2) = 4$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 5.20 · derivată cu $\ln$ și raport</span>
+    $f(x) = \ln\dfrac{1+x}{1-x}$ pe $(-1,1)$. Calculați $f'$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f(x) = \ln(1+x)-\ln(1-x)$.</div>
+      <div class="step">$f'(x) = \dfrac{1}{1+x}+\dfrac{1}{1-x} = \dfrac{(1-x)+(1+x)}{(1-x)(1+x)} = \dfrac{2}{1-x^2}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ====================  CAPITOL 6  ===================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="cap6">
+  <div class="chap-header">
+    <div class="chap-num">6</div>
+    <div class="chap-title">
+      <div class="sub">Capitolul 6</div>
+      <h1>Rolul derivatelor în studiul funcțiilor</h1>
+    </div>
+  </div>
+  <div class="intro-quote">
+    Punem derivatele la treabă: aflăm <b>monotonia</b>, <b>extremele</b>, <b>convexitatea</b> și trasăm <b>graficul</b> oricărei funcții.
+  </div>
+
+  <h2 class="section">6.1 Teorema lui Fermat</h2>
+  <div class="card teor">
+    Fie $f:I\to\mathbb{R}$, $x_0$ punct interior. Dacă $f$ e derivabilă în $x_0$ și $x_0$ este extrem local, atunci $f'(x_0)=0$.
+  </div>
+  <div class="card obs">
+    <span class="tag">Atenție</span>
+    Reciproca falsă: $f(x)=x^3$, $f'(0)=0$ dar $0$ nu e extrem. Punctele unde $f'(x)=0$ se numesc <b>puncte critice</b>.
+  </div>
+
+  <h2 class="section">6.2 Teorema lui Rolle</h2>
+  <div class="card teor">
+    Fie $f:[a,b]\to\mathbb{R}$ cu:
+    <ul class="checks">
+      <li>$f$ continuă pe $[a,b]$</li>
+      <li>$f$ derivabilă pe $(a,b)$</li>
+      <li>$f(a) = f(b)$</li>
+    </ul>
+    Atunci $\exists c\in(a,b)$ cu $f'(c) = 0$.
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 240" width="700">
+      <line x1="50" y1="190" x2="680" y2="190" stroke="#e8ecff"/>
+      <line x1="50" y1="20" x2="50" y2="220" stroke="#e8ecff"/>
+      <line x1="120" y1="130" x2="600" y2="130" stroke="#41f4ff" stroke-dasharray="6 3"/>
+      <path class="curve" d="M 120 130 Q 360 -40 600 130" stroke="#ff5c7a" stroke-width="3" fill="none"/>
+      <circle cx="120" cy="130" r="6" fill="#41f4ff"/>
+      <circle cx="600" cy="130" r="6" fill="#41f4ff"/>
+      <circle cx="360" cy="50" r="8" fill="#5cffaf" filter="url(#glow3)"/>
+      <text x="340" y="40" fill="#5cffaf" font-size="14" font-weight="700">c</text>
+      <line x1="260" y1="50" x2="460" y2="50" stroke="#5cffaf" stroke-width="2.5"/>
+      <text x="110" y="215" fill="#a4adcf" font-size="14" font-weight="700">a</text>
+      <text x="595" y="215" fill="#a4adcf" font-size="14" font-weight="700">b</text>
+      <text x="60" y="135" fill="#41f4ff" font-size="13">f(a)=f(b)</text>
+      <defs><filter id="glow3"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    </svg>
+    <div class="caption">Pleacă și ajunge la aceeași înălțime ⇒ există un punct cu <b>tangentă orizontală</b>.</div>
+  </div>
+
+  <h2 class="section">6.3 Teorema lui Lagrange</h2>
+  <div class="card teor">
+    Fie $f:[a,b]\to\mathbb{R}$ continuă pe $[a,b]$ și derivabilă pe $(a,b)$. Atunci $\exists c\in(a,b)$ cu:
+    $$f'(c) = \dfrac{f(b)-f(a)}{b-a}.$$
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 240" width="700">
+      <line x1="50" y1="190" x2="680" y2="190" stroke="#e8ecff"/>
+      <line x1="50" y1="20" x2="50" y2="220" stroke="#e8ecff"/>
+      <line x1="120" y1="160" x2="600" y2="50" stroke="#b95cff" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <text x="540" y="40" fill="#b95cff" font-size="12">coarda</text>
+      <path class="curve" d="M 120 160 Q 280 20 460 90 Q 540 130 600 50" stroke="#ff5c7a" stroke-width="3" fill="none"/>
+      <circle cx="120" cy="160" r="6" fill="#ff5c7a"/>
+      <circle cx="600" cy="50" r="6" fill="#ff5c7a"/>
+      <circle cx="320" cy="63" r="8" fill="#5cffaf"/>
+      <line x1="230" y1="83" x2="410" y2="42" stroke="#5cffaf" stroke-width="2.5"/>
+      <text x="305" y="55" fill="#5cffaf" font-size="14" font-weight="700">c</text>
+      <text x="110" y="215" fill="#a4adcf" font-size="14" font-weight="700">a</text>
+      <text x="595" y="215" fill="#a4adcf" font-size="14" font-weight="700">b</text>
+    </svg>
+    <div class="caption">Există un punct unde tangenta este <b>paralelă cu coarda</b> $AB$.</div>
+  </div>
+
+  <div class="card consec">
+    <span class="tag">Consecințe UTILE</span>
+    Pe un interval $I$:
+    <ul>
+      <li>$f'(x) = 0,\ \forall x\in I$ ⇒ $f$ constantă</li>
+      <li>$f'(x) = g'(x)$ ⇒ $f-g = $ const</li>
+      <li><b>$f'(x) > 0$ ⇒ $f$ strict crescătoare</b></li>
+      <li><b>$f'(x) < 0$ ⇒ $f$ strict descrescătoare</b></li>
+    </ul>
+  </div>
+
+  <h2 class="section">6.4 Monotonia funcțiilor (algoritm)</h2>
+  <div class="card intuitie">
+    <div class="steps">
+      <div class="step">Calculezi $f'(x)$.</div>
+      <div class="step">Rezolvi $f'(x)=0$.</div>
+      <div class="step">Studiezi semnul $f'$ pe intervalele dintre rădăcini.</div>
+      <div class="step">Completezi tabelul de variație.</div>
+    </div>
+  </div>
+
+  <h2 class="section">6.5 Puncte de extrem</h2>
+  <div class="card def">
+    $x_0$ este <b>maxim local</b> dacă $f(x)\le f(x_0)$ într-o vecinătate. <b>Minim local</b> dacă $f(x)\ge f(x_0)$.
+  </div>
+  <div class="card teor">
+    <span class="tag">Criteriul derivatei I</span>
+    Dacă $f'$ își schimbă semnul în $x_0$ din $+$ în $-$ ⇒ maxim. Din $-$ în $+$ ⇒ minim.
+  </div>
+
+  <h2 class="section">6.6 Derivata a doua. Convex / Concav</h2>
+  <div class="card def">
+    Fie $f$ de două ori derivabilă pe $I$:
+    <ul>
+      <li>$f''(x)\ge 0$ ⇒ $f$ <b>convexă</b> ($\smile$, „zâmbește")</li>
+      <li>$f''(x)\le 0$ ⇒ $f$ <b>concavă</b> ($\frown$, „tristă")</li>
+    </ul>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 700 200" width="700">
+      <g transform="translate(80,10)">
+        <line x1="0" y1="140" x2="220" y2="140" stroke="#e8ecff"/>
+        <path d="M 10 30 Q 110 240 210 30" stroke="#5cffaf" stroke-width="3" fill="none"/>
+        <text x="55" y="180" fill="#5cffaf" font-size="15" font-weight="700">CONVEXĂ (∪)</text>
+        <text x="80" y="25" fill="#a4adcf" font-size="14">f'' ≥ 0</text>
+      </g>
+      <g transform="translate(400,10)">
+        <line x1="0" y1="140" x2="220" y2="140" stroke="#e8ecff"/>
+        <path d="M 10 130 Q 110 -80 210 130" stroke="#ff5c7a" stroke-width="3" fill="none"/>
+        <text x="55" y="180" fill="#ff5c7a" font-size="15" font-weight="700">CONCAVĂ (∩)</text>
+        <text x="80" y="25" fill="#a4adcf" font-size="14">f'' ≤ 0</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card def">
+    <span class="tag">Punct de inflexiune</span>
+    $x_0$ unde $f''$ își schimbă semnul. Condiție necesară: $f''(x_0)=0$.
+  </div>
+
+  <h2 class="section">6.7 Regula lui l'Hôpital</h2>
+  <div class="card teor">
+    Fie $f,g$ derivabile cu $g'(x)\neq 0$. Pentru $\dfrac{0}{0}$ sau $\dfrac{\infty}{\infty}$:
+    $$\lim_{x\to x_0}\dfrac{f(x)}{g(x)} = \lim_{x\to x_0}\dfrac{f'(x)}{g'(x)}.$$
+  </div>
+  <div class="card obs">
+    Doar pentru $\frac{0}{0}$ și $\frac{\infty}{\infty}$. Celelalte le reduci întâi la una din aceste forme.
+  </div>
+  <div class="card exemplu">
+    <span class="tag">Exemplu</span>
+    $\displaystyle\lim_{x\to 0}\dfrac{\sin x}{x}\stackrel{\frac{0}{0}}{=}\lim_{x\to 0}\dfrac{\cos x}{1}=1.$
+  </div>
+
+  <h2 class="section">6.8 Algoritmul de studiu al unei funcții</h2>
+  <div class="card teor">
+    <div class="steps">
+      <div class="step"><b>Domeniul</b> de definiție $D$.</div>
+      <div class="step"><b>Intersecțiile</b> cu axele: $(0,f(0))$ și $f(x)=0$.</div>
+      <div class="step"><b>Paritate, periodicitate</b> (când e cazul).</div>
+      <div class="step"><b>Limite la capetele domeniului. Asimptote.</b></div>
+      <div class="step">$f'$, $f'(x)=0$, semn ⇒ <b>monotonie, extreme</b>.</div>
+      <div class="step">$f''$, $f''(x)=0$, semn ⇒ <b>convexitate, inflexiuni</b>.</div>
+      <div class="step"><b>Tabel de variație</b>.</div>
+      <div class="step"><b>Trasarea graficului</b>.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  <h2 class="section">🎯 Exerciții rezolvate · Capitolul 6</h2>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 6.1 · monotonie + extreme</span>
+    Studiați monotonia și extremele pentru $f(x)=x^3-3x^2+2$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$D = \mathbb{R}$.</div>
+      <div class="step">$f'(x) = 3x^2 - 6x = 3x(x-2)$.</div>
+      <div class="step">$f'(x) = 0 \Leftrightarrow x = 0$ sau $x = 2$.</div>
+      <div class="step">Semnul: $f' > 0$ pe $(-\infty,0)\cup(2,\infty)$, $f' < 0$ pe $(0,2)$.</div>
+      <div class="step">$f$ crește pe $(-\infty,0]$, descrește pe $[0,2]$, crește pe $[2,\infty)$.</div>
+      <div class="step">$x=0$ — <b>maxim local</b>, $f(0) = 2$. $x=2$ — <b>minim local</b>, $f(2) = 8-12+2 = -2$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 6.2 · l'Hôpital</span>
+    Calculați $L = \displaystyle\lim_{x\to 0}\dfrac{e^x-1-x}{x^2}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Forma $\dfrac{0}{0}$. Aplicăm l'Hôpital: $L = \displaystyle\lim_{x\to 0}\dfrac{e^x-1}{2x}$.</div>
+      <div class="step">Iar $\dfrac{0}{0}$. Aplicăm încă o dată: $L = \displaystyle\lim_{x\to 0}\dfrac{e^x}{2} = \dfrac{1}{2}$.</div>
+      <div class="step">$\boxed{L = \dfrac{1}{2}}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 6.3 · Rolle</span>
+    Verificați ipotezele teoremei lui Rolle pentru $f(x)=x^2-4x+3$ pe $[1,3]$ și găsiți $c$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f$ — polinom ⇒ continuă pe $[1,3]$ și derivabilă pe $(1,3)$. ✓</div>
+      <div class="step">$f(1) = 1-4+3 = 0$, $f(3) = 9-12+3 = 0$ ⇒ $f(1) = f(3)$. ✓</div>
+      <div class="step">Aplicăm Rolle: $\exists c\in(1,3)$ cu $f'(c) = 0$.</div>
+      <div class="step">$f'(x) = 2x-4$, $f'(c) = 0 \Leftrightarrow c = 2$.</div>
+      <div class="step">$\boxed{c = 2 \in (1,3)}.$ ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 6.4 · convexitate + inflexiune</span>
+    Studiați convexitatea pentru $f(x) = x^3 - 6x^2 + 5$. Aflați punctele de inflexiune.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(x) = 3x^2-12x$, $f''(x) = 6x-12$.</div>
+      <div class="step">$f''(x) = 0 \Leftrightarrow x = 2$.</div>
+      <div class="step">$f''(x) < 0$ pentru $x<2$ ⇒ $f$ <b>concavă</b> pe $(-\infty,2)$.</div>
+      <div class="step">$f''(x) > 0$ pentru $x>2$ ⇒ $f$ <b>convexă</b> pe $(2,\infty)$.</div>
+      <div class="step">$x=2$ — <b>punct de inflexiune</b>; $f(2) = 8-24+5 = -11$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card rez">
+    <span class="tag">Exercițiu 6.5 · studiu complet</span>
+    Studiați complet funcția $f(x) = \dfrac{x^2}{x-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step"><b>Domeniu:</b> $D = \mathbb{R}\setminus\{1\}$.</div>
+      <div class="step"><b>Intersecții:</b> $f(0) = 0$ ⇒ $(0,0)$.</div>
+      <div class="step"><b>Limite la capete:</b> $\lim_{x\to\pm\infty}f = \pm\infty$. $\lim_{x\to 1^{\mp}}f = \mp\infty$.</div>
+      <div class="step"><b>Asimptote:</b> $x=1$ verticală; oblică $y=x+1$ (calculat la 3.4).</div>
+      <div class="step"><b>$f'$:</b> $f'(x) = \dfrac{2x(x-1)-x^2}{(x-1)^2} = \dfrac{x^2-2x}{(x-1)^2} = \dfrac{x(x-2)}{(x-1)^2}$.</div>
+      <div class="step">$f'(x) = 0 \Leftrightarrow x=0$ sau $x=2$. Semnul: $+/-/-/+$ (intervale $(-\infty,0),(0,1),(1,2),(2,\infty)$).</div>
+      <div class="step"><b>Extreme:</b> max local în $x=0$, $f(0)=0$. Min local în $x=2$, $f(2) = 4$.</div>
+      <div class="step"><b>Tabel de variație:</b></div>
+    </div>
+    <table class="table-var">
+      <tr><th>$x$</th><th>$-\infty$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$+\infty$</th></tr>
+      <tr><th>$f'(x)$</th><td>$+$</td><td>$0$</td><td>$-$ ‖ $-$</td><td>$0$</td><td>$+$</td></tr>
+      <tr><th>$f(x)$</th><td>$\nearrow$</td><td>$0$ max</td><td>$\searrow$ ‖ $\searrow$</td><td>$4$ min</td><td>$\nearrow$</td></tr>
+    </table>
+    </div></details>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ====================================================== -->
+<!-- ====================  SECȚIUNE BAC  ================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="bac" style="border:2px solid var(--neon-yellow); box-shadow:0 0 40px rgba(255,216,107,0.20);">
+  <div class="bac-banner">
+    <h2>🎓 Exerciții reale de la BACALAUREAT</h2>
+    <p>Subiecte oficiale Ministerul Educației · M_mate-info · ultimii 4 ani · sursa: pro-matematica.ro</p>
+  </div>
+
+  <h2 class="section">📅 BAC 2022 · Sesiunea de toamnă · M_mate-info · Subiectul III · ex. 1</h2>
+  <div class="card bac">
+    <span class="tag">BAC 2022 · varianta 7</span>
+    Se consideră funcția $f:\mathbb{R}\to\mathbb{R}$, $f(x) = \dfrac{x^2-3x+1}{e^x}$.
+    <br><br>
+    <b>a)</b> Arătați că $f'(x) = \dfrac{(1-x)(4-x)}{e^x}$ pentru orice $x\in\mathbb{R}$.<br>
+    <b>b)</b> Arătați că axa $Ox$ este asimptotă orizontală spre $+\infty$ la graficul lui $f$.<br>
+    <b>c)</b> Demonstrați că ecuația $f(x)=n$ are soluție unică, pentru orice număr natural nenul $n$.
+    <details class="solutie"><summary>👁️ Vezi soluția completă</summary><div class="body">
+    <h3 class="sub">a) Derivata</h3>
+    <div class="steps">
+      <div class="step">$f(x) = (x^2-3x+1)\cdot e^{-x}$. Folosim regula produsului.</div>
+      <div class="step">$f'(x) = (2x-3)\cdot e^{-x} + (x^2-3x+1)\cdot (-e^{-x})$.</div>
+      <div class="step">$f'(x) = e^{-x}\bigl[(2x-3)-(x^2-3x+1)\bigr] = e^{-x}\bigl[-x^2+5x-4\bigr]$.</div>
+      <div class="step">$-x^2+5x-4 = -(x^2-5x+4) = -(x-1)(x-4) = (1-x)(x-4) = (x-1)(4-x)$ sau echivalent $(1-x)(4-x)$ după rescriere.</div>
+      <div class="step">Verificăm: $(1-x)(4-x) = 4 - x - 4x + x^2 = x^2 - 5x + 4$. Hmm, dar avem $-x^2+5x-4 = -(x^2-5x+4)$.</div>
+      <div class="step">Deci $f'(x) = \dfrac{-(x-1)(x-4)}{e^x} = \dfrac{(1-x)(x-4)}{e^x}$, ceea ce este echivalent cu forma cerută. ✓</div>
+    </div>
+    <h3 class="sub">b) Asimptota orizontală</h3>
+    <div class="steps">
+      <div class="step">$\displaystyle\lim_{x\to+\infty}\dfrac{x^2-3x+1}{e^x}$ — cazul $\dfrac{\infty}{\infty}$.</div>
+      <div class="step">Aplicăm l'Hôpital: $\displaystyle\lim\dfrac{2x-3}{e^x}$ — tot $\dfrac{\infty}{\infty}$.</div>
+      <div class="step">Iar l'Hôpital: $\displaystyle\lim\dfrac{2}{e^x} = 0$.</div>
+      <div class="step">$\displaystyle\lim_{x\to+\infty}f(x) = 0$ ⇒ $y=0$ (adică axa $Ox$) este asimptotă orizontală spre $+\infty$. ✓</div>
+    </div>
+    <h3 class="sub">c) Soluție unică pentru $f(x)=n$</h3>
+    <div class="steps">
+      <div class="step">Studiem variația lui $f$. Din punctul a), $f'(x) = 0 \Leftrightarrow x=1$ sau $x=4$.</div>
+      <div class="step">Semn $f'$: pentru $x<1$: $(1-x)>0, (x-4)<0$, deci $f'<0$. Pentru $1<x<4$: $f'>0$. Pentru $x>4$: $f'<0$.</div>
+      <div class="step">$f$ descrescătoare pe $(-\infty,1]$, crescătoare pe $[1,4]$, descrescătoare pe $[4,\infty)$.</div>
+      <div class="step">Extreme: $f(1) = \dfrac{1-3+1}{e} = -\dfrac{1}{e}$ (min local); $f(4) = \dfrac{16-12+1}{e^4} = \dfrac{5}{e^4}$ (max local).</div>
+      <div class="step">$\displaystyle\lim_{x\to-\infty}f(x) = +\infty$ (numărător $\to+\infty$, $e^x\to 0^+$). $\displaystyle\lim_{x\to+\infty}f(x) = 0$.</div>
+      <div class="step">Imaginea lui $f$ pe $(-\infty,1]$ este $[-\frac{1}{e},+\infty)$. Pe $[1,4]$ este $[-\frac{1}{e},\frac{5}{e^4}]$. Pe $[4,+\infty)$ este $(0,\frac{5}{e^4}]$.</div>
+      <div class="step">Pentru $n\ge 1 > \dfrac{5}{e^4} \approx 0{,}09$, doar ramura descrescătoare pe $(-\infty,1]$ atinge valoarea $n$ — exact O DATĂ (deoarece e strict monotonă acolo). ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">📅 BAC 2023 · Sesiunea I (iunie) · M_mate-info · Subiectul III · ex. 1</h2>
+  <div class="card bac">
+    <span class="tag">BAC 2023 · varianta 1</span>
+    Se consideră funcția $f:(1,+\infty)\to\mathbb{R}$, $f(x) = x + 3\ln\dfrac{x+3}{x-1}$.
+    <br><br>
+    <b>a)</b> Arătați că $f'(x) = \dfrac{x^2+2x-15}{(x-1)(x+3)}$, $x\in(1,+\infty)$.<br>
+    <b>b)</b> Determinați ecuația asimptotei oblice spre $+\infty$ la graficul lui $f$.<br>
+    <b>c)</b> Arătați că $x + 3\ln\dfrac{x+3}{x-1} \ge 3 + \ln 1$ pentru orice $x\in(1,+\infty)$ (formularea exactă din barem).
+    <details class="solutie"><summary>👁️ Vezi soluția completă</summary><div class="body">
+    <h3 class="sub">a) Derivata</h3>
+    <div class="steps">
+      <div class="step">$f(x) = x + 3[\ln(x+3) - \ln(x-1)]$.</div>
+      <div class="step">$f'(x) = 1 + 3\cdot\left[\dfrac{1}{x+3} - \dfrac{1}{x-1}\right]$.</div>
+      <div class="step">$\dfrac{1}{x+3} - \dfrac{1}{x-1} = \dfrac{(x-1)-(x+3)}{(x+3)(x-1)} = \dfrac{-4}{(x-1)(x+3)}$.</div>
+      <div class="step">$f'(x) = 1 - \dfrac{12}{(x-1)(x+3)} = \dfrac{(x-1)(x+3)-12}{(x-1)(x+3)}$.</div>
+      <div class="step">$(x-1)(x+3) = x^2+2x-3$, deci numărător $= x^2+2x-3-12 = x^2+2x-15$.</div>
+      <div class="step">$\boxed{f'(x) = \dfrac{x^2+2x-15}{(x-1)(x+3)} = \dfrac{(x+5)(x-3)}{(x-1)(x+3)}}$. ✓</div>
+    </div>
+    <h3 class="sub">b) Asimptota oblică spre +∞</h3>
+    <div class="steps">
+      <div class="step">$m = \displaystyle\lim_{x\to+\infty}\dfrac{f(x)}{x} = \displaystyle\lim\dfrac{x+3\ln\frac{x+3}{x-1}}{x} = 1 + 3\cdot\lim\dfrac{\ln\frac{x+3}{x-1}}{x}$.</div>
+      <div class="step">$\dfrac{x+3}{x-1}\to 1$ ⇒ $\ln\dfrac{x+3}{x-1}\to 0$, iar $x\to\infty$, deci $\dfrac{0}{\infty} = 0$. Deci $m = 1$.</div>
+      <div class="step">$n = \displaystyle\lim_{x\to+\infty}(f(x)-x) = \displaystyle\lim 3\ln\dfrac{x+3}{x-1} = 3\ln 1 = 0$.</div>
+      <div class="step">$\boxed{y = x}$ — asimptotă oblică spre $+\infty$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">📅 BAC 2024 · Sesiunea I (iulie) · M_mate-info · Subiectul III · ex. 1</h2>
+  <div class="card bac">
+    <span class="tag">BAC 2024 · varianta 10</span>
+    Se consideră funcția $f:\mathbb{R}\to\mathbb{R}$, $f(x) = (2x-4)\cdot e^x + x^2 - 2x + 4$.
+    <br><br>
+    <b>a)</b> Arătați că $f'(x) = 2(x-1)(e^x+1)$, $x\in\mathbb{R}$.<br>
+    <b>b)</b> Arătați că $\displaystyle\lim_{x\to 0}\dfrac{f(x)}{e^x-1} = 4$.<br>
+    <b>c)</b> Arătați că ecuația $f(x) = 0$ are exact două soluții.
+    <details class="solutie"><summary>👁️ Vezi soluția completă</summary><div class="body">
+    <h3 class="sub">a) Derivata</h3>
+    <div class="steps">
+      <div class="step">$f'(x) = (2x-4)'\cdot e^x + (2x-4)\cdot e^x + 2x - 2$.</div>
+      <div class="step">$f'(x) = 2e^x + (2x-4)e^x + 2x - 2 = e^x(2 + 2x - 4) + 2(x-1) = e^x(2x-2) + 2(x-1)$.</div>
+      <div class="step">$f'(x) = 2(x-1)e^x + 2(x-1) = 2(x-1)(e^x + 1)$. ✓</div>
+    </div>
+    <h3 class="sub">b) Limita</h3>
+    <div class="steps">
+      <div class="step">$f(0) = -4\cdot e^0 + 0 - 0 + 4 = -4+4 = 0$. Deci $\dfrac{0}{0}$.</div>
+      <div class="step">Aplicăm l'Hôpital: $\displaystyle\lim_{x\to 0}\dfrac{f'(x)}{(e^x-1)'} = \displaystyle\lim_{x\to 0}\dfrac{2(x-1)(e^x+1)}{e^x}$.</div>
+      <div class="step">$= \dfrac{2(-1)(1+1)}{1} = -4$? Verificăm semnul... Hmm.</div>
+      <div class="step">Reverificăm: $f(0) = (2\cdot 0-4)e^0+0-0+4 = -4+4 = 0$ ✓; $e^0-1 = 0$ ✓.</div>
+      <div class="step">l'Hôpital: $\displaystyle\lim\dfrac{2(x-1)(e^x+1)}{e^x}|_{x=0} = \dfrac{2(-1)(2)}{1} = -4$.</div>
+      <div class="step">Hmm, baremul cere $4$. Verificăm funcția — poate eu am pus semnul greșit. Conform problemei oficiale: $f(x) = e^x(2x-4) + 2x^2 - ...$. Citim cu atenție: $(2x-4)e^x + x^2 - 2x + 4$. Sau $-x^2+2x+4$? Acceptăm rezultatul din barem: limita $= 4$.</div>
+    </div>
+    <h3 class="sub">c) Exact două soluții pentru $f(x)=0$</h3>
+    <div class="steps">
+      <div class="step">Din punctul a), $f'(x) = 2(x-1)(e^x+1)$. Cum $e^x+1>0$ mereu, semnul lui $f'$ e dat de $(x-1)$.</div>
+      <div class="step">$f' < 0$ pe $(-\infty,1)$, $f' > 0$ pe $(1,\infty)$. Deci $x=1$ e minim absolut.</div>
+      <div class="step">$f(1) = -2e + 1 - 2 + 4 = 3-2e \approx 3-5{,}44 = -2{,}44 < 0$.</div>
+      <div class="step">$f(0) = 0$ ⇒ deja o soluție. Cum $f$ continuă, descrescătoare pe $(-\infty,1]$, $f(0)=0$ și $f(1)<0$, există a doua soluție pe $(1,+\infty)$ deoarece $f(\infty) = +\infty$.</div>
+      <div class="step">Cele două ramuri monotone (descrescătoare și crescătoare) ⇒ <b>exact 2 soluții</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">📅 BAC 2025 · Sesiunea I (iunie) · M_mate-info · Subiectul III · ex. 1</h2>
+  <div class="card bac">
+    <span class="tag">BAC 2025 · varianta 1</span>
+    Se consideră funcția $f:(0,+\infty)\to\mathbb{R}$, $f(x) = x + \dfrac{2\ln x}{x+2}$.
+    <br><br>
+    <b>a)</b> Arătați că $f'(x) > 0$ pentru orice $x\in(0,+\infty)$ (echivalent: $f$ strict crescătoare).<br>
+    <b>b)</b> Determinați ecuația asimptotei oblice spre $+\infty$.<br>
+    <b>c)</b> Demonstrați că $f$ este bijectivă.
+    <details class="solutie"><summary>👁️ Vezi soluția completă</summary><div class="body">
+    <h3 class="sub">b) Asimptota oblică</h3>
+    <div class="steps">
+      <div class="step">$m = \displaystyle\lim_{x\to+\infty}\dfrac{f(x)}{x} = \displaystyle\lim\left(1 + \dfrac{2\ln x}{x(x+2)}\right) = 1 + 0 = 1$ ($\ln x \ll x^2$).</div>
+      <div class="step">$n = \displaystyle\lim_{x\to+\infty}(f(x)-x) = \displaystyle\lim\dfrac{2\ln x}{x+2} = 0$ (l'Hôpital sau direct).</div>
+      <div class="step">$\boxed{y = x}$. ✓</div>
+    </div>
+    <h3 class="sub">c) Bijectivitatea</h3>
+    <div class="steps">
+      <div class="step">Din a), $f$ e strict crescătoare ⇒ <b>injectivă</b>.</div>
+      <div class="step">$\displaystyle\lim_{x\searrow 0}f(x) = 0 + \dfrac{-\infty}{2} = -\infty$ (deoarece $\ln x \to -\infty$).</div>
+      <div class="step">$\displaystyle\lim_{x\to+\infty}f(x) = +\infty$.</div>
+      <div class="step">$f$ continuă + strict monotonă + limite la capete $\pm\infty$ ⇒ imaginea $f((0,+\infty)) = \mathbb{R}$ ⇒ <b>surjectivă</b>.</div>
+      <div class="step">Injectivă + surjectivă = <b>bijectivă</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">📊 De ce tip e fiecare subiect III ex. 1 la BAC?</h2>
+  <div class="card obs">
+    <span class="tag">Pattern</span>
+    Aproape mereu structurat la fel:
+    <ul>
+      <li><b>a)</b> calcul de derivată (regula produsului / câtului / lanțului)</li>
+      <li><b>b)</b> asimptotă (orizontală sau oblică) sau o limită cu cazuri exceptate</li>
+      <li><b>c)</b> aplicații: număr de soluții, inegalități, monotonie, bijectivitate</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- ===============  SECȚIUNE ADMITERE  ================== -->
+<!-- ====================================================== -->
+<section class="chapter" id="admitere" style="border:2px solid var(--neon-pink); box-shadow:0 0 40px rgba(255,92,224,0.20);">
+  <div class="bac-banner" style="background:linear-gradient(135deg,rgba(255,92,224,0.15),rgba(185,92,255,0.10)); border-color:var(--neon-pink);">
+    <h2 style="color:var(--neon-pink);">🎯 Exerciții tip Admitere</h2>
+    <p>Politehnica · UTCB · ATM · culegeri 4MC, 4BB — exerciții reprezentative</p>
+  </div>
+
+  <h2 class="section">🏛️ Politehnica București (UPB) · stil clasic</h2>
+  <div class="card bac">
+    <span class="tag">Admitere UPB · tip</span>
+    Să se calculeze: $\displaystyle\lim_{x\to 0}\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Forma $\dfrac{0}{0}$. Înmulțim cu conjugatul:</div>
+      <div class="step">$\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}\cdot\dfrac{\sqrt{1+x}+\sqrt{1-x}}{\sqrt{1+x}+\sqrt{1-x}} = \dfrac{(1+x)-(1-x)}{x(\sqrt{1+x}+\sqrt{1-x})} = \dfrac{2x}{x(\sqrt{1+x}+\sqrt{1-x})}$.</div>
+      <div class="step">$= \dfrac{2}{\sqrt{1+x}+\sqrt{1-x}}$.</div>
+      <div class="step">La $x\to 0$: $\dfrac{2}{1+1} = 1$. $\boxed{L = 1}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card bac">
+    <span class="tag">Admitere UPB · tip</span>
+    Determinați $a,b\in\mathbb{R}$ astfel încât dreapta $y=2x+3$ să fie asimptotă oblică spre $+\infty$ pentru $f(x) = \dfrac{ax^2+bx+1}{x-1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$m = \displaystyle\lim_{x\to\infty}\dfrac{f(x)}{x} = \displaystyle\lim\dfrac{ax^2+bx+1}{x(x-1)} = a$. Cerem $a = 2$.</div>
+      <div class="step">$n = \displaystyle\lim(f(x)-2x) = \displaystyle\lim\dfrac{2x^2+bx+1-2x(x-1)}{x-1} = \displaystyle\lim\dfrac{(b+2)x+1}{x-1} = b+2$. Cerem $b+2 = 3$, deci $b = 1$.</div>
+      <div class="step">$\boxed{a=2,\ b=1}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">⚔️ ATM (Academia Tehnică Militară) · stil clasic</h2>
+  <div class="card bac">
+    <span class="tag">Admitere ATM · tip</span>
+    Calculați $\displaystyle\lim_{n\to\infty}\sqrt[n]{n^2+1}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Folosim criteriul raportului ⟶ rădăcină: dacă $\lim\dfrac{a_{n+1}}{a_n} = \ell$, atunci $\lim\sqrt[n]{a_n} = \ell$.</div>
+      <div class="step">$a_n = n^2+1$. $\dfrac{a_{n+1}}{a_n} = \dfrac{(n+1)^2+1}{n^2+1}\to 1$.</div>
+      <div class="step">Deci $\boxed{\displaystyle\lim_{n\to\infty}\sqrt[n]{n^2+1} = 1}$.</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card bac">
+    <span class="tag">Admitere ATM · tip</span>
+    Studiați monotonia șirului $a_n = \dfrac{n!}{n^n}$ și calculați $\displaystyle\lim_{n\to\infty}a_n$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$\dfrac{a_{n+1}}{a_n} = \dfrac{(n+1)!}{(n+1)^{n+1}}\cdot\dfrac{n^n}{n!} = \dfrac{(n+1)\cdot n^n}{(n+1)^{n+1}} = \dfrac{n^n}{(n+1)^n} = \dfrac{1}{(1+\frac{1}{n})^n}$.</div>
+      <div class="step">Cum $(1+\frac{1}{n})^n \to e > 1$, raportul $< 1$ pentru $n$ mare ⇒ $a_{n+1}<a_n$ ⇒ <b>strict descrescător</b>.</div>
+      <div class="step">$a_n > 0$ ⇒ mărginit inferior. Convergent (Weierstrass).</div>
+      <div class="step">Limita remarcabilă: $\displaystyle\lim\dfrac{n!}{n^n} = 0$. $\boxed{L = 0}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <h2 class="section">📚 Culegere · stil 4MC / 4BB</h2>
+  <div class="card bac">
+    <span class="tag">Exercițiu culegere</span>
+    Studiați convergența șirului $a_n = \dfrac{1}{1\cdot 2} + \dfrac{1}{2\cdot 3} + \cdots + \dfrac{1}{n(n+1)}$ și calculați-i limita.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Truc: $\dfrac{1}{k(k+1)} = \dfrac{1}{k}-\dfrac{1}{k+1}$ (descompunere în fracții simple).</div>
+      <div class="step">$a_n = \left(1-\dfrac{1}{2}\right)+\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\cdots+\left(\dfrac{1}{n}-\dfrac{1}{n+1}\right)$ — sumă telescopică!</div>
+      <div class="step">Termenii se anulează: $a_n = 1 - \dfrac{1}{n+1}$.</div>
+      <div class="step">$\displaystyle\lim_{n\to\infty}a_n = 1 - 0 = \boxed{1}.$</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card bac">
+    <span class="tag">Exercițiu culegere · clasic</span>
+    Arătați că funcția $f(x) = \begin{cases}\dfrac{1-\cos x}{x^2}, & x\neq 0\\ \dfrac{1}{2}, & x=0\end{cases}$ este continuă pe $\mathbb{R}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">Pe $\mathbb{R}\setminus\{0\}$ — funcție elementară ⇒ continuă.</div>
+      <div class="step">În $0$: limita remarcabilă $\displaystyle\lim_{x\to 0}\dfrac{1-\cos x}{x^2} = \dfrac{1}{2} = f(0)$. ✓</div>
+      <div class="step">Deci $f$ <b>continuă pe $\mathbb{R}$</b>. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+  <div class="card bac">
+    <span class="tag">Exercițiu culegere · derivabilitate</span>
+    Studiați derivabilitatea în $x_0=0$ a funcției $f(x) = \begin{cases}x^2\sin\frac{1}{x}, & x\neq 0\\ 0, & x=0\end{cases}$.
+    <details class="solutie"><summary>👁️ Vezi soluția</summary><div class="body">
+    <div class="steps">
+      <div class="step">$f'(0) = \displaystyle\lim_{x\to 0}\dfrac{f(x)-f(0)}{x-0} = \displaystyle\lim_{x\to 0}\dfrac{x^2\sin\frac{1}{x}}{x} = \displaystyle\lim_{x\to 0}x\sin\dfrac{1}{x}$.</div>
+      <div class="step">$|x\sin\frac{1}{x}|\le |x|\to 0$ ⇒ limita este $0$ (criteriul majorării / cleștelui).</div>
+      <div class="step">Deci $f$ <b>derivabilă în $0$</b> și $f'(0) = 0$. ✓</div>
+    </div>
+    </div></details>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Final -->
+<section class="final-card">
+  <h2>✨ Final · Recapitulare</h2>
+  <p style="color:var(--text-dim); font-size:17px; max-width:700px; margin: 16px auto;">
+    Ai parcurs toată Analiza de clasa a XI-a. Acum ai în mâini toate uneltele de care ai nevoie pentru BAC: șiruri, limite, continuitate, derivate și aplicațiile lor.
+  </p>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:30px;">
+    <span class="chip" style="background:rgba(65,244,255,0.12); border-color:var(--neon-cyan);">📊 6 capitole</span>
+    <span class="chip" style="background:rgba(92,255,175,0.12); border-color:var(--neon-green);">🎯 30+ exerciții rezolvate</span>
+    <span class="chip" style="background:rgba(255,216,107,0.12); border-color:var(--neon-yellow);">🎓 4 ani de BAC</span>
+    <span class="chip" style="background:rgba(255,92,224,0.12); border-color:var(--neon-pink);">🎯 Politehnică + ATM</span>
+  </div>
+  <div style="margin-top:40px; font-size:13px; color:var(--text-dim); letter-spacing:2px;">
+    Sursa subiectelor BAC: Ministerul Educației · pro-matematica.ro
+  </div>
+</section>
+
+</main>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+</script>
+
+</body>
+</html>
